@@ -1,0 +1,154 @@
+C 0x41CB sin boton, sigue esperando
+C 0x424D el byte de los bits del tramo
+C 0x42AF sin vida extra, nada
+C 0x42B4 arriba del todo (X < 0x10): se quita
+C 0x42DC indice: la zona
+C 0x42E0 el color
+C 0x430E jefe 1 y jefe 2 vencidos?
+C 0x4315 si no, sin color
+C 0x4352 0x9240: 4 sprites
+C 0x4355 al sprite 18 (0x3A40)
+C 0x435E 0x9400
+C 0x4361 al sprite 50 (0x3E40)
+C 0x436A pedido hecho
+C 0x4375 0x9000: los 8 sprites de Wiz
+C 0x4383 y sus espejos en el 32 (0x3C00)
+C 0x438B pedido hecho
+C 0x439A 0x9140: los sprites 10 y 11
+C 0x43A8 sus espejos
+C 0x43B0 0x91A0: el sprite 13
+C 0x43C0 su espejo
+C 0x43CF 0xB862: los sprites 10 y 11 de la zona 3
+C 0x43E5 0xB9AC: el 13
+C 0x4425 los 0x1E0 bytes
+C 0x445F el sentido de Wiz
+C 0x4467 mirando al otro lado: 0xE4
+C 0x4492 hay alguno?
+C 0x449C el dibujo en su sitio del marcador
+C 0x44A0 6 bytes por dibujo
+C 0x44A6 dos columnas mas alla
+C 0x44A8 el objeto siguiente
+C 0x44B2 sin ninguno, un espacio
+C 0x44BC la cifra en (0x1C, 0x16)
+C 0x44ED cuantos de ese
+C 0x456D estados 1-9: en marcha
+C 0x4574 16 bytes por enemigo
+C 0x457D sin interrupciones mientras se cargan los sprites
+C 0x458E el estado 1 o 2: el lado
+C 0x4597 la Y al azar
+C 0x459E la X: el borde derecho
+C 0x45B8 las interrupciones
+C 0x45F4 Wiz por debajo de 0x67: sale por abajo (0x8F)
+C 0x45FC el contador del otro lado
+C 0x45FD hay enemigos por ese lado: no sale
+C 0x4631 la explosion
+C 0x4635 su cuenta
+C 0x4641 el tipo 0: 0xF4
+C 0x4648 el tipo 1: 0xEC
+C 0x4678 D = el dibujo
+C 0x4683 el color de la bala
+C 0x46A2 con signo, la fila de abajo
+C 0x46AF la cuenta del parpadeo
+C 0x46B3 uno si y otro no
+C 0x46B7 las dos casillas
+C 0x46BE 8 de 256: empieza
+C 0x46C1 6 u 8 cuadros
+C 0x4809 la cuenta del premio
+C 0x480B pasado de largo: se quita
+C 0x4857 HL = A
+C 0x485A x 8
+C 0x485D DE = A x 8
+C 0x485F x 16
+C 0x4861 DE = A x 24
+C 0x4863 x 128
+C 0x4866 A x 152 = A x 0x98
+C 0x4872 la fila x 32
+C 0x4877 + la columna
+C 0x487D el bloque 0: sin sumar
+C 0x488C la copia en RAM
+C 0x48B5 la casilla de la columna
+C 0x48BA solo si no es 0
+C 0x48BC BC = 32
+C 0x48C7 un bloque a medias
+C 0x48CD aun en pantalla: no pone otro
+C 0x48EE los golpes a cero
+C 0x48F6 la fila al azar
+C 0x4922 el cofre abierto
+C 0x492C con el desplazamiento hacia la izquierda
+C 0x4936 una columna a la izquierda
+C 0x493D en la columna 30, se va
+C 0x4942 una columna a la derecha
+C 0x495D la columna 30: sale
+C 0x4965 D = la columna, E = la fila
+C 0x496F las 4 casillas guardadas
+C 0x4982 sin cofre
+C 0x49AA en la columna 30
+C 0x49AF el cofre en pantalla
+C 0x49B7 guarda la de arriba a la izquierda
+C 0x49BC la de arriba a la derecha
+C 0x49C1 la de abajo a la izquierda
+C 0x49C6 la de abajo a la derecha
+C 0x49CE las 4 del cofre
+C 0x49DC L / 8
+C 0x49E2 H / 8
+C 0x49E8 - 2: la fila del mapa (empieza en la fila 2 de la pantalla)
+C 0x4A28 4 filas mas abajo
+C 0x4A2C el bit 0 (suelo a la derecha)
+C 0x4A31 la casilla de la derecha
+C 0x4A35 0xC6: pared
+C 0x4A3A 0xBF-0xC4 o 0xA0-0xA6: duras
+C 0x4A4D 0xC7 no es suelo
+C 0x4A50 0xBF-0xCE
+C 0x4A5A A = la casilla
+C 0x4A5F 0xA0-0xA6 tambien son suelo
+C 0x4A6D 0xBF-0xC4 salvo la 0xC2: techo
+C 0x4A7F bits 2 y 3
+C 0x4A8C sin tocar los registros
+C 0x4A90 E = la fila
+C 0x4A95 la casilla
+C 0x4B32 en marcha
+C 0x4B34 solo el estado 1
+C 0x4B39 la X dentro de 0x10-0xDF
+C 0x4B42 el tipo
+C 0x4B4C la Y dentro de 0x0A-0x8F
+C 0x4B57 el paso de la curva
+C 0x4B5C la Y con la curva
+C 0x4B62 el paso siguiente
+C 0x4B76 la X nueva
+C 0x4B83 en marcha
+C 0x4B8B el paso x 2
+C 0x4B8F la X nueva
+C 0x4B97 quitada
+C 0x4C51 2 pixeles mas abajo
+C 0x4C7A la espera
+C 0x4CA4 5 pixeles
+C 0x4CA7 hasta la Y 0xA7: fuera
+C 0x4CC5 las cuentas a cero
+C 0x4CD1 la Y
+C 0x4CD5 la X
+C 0x4CD9 estado 3: de pie mirando a la derecha
+C 0x4D30 el paso de la curva
+C 0x4D39 el paso
+C 0x4D42 la posicion de Wiz
+C 0x4D79 la Y nueva
+C 0x4D7C el paso siguiente
+C 0x4DB6 la fila: los 4 bits bajos de Y + 1
+C 0x4DBD la de arriba: Y | 7
+C 0x4E01 en el aire no cambia el estado
+C 0x4E06 estado 2: mirando a la izquierda
+C 0x4E0A con D = 1 (derecha), el estado 3
+C 0x4E2A un pixel a la izquierda
+C 0x4E8D la X de Wiz
+C 0x4E90 el borde izquierdo
+C 0x4E94 el borde derecho
+C 0x4ED5 el interruptor cambia
+C 0x4EE7 en la ronda 3 suena
+C 0x4EF9 vivo (estados 1-4)
+C 0x4F01 la X al reves que el mapa
+C 0x4F37 la bala tambien
+C 0x4F3C su X
+C 0x4F55 el byte siguiente, 0xFF
+C 0x4F5E entre dos columnas no choca
+C 0x4F65 la posicion de Wiz
+C 0x4F70 a la izquierda, el bit 5
+C 0x4F79 el bit del lado

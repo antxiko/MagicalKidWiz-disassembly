@@ -1,0 +1,229 @@
+C 0x4A9B 0xC010: 0xFF de ordinario; 0 en el arranque y en la pausa (0x4AEF)
+C 0x4AA2 a 0: ni movimientos ni sonido
+C 0x4AA9 0xC0CC: solo el sonido (titulo, puertas, GAME OVER)
+C 0x4AAF el 1UP parpadea cada 16 cuadros
+C 0x4AB7 durante el READY no se mueve nada
+C 0x4ABE el objeto 5 va al doble de paso
+C 0x4ADC el sonido en todos los cuadros
+C 0x4ADF a 0xFF otra vez para el cuadro siguiente
+C 0x4AE4 A = 0 a la vuelta (la BIOS no lo mira)
+C 0x4AEA la interrupcion no mueve nada mientras
+C 0x4AF1 volumen 0 en los tres canales
+C 0x4AF6 espera a soltar, a pulsar y a soltar otra vez
+C 0x4B05 volumen 0x0F
+C 0x4B0D la fila 7 de la matriz: el bit 4 es STOP
+C 0x4B1A 16 bits de cuenta
+C 0x4B23 mientras dure, Wiz se mueve otra vez en el mismo cuadro: va al doble de paso
+C 0x4B2F solo el tipo 1, el disparo que vuela
+C 0x4B36 fuera por los lados (X fuera de 0x10-0xDF)
+C 0x4B3F el tipo 0 baja; el 5 va en curva (tabla 0x8195)
+C 0x4B49 fuera por arriba o por abajo
+C 0x4B67 el tipo 0: la cuenta de vuelo
+C 0x4B70 la X avanza su paso
+C 0x4B88 la bala avanza el doble de su paso
+C 0x4B92 fuera de la pantalla, se quita
+C 0x4BAF WRTVRM
+C 0x4BB4 la Y 0xD1 deja el sprite fuera
+C 0x4BBD el color del premio: 32 bytes de 0xA9CE por cada premio
+C 0x4BCC en el sprite 0x3F40 (el dibujo 26)
+C 0x4BD9 el sprite 24
+C 0x4BEB el dibujo 0xE8
+C 0x4BF6 con el jefe en estado 1 (muriendo) nada se mueve
+C 0x4BFB en una escena parada, tampoco
+C 0x4C00 0xC083 alterna: con 1 se mueve un cuadro si y otro no; con 0xFF siempre
+C 0x4C12 estado 8: muerto
+C 0x4C17 sin moverse tras un golpe
+C 0x4C1C estado 6-7: cae
+C 0x4C26 la espera tras tocar techo
+C 0x4C32 baja 2 pixeles hasta la Y 0x8F
+C 0x4C3A en las ultimas filas no hay suelo que mirar
+C 0x4C3E el suelo: deja de caer
+C 0x4C4C en la zona 3 quieto, no cae
+C 0x4C58 cae por debajo de la pantalla
+C 0x4C5F en la zona 3: vuelve a entrar en la zona 0
+C 0x4C65 en la 5 se acaba la partida; en el resto, muerte
+C 0x4C74 la espera de 0x18 cuadros antes de saltar
+C 0x4C7E el salto de la muerte: 0x816C, de 2 en 2, hasta un 0x80
+C 0x4C9F luego cae 5 pixeles por cuadro hasta salir
+C 0x4CAA el TIME de salida otra vez
+C 0x4CB1 una vida menos (ix+8 = 0xC00C)
+C 0x4CB6 sin vidas, la partida se acaba
+C 0x4CC1 Wiz de pie en la Y 0x0F, X 0x58
+C 0x4CDE quita los enemigos
+C 0x4CE2 estado 4-5: salta
+C 0x4CE6 estado 2-3: anda
+C 0x4CEC el boton sigue pulsado: el impulso sube 5 pixeles
+C 0x4D0F choca con el techo: cae
+C 0x4D17 en la zona 2 no sube de la Y 0x0E
+C 0x4D2C la curva del salto: un paso por cuadro de 0x8172 hasta 0x80
+C 0x4D40 de 0xF0 en adelante, sube: mira el techo
+C 0x4D65 baja: mira el suelo
+C 0x4D75 el paso de la curva
+C 0x4D7F en el aire tambien se mueve a los lados
+C 0x4D8E y pide desplazar
+C 0x4D97 al final de la curva, si no hay suelo, cae
+C 0x4DA5 suelo: encaja la Y en la fila y queda de pie
+C 0x4DB5 A + 1 con los 4 bits bajos por debajo de 8: baja a la fila; si no, sube
+C 0x4DCA de estado 4-5 a 6-7: cae
+C 0x4DD6 sin moverse
+C 0x4DDE la pared: no anda
+C 0x4DE4 en las zonas de dentro, anda sin desplazar
+C 0x4DF2 en la zona 0, desplaza la pantalla
+C 0x4DFD andando (0xC007 = 0xFF) y mirando a ese lado
+C 0x4E10 D: 1 derecha (la X sube), 0xFF izquierda (baja)
+C 0x4E1A la X 0xB0 en la zona 5: la salida
+C 0x4E1E hasta el borde 0xE0
+C 0x4E27 hasta el borde 0x10
+C 0x4E35 estado 3 (de pie a la izquierda): la zona 6
+C 0x4E3C si no, el estado 7: cae
+C 0x4E42 la ronda acabada: musica y escena parada
+C 0x4E5C en el borde de la zona 4, con el jefe vencido, a la salida
+C 0x4E67 0x18 columnas de la salida desde 0xBB36
+C 0x4E87 los bordes de la zona 3
+C 0x4E97 abajo del todo (0xC125 < 0x18) rebota
+C 0x4EA4 en las alturas 0x84-0x8D cambia el interruptor
+C 0x4EB4 en la ronda 3 suena
+C 0x4EEF el enemigo grande se mueve con el mapa
+C 0x4F0C fuera de la pantalla, se quita
+C 0x4F12 los 4 enemigos con el mapa
+C 0x4F31 y la bala
+C 0x4F3F A = 1: hacia la derecha; mira el final de la lista
+C 0x4F48 hacia la izquierda: el principio de la lista
+C 0x4F52 la columna 7 y un 0xFF despues: el final
+C 0x4F5B solo en X multiplo de 8
+C 0x4F6B el bit 4 (derecha) o el 5 (izquierda)
+C 0x4F7B solo en la zona 0 y sin jefe
+C 0x4F85 los pixeles del paso; cada 8, una columna
+C 0x4FA1 estado 2 con el sentido que tenia
+C 0x4FB7 boton de salto (en la demostracion, al azar)
+C 0x4FC1 una vez por pulsacion
+C 0x4FCB solo de pie (estado 2-3)
+C 0x4FD9 antes, mira si hay una puerta debajo
+C 0x4FE3 sin suelo no salta
+C 0x4FEF estado 4-5: salta
+C 0x4FFA el paso a los lados: 0xFF o 1 segun el sentido
+C 0x4FFD quieto, salta recto
+C 0x5011 el impulso: 5 cuadros; con el enemigo atrapado o el disparo del objeto 2, ninguno
+C 0x5028 el sonido del salto
+C 0x5030 en la zona 6 no se dispara
+C 0x5036 la espera del objeto usado
+C 0x5044 en la demostracion, al azar
+C 0x5056 boton de disparo
+C 0x506A con objeto elegido, se usa
+C 0x5071 un solo disparo a la vez
+C 0x5076 solo de pie o saltando
+C 0x507E el sonido del disparo
+C 0x5084 cuenta los disparos (elige el premio de los bloques)
+C 0x508C el disparo: estado 1, 16 pixeles mas abajo que Wiz
+C 0x5098 el paso: 4 pixeles al lado que mira
+C 0x50AC el color: 9 con un objeto 1, si no 0x12
+C 0x50BE los objetos 7 y 8 siempre; los demas no con el disparo del objeto 1 ni en la zona 5
+C 0x50DA uno menos
+C 0x50DD 0x30 cuadros de espera
+C 0x50E2 el sonido del objeto
+C 0x50ED el objeto usado, de 1 a 9
+C 0x5114 objeto 8 en marcha desde el tramo 0
+C 0x5120 su musica
+C 0x5126 el disparo de tipo 5: baja en curva, 2 pixeles por cuadro
+C 0x5151 en la zona 1, con el jefe a la vista, le da
+C 0x5164 el disparo de tipo 1: 3 pixeles por cuadro
+C 0x518B con un enemigo atrapado, sale con el disparo
+C 0x5199 el enemigo en estado 0x0A (atrapado)
+C 0x51A7 estado 1 con el sentido de Wiz (0x10 a la izquierda)
+C 0x51C7 la parada: 0x300 cuadros
+C 0x51D6 0x200 cuadros
+C 0x51E2 si esta el enemigo grande, le da a el
+C 0x51EF todos los enemigos mueren
+C 0x521A ningun enemigo por ningun lado
+C 0x5220 y 8 golpes al jefe
+C 0x522F invencible 0x300 cuadros
+C 0x523D los dibujos de Wiz invencible en los sprites 0-7
+C 0x524A el objeto 5 vive 0x500 cuadros
+C 0x5254 estado 4, en la Y 0x0C, X 0x28
+C 0x5261 a cero 0xC14F, 0xC150 y 0xC151
+C 0x5269 el paso normal
+C 0x526E el color 6
+C 0x5274 ningun objeto elegido
+C 0x5280 uno menos de los suyos
+C 0x5281 el objeto 9 se gasta del 10 si hay
+C 0x528A el objeto 8 se queda sin los del 9
+C 0x5297 la puerta: casillas 0x30, 0x36, 0x36, 0x30 y 0xB0, con pausas
+C 0x52B5 la primera vez Wiz se va (sprites fuera); despues se le pinta
+C 0x52F3 la escena sigue
+C 0x52F8 con un enemigo atrapado no se entra
+C 0x5301 solo de pie
+C 0x5312 la casilla bajo los pies
+C 0x5317 0xB2: una puerta
+C 0x531B 0xAA: la entrada a la zona del jefe
+C 0x5326 en la zona 0, las tres puertas de los tramos 0x1E, 0x3A y 0x5C
+C 0x5341 la puerta en la casilla (0x0B, 6) o, si Wiz esta abajo, (0x0B, 0x0F)
+C 0x5356 la interrupcion sin juego mientras se abre
+C 0x536A 0: vuelve a la zona 0; 1: zona 1; 2: salas; 3: zona 3; 4: otra puerta; 5: salas por la puerta
+C 0x5385 en la zona 3 no hay puertas
+C 0x538B las puertas de la sala
+C 0x5392 0xFF: el final de la lista
+C 0x5399 la puerta de la casilla de Wiz
+C 0x53A3 en la sala 9 hace falta el jefe 2 vencido
+C 0x53B0 o una de las puertas 0x2E-0x2F
+C 0x53BA el destino es otra sala
+C 0x53E5 el destino: 0xF0 la zona 0, 0xE0 la zona 3, otro la puerta de la sala
+C 0x5404 la sala nueva
+C 0x5411 ya en las salas: otra sala
+C 0x5419 guarda donde estaba fuera
+C 0x5420 la zona 2, la puerta 1, la musica 2
+C 0x5431 la zona 1
+C 0x5446 guarda donde estaba fuera
+C 0x544F la sala 0x0A, la puerta 0x32
+C 0x5459 el dibujo 0xB9CC con las casillas desde 0x9F
+C 0x5467 sin el jefe 1 vencido, el jefe; con el, el cofre si no se cogio
+C 0x5485 la zona 4
+C 0x5494 el dibujo 0xB8A2 con las casillas desde 0xCC
+C 0x549C Wiz en la Y 0x7F, X 0x40
+C 0x54A8 sin el jefe 4 vencido, el jefe; con el, el cofre si no se cogio
+C 0x54C6 solo de pie
+C 0x54DE sin suelo: estado 6-7
+C 0x54EC el bit 5 del estado del VDP: dos sprites se tocan
+C 0x54FE con el truco de la M, Wiz no choca con nada
+C 0x5507 Wiz muerto o quitado no choca
+C 0x5513 los enemigos vivos (estado 2-9)
+C 0x5529 la bola del jefe
+C 0x5538 invencible: la bola se va
+C 0x554C la bala enemiga
+C 0x555D la bala de tipo 0 mata
+C 0x5564 la de tipo 4 deja a Wiz sin moverse 0x100 cuadros
+C 0x5568 las demas son premios: quitan el objeto 5 y el 3 y dan un efecto
+C 0x557C el color del sombrero segun el premio
+C 0x5589 1: 0xC151; 2: 0xC14F; 3: el paso lento (0xC083)
+C 0x55B4 el enemigo grande
+C 0x55C3 mata a Wiz salvo invencible
+C 0x55CA invencible: el enemigo grande muere, 200 puntos
+C 0x55DD el objeto 5 en marcha
+C 0x55FA contra los enemigos vivos
+C 0x5614 y contra la bala
+C 0x5626 el enemigo queda atrapado
+C 0x563C contra el enemigo grande
+C 0x564B lo mata: 200 puntos
+C 0x566F el premio en pantalla
+C 0x5677 a menos de 12 pixeles de Wiz
+C 0x5689 el sonido del premio
+C 0x568F los puntos del premio
+C 0x5699 0-2: solo puntos; 3: el paso lento; 4: el TIME; 5: un objeto de cada; 6 y 7
+C 0x56C6 los 8 primeros objetos + 1
+C 0x56DC 0x7D49: los puntos de cada premio (centenas y millares)
+C 0x56F0 el objeto que cruza en pantalla
+C 0x56FF Wiz a menos de 12 pixeles
+C 0x571B Wiz cae
+C 0x5725 y espera 8 cuadros
+C 0x572B la vida extra
+C 0x5742 una vida mas
+C 0x574C el cofre abierto
+C 0x5759 solo en las filas de arriba (Y < 0x5A)
+C 0x576A la casilla bajo Wiz: el cofre abierto (0xE4 en adelante, 0xBB, 0xDC o 0xD4)
+C 0x5781 el cofre se cierra y da su objeto (iy+7)
+C 0x5792 el objeto 8 cuenta por zonas
+C 0x57A8 el dibujo del objeto 9 segun cuantos (32 bytes de 0xBAD6 por cada)
+C 0x57B7 en los patrones del marcador
+C 0x57C0 nada en el cofre
+C 0x57CD la casilla del cofre
+C 0x57D3 encaja en la esquina de arriba a la izquierda
+C 0x57E7 devuelve las 4 casillas

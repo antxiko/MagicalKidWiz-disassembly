@@ -1,0 +1,184 @@
+C 0x4011 la pila propia, por debajo de las variables del sistema
+C 0x4014 escribe en la ROM: no hace nada (como 0x6F51 y 0x7046; restos de una version que corria en RAM)
+C 0x401B la pagina 2 tambien con el cartucho
+C 0x401E 0xC055-0xC05A, el record, a cero
+C 0x4026 INITIO: la impresora y el casete
+C 0x402A los registros del PSG y los canales
+C 0x402D SCREEN 2 y los graficos
+C 0x4032 0xC3 = jp: H.TIMI salta directo a 0x4A9A (la pagina 1 es la del cartucho durante la interrupcion)
+C 0x403D la interrupcion puede empezar ya
+C 0x4050 en la demostracion la musica va callada (0xC09A = 0)
+C 0x406C la zona en que estaba Wiz: 0 la de desplazamiento
+C 0x4078 1: la zona 1
+C 0x4080 2: las salas
+C 0x4088 3: la zona 3
+C 0x4090 4 o mas: la zona del jefe
+C 0x4096 0x2B0 cuadros de espera antes de jugar (READY)
+C 0x409C la musica del READY
+C 0x40A2 en la demostracion, un boton la corta y vuelve al titulo
+C 0x40B4 el cuadro: lo que se mueve fuera de la interrupcion
+C 0x40C0 volver a la puerta de entrada (sin uso medido en la demostracion)
+C 0x40E1 durante la espera del READY solo cuenta y pinta el texto
+C 0x413B sin interrupciones mientras se escriben los sprites y los graficos
+C 0x4155 0xC159: 1 pintar las vidas; 0xFF tras morir, la espera
+C 0x416D la partida acabada: al titulo
+C 0x4174 la ronda vuelve a empezar desde la entrada
+C 0x4181 un numero al azar en cada vuelta (mezcla el registro R)
+C 0x4184 cada 256 vueltas mira la espera tras morir
+C 0x4197 la espera acabada: la interrupcion deja de mover
+C 0x419F en la demostracion, al titulo
+C 0x41A6 sin vidas (bit 0 de 0xC002), GAME OVER
+C 0x41B2 la musica del GAME OVER
+C 0x41BD con vidas, la siguiente
+C 0x41C4 GAME OVER: 0x1000 vueltas esperando un boton
+C 0x41DC la musica del titulo
+C 0x41F6 se queda con las ranuras de las paginas 0, 1 y 3
+C 0x41F9 la de la pagina 1 (bits 2-3) dos bits mas arriba: la pagina 2 (bits 4-5)
+C 0x4203 solo con un boton pulsado
+C 0x4209 GTTRIG 2: el boton A de la palanca 2
+C 0x4215 una vez por pulsacion
+C 0x4224 GTSTCK 2: la palanca 2
+C 0x422B arriba: el TIME de salida otra vez
+C 0x4230 derecha: un objeto mas de cada
+C 0x4235 abajo: la vida extra cae
+C 0x423A izquierda: Wiz muere
+C 0x424A el byte que sigue al numero de tramo: los bits del tramo (4 enemigo grande, 6 bloque, 7 cofre)
+C 0x4250 con el reloj parado (objeto 2) no cuenta
+C 0x4255 sin partida no cuenta
+C 0x425A con el premio 6 cuenta cada cuadro; si no, uno de cada 4
+C 0x4266 con el objeto 8 en marcha no cuenta
+C 0x426B las 5 cifras del TIME a cero
+C 0x4277 TIME OVER (texto 0x84F5)
+C 0x427D la pausa antes de morir
+C 0x428E resta 1 con el acarreo hacia la izquierda: cada cifra que pasa de 0 a 0xFF vuelve a 9
+C 0x429F el TIME en la fila 1, columna 0x16
+C 0x42AC la vida extra cae hasta la Y 0x10 (sube por la pantalla: la Y baja)
+C 0x42C1 el sprite 30
+C 0x42CF el dibujo 0x64, el color 0x0B
+C 0x42D6 0x8266: el color de la cara de cada zona
+C 0x42E2 ya esta en marcha
+C 0x42E7 o no se pidio
+C 0x42F7 la cara lleva color en la zona 1; en la 2 solo con el jefe 1 vencido; en la 4 con los dos
+C 0x431B el color de la cara (0: transparente)
+C 0x431E la cara en los patrones y sus colores
+C 0x4324 el jefe: estado 2, en la casilla (0x0E, 0x13)
+C 0x433C la musica del jefe
+C 0x4347 0xC160: los sprites 18-21 desde 0x9240 y 0x9400 (enemigo grande)
+C 0x434D con el enemigo grande en marcha no se tocan
+C 0x436F 0xC161: los 8 primeros (Wiz) de 0x9000 y sus espejos
+C 0x4390 0xC147: los sprites 10-12 de 0x9140 y 0x91A0
+C 0x43C6 0xC148: los sprites 10-12 de 0xB862 y 0xB9AC (zona 3)
+C 0x43FB el tercio 2 de los patrones (0x0B00)
+C 0x4401 el tercio 3 (0x1300)
+C 0x4410 el color de los tercios 2 y 3
+C 0x442F el sprite 2
+C 0x4439 estados 1, 2-3 y 4
+C 0x4448 estados 2 y 3: el dibujo 0x3C mirando segun el bit 0
+C 0x445B estado 1: pegado a Wiz, el dibujo 0xE0 o 0xE4 segun su sentido
+C 0x4471 estado 3: dos sprites (0xD8 y 0xDC)
+C 0x447F estado 4: el dibujo 0xBC
+C 0x4486 0xC08F: cuantos hay de cada objeto
+C 0x448A en la fila 0x15, desde la columna 8, de 2 en 2
+C 0x448D 0x82AF: el dibujo de cada objeto (6 bytes)
+C 0x4499 sin ninguno, el dibujo vacio (0x82F1)
+C 0x44AC el objeto 10 lleva la cuenta: 0 es un espacio
+C 0x44B6 de 10 en adelante se resta 10 (una cifra)
+C 0x44C2 en una escena parada no se cambia
+C 0x44C7 abajo
+C 0x44D1 una vez por pulsacion
+C 0x44DB el siguiente objeto del que haya alguno (0 = ninguno)
+C 0x44F2 el objeto 8 solo en la zona 5 con 3 o mas del 9
+C 0x450A el sprite 31: el cursor sobre el objeto elegido
+C 0x4512 la Y 0xA8: la fila del marcador
+C 0x4518 la X: 0x40 + objeto x 16
+C 0x452F el enemigo grande ya esta
+C 0x453A solo en la zona 0
+C 0x453F el bit 4 del tramo: aqui sale el enemigo grande (y se borra para que no vuelva)
+C 0x454D la musica del enemigo grande
+C 0x4564 espera a que los 4 enemigos esten quietos o fuera (estado 1 o mas de 9)
+C 0x4578 con el objeto que cruza en pantalla tampoco
+C 0x4587 sale por un lado al azar, a una Y al azar (0x1E-0x3D), en la X 0xE0
+C 0x45A2 sus dibujos (0xA94E) en los sprites 18-21 y sus espejos
+C 0x45BE solo en la zona 0, sin nada mas en pantalla
+C 0x45D2 la primera vez: Wiz andando (estado 2) cuando las decenas del TIME estan a 0
+C 0x45EE sale por arriba o por abajo segun donde este Wiz, si no hay enemigos por ese lado
+C 0x4600 0xC101: estado 1, la Y y la X 0x10
+C 0x4619 el sprite 0
+C 0x4623 tipo 1: el disparo normal
+C 0x4626 la explosion del disparo: dibujo 0xFC, color 0x0B, unos cuadros
+C 0x463B el tipo (ix+5): 0 dibujo 0xF4, 1 dibujo 0xEC color 7, otros el 0x30
+C 0x4662 el sprite 1
+C 0x466C la bala gorda (ix+4 <> 0) o la normal
+C 0x467F el color de 0x829A segun el tipo
+C 0x468A B = el dibujo
+C 0x469B C = el color
+C 0x469F la fila 8 (0xC299) o, con signo, la 9
+C 0x46A9 parpadea unos cuadros
+C 0x46B5 0xBF: la casilla de agua
+C 0x46BB al azar, uno de cada 32 cuadros
+C 0x46C9 A x 8 pixeles de desplazamiento
+C 0x46D4 fuera de la pantalla se quita
+C 0x46E5 el cofre se mueve con el mapa
+C 0x46E8 0xC162: +1 izquierda, -1 derecha (con signo)
+C 0x46FA el cofre que sale por la izquierda
+C 0x4701 el bloque de la columna
+C 0x4705 el mapa entero un byte a la izquierda
+C 0x4710 la columna que entra, en la columna 31
+C 0x471E el bloque entra con la columna
+C 0x473A el cofre de este tramo
+C 0x473D 8 columnas por tramo
+C 0x4749 el tramo siguiente
+C 0x4756 0xFF: el final de la lista, vuelve al tramo 4 y la ronda sigue (los tramos se repiten)
+C 0x476A el tramo que entra y su primera columna
+C 0x477A el mismo camino hacia el otro lado
+C 0x4782 el mapa un byte a la derecha
+C 0x4796 la columna 7 del tramo anterior
+C 0x47A3 en el principio de la lista no sigue
+C 0x47C9 8 tramos atras: la columna que entra por la izquierda
+C 0x47E6 en la columna 0
+C 0x4806 el premio se mueve con el mapa
+C 0x4813 sin desplazamiento pendiente
+C 0x481A 0xC0DB: mientras se monta el mapa no se pinta
+C 0x4821 desde la columna 2: 28 columnas de las 32
+C 0x4824 la fila 2, columna 2 de la pantalla
+C 0x4827 19 filas
+C 0x4845 HL = 0xC3D9, DE = 0xC3DE
+C 0x4850 5 bytes: puntero, columna, tramo
+C 0x4856 0x98 = 8 x 19: un tramo
+C 0x4867 0xA2F6: las columnas de todos los tramos
+C 0x4870 la fila del bloque x 32 + la columna
+C 0x4879 0x7D59: los bloques de 5 casillas
+C 0x4887 0x4870 = 0xC5C9 - 0x7D59: la copia en RAM del bloque (no es una direccion de codigo)
+C 0x488E 5 filas
+C 0x48A8 0x13 bytes por columna
+C 0x48B1 19 casillas
+C 0x48B3 32 bytes entre fila y fila del mapa
+C 0x48B7 el 0 es transparente: deja lo que habia
+C 0x48C4 un bloque en marcha
+C 0x48D6 el bit 6 del tramo: hay bloque
+C 0x48DC el bit 5: cae hacia arriba
+C 0x48E9 los golpes de cada casilla del bloque a cero
+C 0x48F3 en una de dos filas al azar (4 o 0x0D)
+C 0x4905 el premio: uno de 8 segun los disparos hechos
+C 0x4910 su color (0x7D41)
+C 0x491E el cofre abierto
+C 0x492F mientras quede de el en pantalla
+C 0x494B el cofre se va por la izquierda
+C 0x4961 devuelve las 4 casillas guardadas
+C 0x4987 el bit 7 del tramo: aqui hay cofre (y se borra)
+C 0x4995 en la fila 16 columna 30 o en la fila 7
+C 0x49B4 guarda las 4 casillas de debajo
+C 0x49CA las casillas 0xE0-0xE3: el cofre de 2x2
+C 0x49DB L / 8 = columna; H / 8 - 1 = fila
+C 0x49EF los choques de los dos lados y del suelo
+C 0x49F7 el lado derecho, 15 pixeles mas alla
+C 0x4A04 4 filas mas abajo: los pies
+C 0x4A0E la casilla de la izquierda
+C 0x4A11 0xC5: la pared
+C 0x4A15 0xBF-0xC5 o 0xA0-0xA6: las casillas duras
+C 0x4A49 0xC7: no es suelo
+C 0x4A56 0xBF-0xCE salvo la 0xC2: suelo
+C 0x4A5B la 0xC2 y la 0xA1 son especiales
+C 0x4A68 la fila de arriba: el techo
+C 0x4A7D bits 2 y 3: techo
+C 0x4A8F D = la columna, E = la fila

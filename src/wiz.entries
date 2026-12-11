@@ -1,0 +1,9 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+#
+# Cada uno lleva escrito POR QUE hace falta.
+
+# El arranque: la cabecera da INIT en 0x4010.
+0x4010   # INIT
+
+# INIT (0x4032) pone en H.TIMI (0xFD9F) "jp 0x4A9A": la interrupcion de cada cuadro.
+0x4A9A   # H.TIMI

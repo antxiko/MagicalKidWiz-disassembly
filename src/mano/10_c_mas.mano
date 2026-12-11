@@ -1,0 +1,177 @@
+C 0x5005 el paso del salto a los lados
+C 0x5008 la curva desde el principio
+C 0x5014 con el enemigo atrapado, sin impulso
+C 0x501D con el disparo del objeto 2, sin impulso
+C 0x50A5 la X de Wiz + el paso
+C 0x50AF con un solo objeto 1, el color 9
+C 0x512A el disparo en marcha
+C 0x512E 16 pixeles mas abajo que Wiz
+C 0x5136 2 pixeles por cuadro
+C 0x5140 el paso
+C 0x5143 la X de Wiz
+C 0x514D el tipo 5
+C 0x5154 en la zona 1
+C 0x5156 solo si la Y de Wiz es 0xFF
+C 0x515E con el jefe vivo
+C 0x5168 el disparo en marcha
+C 0x516C 16 pixeles mas abajo
+C 0x5174 3 pixeles por cuadro
+C 0x519C estado 0x0A-0x0B
+C 0x51A2 el siguiente
+C 0x51B1 el estado
+C 0x51B4 en la Y y la X de Wiz
+C 0x51C0 suelto
+C 0x51F5 vivo
+C 0x51FB el atrapado sale disparado
+C 0x5395 0xFF: el final de las puertas de la sala
+C 0x539C la columna
+C 0x53A6 la sala 9 tiene condiciones
+C 0x53AD con el jefe 2 vencido, pasa
+C 0x53B3 las puertas 0x2E y 0x2F no pasan
+C 0x53CA 0xFF: el final
+C 0x53D0 la puerta de llegada
+C 0x54CA el estado
+C 0x54D2 la posicion de Wiz
+C 0x54DB suelo debajo
+C 0x54E1 con el sentido
+C 0x5672 en pantalla
+C 0x567A la Y a menos de 12 (Wiz es de 32 de alto)
+C 0x5680 la X a menos de 12
+C 0x5695 quitado
+C 0x569C 0, 1, 2: solo puntos
+C 0x56A8 3
+C 0x56AC 4
+C 0x56B0 5
+C 0x56B4 6
+C 0x56B8 7
+C 0x56DD 2 bytes por premio
+C 0x56E5 las centenas
+C 0x56E7 los millares
+C 0x56F3 en marcha
+C 0x56F9 Wiz vivo
+C 0x5703 la Y a menos de 12 (con 16 de alto mas)
+C 0x570E la X, 16 pixeles a la derecha
+C 0x5720 cae
+C 0x5750 abierto
+C 0x575C Wiz arriba
+C 0x575F Wiz de pie o saltando
+C 0x576D 2 filas mas abajo: los pies
+C 0x5784 el objeto del cofre
+C 0x578D uno mas en el marcador
+C 0x578E el cofre cerrado
+C 0x5795 el objeto 8
+C 0x579F por zonas: 0xC07A, 0xC07B, 0xC07C
+C 0x5A06 la casilla de arriba a la izquierda
+C 0x5A0C IY = la casilla del cofre
+C 0x5A12 las 4 casillas de debajo
+C 0x5A28 el disparo normal se gasta
+C 0x5A52 mas arriba
+C 0x5A54 la casilla del objeto
+C 0x5A5D IX = la casilla del objeto
+C 0x5A63 la zona 0
+C 0x5A66 las salas
+C 0x5A95 la casilla 1
+C 0x5AA0 la 2
+C 0x5AAB la 3
+C 0x5AB6 la 4
+C 0x5ABD en las salas
+C 0x5AC6 sala x 3
+C 0x5ACE el cofre de la sala ya cogido
+C 0x5B57 el tipo
+C 0x5B5A x 2
+C 0x5B5E las decenas
+C 0x5B61 las centenas
+C 0x5B6C las demas cifras a 0
+C 0x5B75 un enemigo mas
+C 0x5B79 cada 8
+C 0x5B7C solo con la cifra de las centenas a 0
+C 0x5C6D en marcha
+C 0x5C6F 1-3
+C 0x5C76 5
+C 0x5C8F con el enemigo grande, a por el
+C 0x5C96 con la bola del jefe, a por ella
+C 0x5CA3 los 4 enemigos
+C 0x5CA8 vivo
+C 0x5CB2 el siguiente
+C 0x5CBC la Y de Wiz contra la suya
+C 0x5CC4 un pixel hacia Wiz
+C 0x5DD7 la Y nueva
+C 0x5DE1 1 de cada 16
+C 0x5DE6 o fuera de 0x10-0x87
+C 0x5E40 a la derecha de 0x60
+C 0x5E47 el sentido de la cara
+C 0x5E4D a la derecha de 0x90
+C 0x5E54 a la altura de Wiz
+C 0x5E5F mirando a la izquierda
+C 0x5E68 sin otra bala
+C 0x5E71 la bala 8 mas abajo
+C 0x5E7F paso 0xFF: hacia la izquierda
+C 0x5E83 tipo 4: deja a Wiz sin moverse
+C 0x6134 el tipo 6
+C 0x613D la Y al azar desde 0x30
+C 0x6143 la X a la derecha
+C 0x6147 estado 2
+C 0x618B tipos 3 y 4: el lado de abajo
+C 0x6194 al azar
+C 0x6198 menos de 3 por ese lado
+C 0x62E6 x 2
+C 0x62E9 el sentido
+C 0x62F1 la X nueva
+C 0x62FB los tipos 0 y 5 no disparan
+C 0x630F su lado
+C 0x6317 el unico de su lado
+C 0x646B la espera al azar
+C 0x6472 3 cuadros de paso
+C 0x6479 el tipo
+C 0x647C sin golpes
+C 0x6481 los tipos 1 y 2
+C 0x6484 la cuenta del salto
+C 0x64D9 los dibujos de arriba (con el bit de espejo)
+C 0x64E0 colores 1 y 1
+C 0x64E7 los de abajo
+C 0x64EF colores 6 y 0x0F
+C 0x6626 0x825E: el color de cada tipo
+C 0x662F C = el color
+C 0x6787 en marcha
+C 0x6790 la ronda 1: 0x1C
+C 0x6795 la ronda 2: 0x14
+C 0x6799 la ronda 3: 0x0F
+C 0x6AA1 10 sumas
+C 0x6B42 el color de la fila
+C 0x6B48 los 0x230 bytes
+C 0x6E24 B = el byte
+C 0x6E26 0x0_: silencio
+C 0x6E2A 0xF_: orden
+C 0x6E30 (alto - 1) x 1,5 = la octava x 24 (el alto viene x 16)
+C 0x6E35 + la nota x 2
+C 0x6E41 el periodo
+C 0x6E4A el grueso
+C 0x6E4B el registro siguiente
+C 0x6E53 HL = la lista
+C 0x6E62 0xF0-0xFD: escribe el registro del PSG del nibble bajo con el byte siguiente
+C 0x6E64 0xFE
+C 0x6E68 0xFF
+C 0x6E70 el byte siguiente
+C 0x6F11 la direccion de la lista
+C 0x6F17 sin repeticion
+C 0x6F1B la cuenta: suena ya
+C 0x6F1F el puntero
+C 0x6F28 y el principio
+C 0x6F2E el registro del volumen: 8 + el canal
+C 0x6F31 el volumen 0x0F
+C 0x70E3 de la cifra alta a la baja
+C 0x70E7 0: un espacio
+C 0x70EC las 6
+C 0x7280 los 256 patrones
+C 0x7286 HL = el tercio
+C 0x728A los colores de los caracteres 0-0x5F
+C 0x7296 el caracter 0x0A
+C 0x729B 54 caracteres
+C 0x72A6 el caracter 0xA0 (0x500 + 0x2000)
+C 0x72AB 96 caracteres
+C 0x75FB la columna
+C 0x7600 el tercio 1
+C 0x7607 el tercio 2
+C 0x7611 el tercio 3
+C 0x761A 8 bytes: el caracter siguiente
+C 0x761F las 3

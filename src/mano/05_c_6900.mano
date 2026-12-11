@@ -1,0 +1,295 @@
+C 0x694A el mismo dibujo en las filas 0x180, 0x980 y 0x1180 (un tercio cada una)
+C 0x6959 0x60 bytes de patrones
+C 0x6964 y sus colores (+0x2000)
+C 0x696F el objeto 8 en marcha
+C 0x6974 cada 64 cuadros un tramo
+C 0x697A 5 tramos
+C 0x6986 0x8112: la casilla de cada tramo (fila, columna)
+C 0x699D las casillas 0xCE y 0xCD
+C 0x69A9 un sonido por tramo
+C 0x69B2 cada 16 cuadros
+C 0x69C3 el mensaje 0x8305 o el 0x830F, alternos
+C 0x69D1 en la fila 0x10, columna 0x18
+C 0x69D8 el texto del final pedido
+C 0x69DD 0x841B: 25 lineas de 11 letras
+C 0x69E8 la linea 0x0D: el texto de la ronda 3 se queda aqui
+C 0x69FB 11 letras, una cada 0x20 esperas
+C 0x6A0A las primeras lineas se borran con espacios (0x40)
+C 0x6A26 la zona 6
+C 0x6A31 rondas 1 y 2: la siguiente
+C 0x6A3C la musica de ronda acabada
+C 0x6A42 el mensaje 0x8323 (ronda 1) o 0x832D (ronda 2)
+C 0x6A57 el texto 0x85CA
+C 0x6A61 la zona 7: Wiz sale volando
+C 0x6A70 la musica del final
+C 0x6A76 ronda 3: los mensajes 0x8319 y 0x8305
+C 0x6A91 el texto del final 0x84CF
+C 0x6A97 100 x 10: 1000 sumas de 100 puntos con sonido
+C 0x6ABB la musica del final de la partida
+C 0x6AC1 4 casillas de 0x82FD en el mapa (fila 14)
+C 0x6AE7 los creditos
+C 0x6AEE espera un boton
+C 0x6AF8 alterna 0xC061 en cada final
+C 0x6B05 el titulo en los tres tercios
+C 0x6B15 0xBCFE: 0x230 bytes de patrones del titulo
+C 0x6B21 los colores: una tabla de (fila, color) en 0x8523
+C 0x6B2D cada 8 bytes, la fila siguiente
+C 0x6B39 al pasar la fila de la tabla, el color siguiente
+C 0x6B4E 0x18 pasos
+C 0x6B57 el mapa sube una fila
+C 0x6B68 la fila de abajo en blanco
+C 0x6B73 de la linea 8 en adelante, el texto de la tabla 0x6BA8
+C 0x6B91 su longitud y sus letras, en la fila 18 columna 4
+C 0x6B98 el mapa a la pantalla
+C 0x6C71 la zona 8
+C 0x6C77 la cuenta de bajar
+C 0x6C81 el mapa baja una fila
+C 0x6C88 0xC05D: la partida sigue tras la ronda 3
+C 0x6C92 repite la entrada
+C 0x6C97 los graficos y el objeto 9
+C 0x6C9D la ronda desde el principio
+C 0x6CA3 las 8 marcas de jefes vencidos y objetos 8 a cero
+C 0x6CAB los graficos de nuevo
+C 0x6CB1 vuelve a empezar la ronda (siguiente)
+C 0x6CC0 el texto 0x8502
+C 0x6CCB 50 x 10: 500 sumas de un punto con sonido
+C 0x6CF0 el cofre en la fila 0x0E, columna 0x10
+C 0x6D0D debajo, 4 casillas en blanco
+C 0x6D24 sin otra bola en marcha
+C 0x6D29 la bola: el paso 2 a la derecha
+C 0x6D34 mirando al otro lado, 32 pixeles mas alla
+C 0x6D42 hacia Wiz: el paso -2 si esta a la izquierda
+C 0x6D4E sube (1) o baja (2) segun la Y de Wiz
+C 0x6D5B la bola: estado, Y, X, paso
+C 0x6D6B el sonido del jefe
+C 0x6D7A fuera de la pantalla, se quita
+C 0x6D91 la X con su paso; la Y baja o sube un pixel
+C 0x6DA7 el sprite 6
+C 0x6DB4 el jefe vivo
+C 0x6DC1 el dibujo: la boca abierta (bit 0 de ix+3) y su sentido
+C 0x6DD6 0x8337: 0x26 bytes por dibujo
+C 0x6DE3 en su casilla del mapa
+C 0x6DED 0x873D: la musica de cada zona
+C 0x6DFF el sonido encendido
+C 0x6E16 la cuenta de la nota; a cero, la siguiente
+C 0x6E1A calla el canal
+C 0x6E23 el byte: 0xF_ orden; 0x0_ silencio; 0x1_-0xE_ nota (octava y nota)
+C 0x6E2E la octava x 24 + la nota x 2: el indice en la tabla de periodos 0x95CE
+C 0x6E43 el registro del periodo del canal (fino y grueso)
+C 0x6E50 abre el canal
+C 0x6E54 el byte siguiente: la duracion
+C 0x6E61 0xF0-0xFD: el volumen (registro 8 + canal) con el byte siguiente
+C 0x6E73 0xFE: repite (cuenta, direccion)
+C 0x6E8A acabada la repeticion, sigue
+C 0x6E8F 0xFF: salta a la direccion (vuelta) si el canal es de musica
+C 0x6E9C el efecto acabado: el canal vuelve a la musica guardada (8 bytes mas alla)
+C 0x6EBD el canal 0 -> bit 1; 1 -> 2; 2 -> 3 (con el acarreo)
+C 0x6EB8 el registro 7: el mezclador
+C 0x6EC8 con el sonido apagado (demostracion) no suena nada
+C 0x6ED2 el primer byte: los canales que usa
+C 0x6EE9 el mezclador: tonos de los tres canales abiertos, ruido cerrado
+C 0x6EF9 B: los canales que quedan; si no le toca, nada
+C 0x6EFC el canal de efecto (iy+1 <> 0): guarda la musica que tenia
+C 0x6F10 la direccion de la lista del canal
+C 0x6F14 iy+1: 1 si es efecto; la cuenta a 1 para empezar ya
+C 0x6F25 guarda tambien el principio (para repetir)
+C 0x6F2B el volumen del canal a 0x0F
+C 0x6F38 los registros 8, 9 y 10: el volumen de cada canal a E
+C 0x6F49 la interrupcion solo con el sonido
+C 0x6F51 escribe en la ROM: no hace nada
+C 0x6F54 R#7 = 1: el borde negro
+C 0x6F66 los textos del titulo (0x858C)
+C 0x6F6F el dibujo 0x852D en la fila 5 columna 6
+C 0x6F75 0x80 vueltas hasta la demostracion
+C 0x6F7A la espera de cada vuelta
+C 0x6F7F el color de las dos filas de la palabra cambia: 0x8589, tres colores
+C 0x6F92 el tercio 1, desde 0x2300: 0xB8 bytes
+C 0x6F98 el tercio 2, desde 0x2B00
+C 0x6FA2 la M del truco
+C 0x6FA5 el truco de la palanca
+C 0x6FA8 con la M, el boton B elige la ronda de salida (1-3)
+C 0x6FC3 la cifra en la fila 0, columna 2
+C 0x6FCA acabadas las vueltas, la demostracion
+C 0x6FD6 un boton: la partida
+C 0x6FE0 0xC0D5: las teclas 1, 5 y 0 pulsadas a la vez
+C 0x6FE7 el 1 (fila 0, bit 1)
+C 0x6FEE el 5 (fila 0, bit 5)
+C 0x6FF5 el 0 (fila 0, bit 0)
+C 0x6FFC las tres: el truco
+C 0x7004 B bytes de A
+C 0x700A GTSTCK 1: la palanca 1
+C 0x7013 suelta: lista para la siguiente
+C 0x7018 una vez por pulsacion
+C 0x7022 la direccion que toca (0x81F1)
+C 0x702D distinta: vuelve a empezar
+C 0x7035 la siguiente; con las 6, la M cambia
+C 0x7046 escribe en la ROM: no hace nada
+C 0x704D 0x4D la M; 0x40 un espacio
+C 0x7053 en la fila 0, columna 1
+C 0x706C 0x84A1 (1UP) o 0x863B (en blanco), en la fila 0 columna 4
+C 0x707F la cuenta del READY
+C 0x7088 acabada: el mapa
+C 0x708B cada 32 cuadros: el texto que parpadea
+C 0x7093 los textos 0x8631 y la ronda en (0x13, 0x0A)
+C 0x70A3 READY (0x862A) o en blanco (0x863B), en (0x0D, 8)
+C 0x70B1 los puntos cambiaron
+C 0x70BA en la fila 1, columna 2
+C 0x70C5 los puntos contra el record
+C 0x70D4 pasan: se copian al record
+C 0x70DA el record en la fila 1, columna 0x0C
+C 0x70E2 los ceros de la izquierda en blanco
+C 0x70F7 y el 0 final (los puntos van por decenas)
+C 0x70FB las 6 cifras: cada una con la suya y el acarreo
+C 0x7115 pintar los puntos
+C 0x711A los puntos de 0xC066 contra la proxima vida (0xC084)
+C 0x712B la proxima vida 20.000 mas alla
+C 0x713A el sonido de la vida extra
+C 0x7140 una vida mas
+C 0x715A las vidas que quedan (hasta 3 a la vista)
+C 0x7169 los sprites 20-22, en la Y 0xA8 desde la X 0x10
+C 0x717B el dibujo 0x64, color 0x0B
+C 0x7199 en la partida, el mando
+C 0x71A4 en la demostracion, al azar cada 16 cuadros
+C 0x71BE GTSTCK 0: las teclas de cursor
+C 0x71C5 1, 2 u 8: arriba
+C 0x71CB GTTRIG 3: el boton B de la palanca 1
+C 0x71D5 GTSTCK 1: la palanca 1
+C 0x71EC abajo en el teclado o la palanca (no en la demostracion)
+C 0x7207 GTTRIG 0: el espacio
+C 0x720F GTTRIG 1: el boton A de la palanca 1
+C 0x721D SNSMAT: el bit E de la fila D (pulsado = 0)
+C 0x7227 la demostracion anda a la derecha desde el cuadro 0x3C
+C 0x7233 en la demostracion, sin mando
+C 0x7239 GTSTCK 0, y si no la palanca 1
+C 0x7247 5-8: izquierda (0xFF); 2-4: derecha (1); 1: nada
+C 0x725A INIGRP: SCREEN 2
+C 0x725D R#7 = 1: el borde negro
+C 0x7263 R#1 = 0xE2: pantalla encendida, interrupciones, sprites de 16x16
+C 0x7272 los tres tercios
+C 0x727D 0x9646: los 256 patrones
+C 0x7288 los colores: 0xF0 (blanco sobre transparente)
+C 0x7294 los colores del marcador desde el caracter 0x0A
+C 0x72A3 los colores desde el caracter 0xA0 (0x9FF6)
+C 0x72B3 los sprites 0-31 de 0x9000
+C 0x72C1 sus espejos desde el 32
+C 0x72C9 los de 0x9400 desde el 50
+C 0x72D5 el espejo de un sprite de 16x16: las dos mitades cambiadas
+C 0x72EB los bits del byte al reves
+C 0x7306 el record
+C 0x7309 el marcador
+C 0x730C las variables a cero
+C 0x7328 los puntos a cero
+C 0x7330 la primera vida extra a 20.000
+C 0x7335 3 vidas; con el truco 1-5-0, 15
+C 0x7342 0x82A4: los objetos con que se empieza
+C 0x734D con el truco, uno mas de cada
+C 0x735B la musica 1
+C 0x7363 las puertas de la ronda: 0xFB bytes por ronda (0x7E21)
+C 0x7378 los cofres de las salas (0x811C)
+C 0x7383 el principio de la lista de tramos, en el tramo 4
+C 0x7393 TIME 10000 (0x8646)
+C 0x73A6 0xFF: el final
+C 0x73B2 0x7A46: 0xC1 bytes por ronda
+C 0x73DA la pantalla
+C 0x73E3 el mapa en RAM
+C 0x73EF E x 32
+C 0x73FC + D + la base
+C 0x7401 (fila + 1) x 8 - 1: la Y
+C 0x7407 0xC0CD-0xC159 a cero
+C 0x7414 el color del sombrero: 6
+C 0x741D los 32 sprites fuera
+C 0x742D ningun enemigo por ningun lado
+C 0x7433 los 4 enemigos (0x40 bytes) a cero
+C 0x743E cada uno en su sprite (8, 9, 10, 11 x 4) con su espera (0x32, 0x5A, 0x82, 0xAA)
+C 0x746B 0xC0F1-0xC103 a cero: el jefe y el enemigo grande
+C 0x748F Wiz de pie
+C 0x749A sin partida, quitado
+C 0x74B0 el mezclador: todo callado
+C 0x74B5 los 14 registros del PSG (0x95C0)
+C 0x74C8 los tres canales en silencio (0x865B, 0x8663, 0x866B)
+C 0x74E6 0x40: el espacio
+C 0x74F1 la posicion guardada
+C 0x74FD los sprites del enemigo grande y de dentro
+C 0x750E Wiz en la casilla (0x0B, 6); en el tramo 0x3A en la fila 0x0F
+C 0x751D la entrada de Wiz
+C 0x752E la zona 0, la musica 1
+C 0x7539 4 tramos atras (la pantalla son 28 columnas)
+C 0x7554 sin llegar al principio de la lista
+C 0x7561 la columna que entra
+C 0x756F sin pintar mientras se monta
+C 0x7577 31 columnas desplazadas: el mapa entero
+C 0x7584 y la ultima, pintando
+C 0x7596 el mapa en blanco y sin enemigos
+C 0x759C la musica 2
+C 0x75A9 las paredes de los lados
+C 0x75AC 0xAACE: 0x10A bytes por sala (19 x 14)
+C 0x75BC las casillas desde 0xC2
+C 0x75D0 la sala 8: el enemigo grande
+C 0x75DF la sala 9: el jefe o su cofre
+C 0x75F6 3 columnas de 8 bytes, en los tres tercios
+C 0x7624 0xB832: los patrones de la pared
+C 0x7633 0xB84A: sus colores
+C 0x7641 salas 0-2: la primera; 3-5: la segunda; 6 en adelante: la tercera
+C 0x765A desde la columna 2
+C 0x7664 el nibble alto: la casilla de la izquierda (0 = nada)
+C 0x7672 el bajo: la de la derecha
+C 0x7682 al final de la fila, la siguiente (4 columnas de borde)
+C 0x768E 0x7D81: 16 bytes por sala (4 enemigos de 4 bytes)
+C 0x76A1 los 4 primeros bytes de cada enemigo
+C 0x76B2 lo que habia debajo del cofre: blanco
+C 0x76C3 0xC4AE + sala x 3: (hay cofre, fila, columna)
+C 0x76E5 las 4 casillas del cofre
+C 0x76F6 0x813A: 5 bytes por sala
+C 0x7707 a 0xC06D
+C 0x771F pintada con 0xC2
+C 0x7724 la lista 0xC4CC: 5 bytes por puerta, 0xFF entre sala y sala
+C 0x773D las puertas de la sala
+C 0x7747 (fila, columna, destino, ...) hasta 0xFF
+C 0x7752 la puerta cerrada (0xB0)
+C 0x7757 la de llegada: Wiz ahi
+C 0x776A 6 casillas seguidas: A, A+1 arriba; A+2, A+3; A+4, A+5 abajo
+C 0x7792 la casilla de entrada
+C 0x77A2 de pie
+C 0x77AD la escena parada mientras entra
+C 0x77BB el enemigo grande y los enemigos en su sitio
+C 0x77D1 la puerta se abre y aparece Wiz
+C 0x77D4 desde la zona 0, guarda donde estaba
+C 0x77E7 0x7C89: las alturas de la zona 3
+C 0x77FA Wiz en la Y 0x76, X 0x77
+C 0x780A 19 filas: la pantalla entera
+C 0x7813 pintar el mapa y los sprites
+C 0x7821 las 4 plataformas quitadas
+C 0x7839 Wiz por encima de la Y 0x57: la pantalla baja
+C 0x7840 solo de pie o andando
+C 0x784E Wiz se queda en su sitio: 8 pixeles mas abajo
+C 0x785B por debajo de 0x6F y cayendo, la pantalla sube
+C 0x787D el mapa una fila abajo
+C 0x7892 la fila nueva arriba
+C 0x789E 8 filas por cada entrada de la lista
+C 0x78B5 un paso mas de altura
+C 0x78BF las plataformas bajan
+C 0x78C4 las nuevas que entren
+C 0x78C9 con la parada los enemigos se mueven con la pantalla
+C 0x78DE en la altura 0x91
+C 0x78E4 de la ronda 3 en adelante
+C 0x78EA sin los dos interruptores
+C 0x78F3 vuelve a la altura 0x48 (0x7C9B)
+C 0x7903 el mapa una fila arriba
+C 0x7914 la fila 20 por debajo
+C 0x7923 una fila atras
+C 0x792E un paso menos
+C 0x7935 las plataformas suben
+C 0x7964 fuera por arriba o por abajo, se quita
+C 0x797A el bloque de la lista: 0xFF es el final (0xC124)
+C 0x797B 0xB532: 0x80 bytes por bloque, 0x10 por fila
+C 0x79AC 16 bytes, 32 casillas desde 0x9F
+C 0x79AF con la zona acabada, en blanco
+C 0x79E3 la longitud
+C 0x79EC ancho y alto
+C 0x79F3 la fila siguiente
+C 0x79FD la direccion en la pantalla
+C 0x7A05 LDIRVM
+C 0x7A10 el registro R: el refresco de la memoria, que cambia con cada instruccion
+C 0x7A13 mezclado con el anterior y rotado
+C 0x7A23 0x40: el espacio
+C 0x7A37 256 vueltas de djnz

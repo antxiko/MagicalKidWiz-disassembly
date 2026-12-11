@@ -1,0 +1,114 @@
+B 0x4BA4 ===== CODIGO QUE NADIE LLAMA =====
+D 0x4BA4 0x4BAF sin_llamar_4ba4  11 bytes de codigo que no llama nadie (ninguna direccion 0x4BA4 en la ROM): ld a,(ix+0) / cp 8 / ld a,(ix+8) / ret nz / dec a / ret
+D 0x6BA8 0x6BC8 creditos_punteros  Los creditos (0x6B4E): 16 punteros a las lineas, desde la linea 8 de la subida
+D 0x6BC8 0x6C71 creditos_textos  Las lineas de los creditos: longitud y letras (0x40 espacio, 0x5D guion, 0x5F punto); "WIZARD-WIZ HAS COME TO / RESCUE THE BEAUTIFUL / PRINCESS.WITH YOUR HELP / HIS DEEDS WILL BE RECOR- / DED IN HISTORY AND HIS / NAME WILL LIVE ON AS A / FRIEND OF JUSTICE."; un 0 es una linea en blanco
+D 0x7059 0x706C sin_llamar_7059  19 bytes de codigo que no llama nadie: sumaria a los puntos tantas veces como vidas (ld hl,0xC00C ... call 0x70FB)
+D 0x718C 0x7199 sin_llamar_718c  13 bytes de codigo que no llama nadie: dos topes (B hasta 6, A hasta 7)
+B 0x7A3E ===== DATOS =====
+D 0x7A3E 0x7A46 sin_leer_7a3e  8 bytes que no lee ningun codigo: 02 E2 06 80 00 36 07 0D (valores de registros del VDP)
+D 0x7A46 0x7C89 tramos_rondas  La zona 0 de cada ronda: 3 listas de 0xC1 bytes (0x73B2 copia la de la ronda a 0xC3ED). Cada tramo, 2 bytes: el numero (0-8, sus 8 columnas en 0xA2F6) y los bits (0-2 el tipo de enemigo, 4 enemigo grande, 5 premio ya salido, 6 bloque, 7 cofre); 0xFF el final
+D 0x7C89 0x7CBC zona3_alturas  La zona 3: 2 bytes por bloque de 8 filas (el dibujo en 0xB532, el tipo de enemigo) hasta 0xFF; la ronda 3 vuelve a 0x7C9B sin los interruptores
+D 0x7CBC 0x7D41 zona3_plataformas  Las plataformas de la zona 3: 22 de 6 bytes (altura, estado, fila, columna, extremos) y 0xFF
+D 0x7D41 0x7D49 premios_colores  El color de cada uno de los 8 premios de los bloques (0x48C4)
+D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (centenas, millares) para 0x70FB
+D 0x7D59 0x7D81 bloques_columna  Los 8 bloques que se rompen: 5 casillas cada uno (las columnas que entran con el bit 6 del tramo)
+D 0x7D81 0x7E21 salas_enemigos  Los enemigos de cada una de las 10 salas: 4 de 4 bytes (estado, Y, X, tipo)
+D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (fila, columna, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
+D 0x8112 0x811C puente  Las 5 casillas (fila, columna) del puente del objeto 8
+D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, fila, columna); se copian a 0xC4AE
+D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, columna, fila, extremos); 0 = ninguna
+D 0x816C 0x8195 curva_salto  La curva del salto en pixeles por cuadro hasta 0x80: Wiz salta desde 0x8172; la muerte lee un byte de cada dos desde 0x816C; el vuelo del final, todos desde 0x816C
+D 0x8195 0x81D1 curva_disparo5  La curva del disparo del objeto 9 (tipo 5): el paso de la Y en cada cuadro
+D 0x81D1 0x81E6 curva_enemigo  La curva del salto de los enemigos, hasta 0x80
+D 0x81E6 0x81F1 curva_jefe  La curva del salto del jefe, hasta 0x80
+D 0x81F1 0x81F7 truco_palanca  Las 6 direcciones del truco de la palanca 1 en el titulo: 5 5 3 1 1 7 (abajo, abajo, derecha, arriba, arriba, izquierda)
+D 0x81F7 0x81F8 truco_fin  0xFF detras del truco (no se lee: la cuenta para en 6)
+D 0x81F8 0x821E jefe_vacio  El jefe en el mapa sin dibujo: 6 x 6 casillas 0x40 (se pinta debajo en cada paso)
+D 0x821E 0x823E ola_tipo6  La ola del enemigo de tipo 6: 32 pasos de Y
+D 0x823E 0x825E ola_tipo7  La ola del enemigo de tipo 7
+D 0x825E 0x8266 enemigos_colores  El color de cada tipo de enemigo (0-7)
+D 0x8266 0x826B jefe_colores  El color de la cara del jefe en cada zona (0-4; 0 sin jefe)
+D 0x826B 0x8273 enemigos_muertos  El dibujo de cada tipo al morir
+D 0x8273 0x8279 enemigos_caen  El dibujo de cada tipo al caer
+D 0x8279 0x827E tipo5_dibujos  Los dibujos del enemigo de tipo 5
+D 0x827E 0x8282 grande_estados  El estado siguiente del enemigo grande al cambiar de rumbo
+D 0x8282 0x8292 enemigos_puntos  Los puntos de cada tipo de enemigo: 2 cifras (decenas, centenas)
+D 0x8292 0x829A enemigos_golpes  Los golpes que aguanta cada tipo
+D 0x829A 0x829F balas_colores  El color de cada bala o premio que cae (0x16F)
+D 0x829F 0x82A4 jefe_golpes  Los golpes que aguanta el jefe de cada zona
+D 0x82A4 0x82AE objetos_iniciales  Los objetos con que se empieza la partida (10)
+D 0x82AE 0x82AF objetos_iniciales_fin  Un 0 que no se lee
+D 0x82AF 0x82F1 objetos_dibujos  Los dibujos de los 11 objetos: ancho 2, alto 2 y 4 casillas (el marcador y lo que sale del cofre)
+D 0x82F1 0x82F7 objeto_vacio  El hueco de un objeto que no hay: 4 casillas en blanco
+D 0x82F7 0x82FD cofre_cerrado  El cofre cerrado: 0xE0-0xE3
+D 0x82FD 0x8305 final_casillas  4 parejas de casillas que se ponen en el mapa al acabar la ronda 3
+D 0x8305 0x8337 mensajes_bloques  5 bloques de 4 x 2 casillas (2 de ancho y alto + 8): los rotulos de la salida y del final
+D 0x8337 0x841B jefe_dibujos  Los 6 dibujos del jefe: 6 x 6 casillas (boca cerrada o abierta, mirando a un lado u otro, y uno mas)
+D 0x841B 0x849F dibujo_final  El dibujo del final: 12 lineas de 11 casillas, que se pintan una a una (0x69D8)
+D 0x849F 0x84C2 textos_marcador  Los textos del marcador (fila, columna, longitud, letras): SCORE, HI-SCORE, TIME
+D 0x84C2 0x84CF game_over  GAME OVER: una entrada de lista (0x0A, 0x17) cuyo texto usa el codigo en 0x84C4 con su propia posicion
+D 0x84CF 0x84F5 textos_bonus  CONGRATULATIONS y BONUS ... PTS
+D 0x84F5 0x8502 textos_time_over  TIME OVER
+D 0x8502 0x8523 textos_dragon  DRAGON DIED! y BONUS ... PTS
+D 0x8523 0x852D titulo_colores_filas  Los colores del titulo: 5 parejas (fila, color)
+D 0x852D 0x8589 titulo_dibujo  El nombre del titulo: 5 filas de 18 casillas
+D 0x8589 0x858C titulo_colores  Los 3 colores con que cambia el nombre
+D 0x858C 0x85CA textos_titulo  PUSH SPACE KEY, (c) SONY CORP. y (c) SEIBU KAIHATSU
+D 0x85CA 0x8604 textos_princesa  SORRY! I'M NOT / REALLY A PRINCESS. / TRY NEXT ROUND!
+D 0x8604 0x860D texto_player  "PLAYER 1" (longitud 8): no lo lee nadie
+D 0x860D 0x862A textos_earth  SORRY! / RETURN TO EARTH!
+D 0x862A 0x8631 texto_ready  READY!
+D 0x8631 0x863B texto_round  ROUND
+D 0x863B 0x8642 texto_blanco  6 espacios (lo que borra el READY)
+D 0x8642 0x8646 sin_leer_8642  4 bytes que no lee nadie
+D 0x8646 0x864D time_inicial  El TIME de salida: 0 0 0 0 1 (10000) y dos ceros
+B 0x864D ===== SONIDO =====
+D 0x864D 0x865B musica_0  La musica 0, el silencio: cabecera (0xFF = musica en bucle; los tres canales a 0x8654) y su lista: registro 7 = 0xBF (todo cerrado), 0x80 cuadros callado y vuelta
+D 0x865B 0x8673 canales_callados  Los 3 canales al arrancar: 8 bytes cada uno (registro del canal, tipo, cuenta, nota, puntero)
+D 0x8673 0x86BD musica_jefe  La musica del jefe
+D 0x86BD 0x873D sonido_86bd  Efecto (0x00) de la ronda acabada
+D 0x873D 0x8749 musicas_zonas  La musica de cada zona (0xC0CB): 6 punteros
+D 0x8749 0x8B1D musica_1  La musica 1 (la zona 0): cabecera y las tres listas (0x8750, 0x888B, 0x89E6)
+D 0x8B1D 0x8B24 musica_2  La musica 2 (las salas): solo cabecera; los tres canales tocan la segunda lista de la musica 1
+D 0x8B24 0x8B2B musica_3  La musica 3 (la zona 3): los tres canales con la tercera lista de la musica 1
+D 0x8B2B 0x8B4D sonido_8b2b  Un efecto que no pide nadie (ninguna direccion 0x8B2B en la ROM)
+D 0x8B4D 0x8C15 sonido_ready  La musica del READY
+D 0x8C15 0x8C49 sonido_muerto  Efecto: enemigo muerto
+D 0x8C49 0x8CF5 sonido_jefe  Efecto: el jefe lanza su bola, y sus pasos al morir
+D 0x8CF5 0x8D05 sonido_golpe  Efecto: golpe
+D 0x8D05 0x8D2B sonido_salto  Efecto: salto
+D 0x8D2B 0x8E1F musica_final  La musica del final de la partida
+D 0x8E1F 0x8E37 sonido_muerte  La musica de la muerte
+D 0x8E37 0x8E59 sonido_vida  Efecto: vida extra
+D 0x8E59 0x8EAF musica_game_over  La musica del GAME OVER
+D 0x8EAF 0x8ECD sonido_disparo  Efecto: disparo
+D 0x8ECD 0x8F8D sonido_objeto  Efecto: objeto usado, puente, interruptor
+D 0x8F8D 0x8FE7 musica_4  La musica 4 (el enemigo grande)
+D 0x8FE7 0x9000 relleno_8fe7  Ceros hasta 0x9000
+B 0x9000 ===== GRAFICOS =====
+D 0x9000 0x9400 sprites  32 dibujos de sprites de 16x16 (32 bytes): se copian a 0x3800 y, al reves, a 0x3C00
+D 0x9400 0x95C0 sprites_2  14 dibujos mas para la VRAM 0x3E40
+D 0x95C0 0x95CE psg_inicial  Los 14 registros del PSG al arrancar (0x74B0)
+D 0x95CE 0x963E periodos  Los periodos del PSG de cada nota: 56 palabras (12 por octava)
+D 0x963E 0x9646 sin_leer_963e  8 bytes detras de la tabla que no lee nadie
+D 0x9646 0x9E46 patrones  Los 256 patrones de 8x8 de cada tercio (la cara del jefe, de 0x9946)
+D 0x9E46 0x9FF6 colores_0a  Los colores de los caracteres 0x0A-0x3F
+D 0x9FF6 0xA2F6 colores_a0  Los colores de los caracteres 0xA0-0xFF
+D 0xA2F6 0xA84E tramos  Los 9 tramos de la zona 0: 8 columnas de 19 casillas (0 = transparente)
+D 0xA84E 0xA94E sprites_invencible  8 sprites de Wiz invencible (objeto 5)
+D 0xA94E 0xA9CE sprites_grande  4 sprites del enemigo grande
+D 0xA9CE 0xAACE premios_sprites  El sprite de cada uno de los 8 premios (32 bytes)
+D 0xAACE 0xB532 salas  Las 10 salas: 19 filas de 14 bytes, 2 casillas por byte (+ 0xC2)
+D 0xB532 0xB832 zona3_bloques  Los 6 bloques de la zona 3: 8 filas de 16 bytes, 2 casillas por byte (+ 0x9F)
+D 0xB832 0xB84A paredes_patrones  Los patrones de las 3 paredes de las salas
+D 0xB84A 0xB862 paredes_colores  Sus colores
+D 0xB862 0xB8A2 sprites_zona3  2 sprites de la zona 3 (los 10 y 11)
+D 0xB8A2 0xB9AC zona4_dibujo  La zona 4: 19 filas de 14 bytes (+ 0xCC)
+D 0xB9AC 0xB9CC sprite_zona3  El sprite 12 de la zona 3
+D 0xB9CC 0xBAD6 zona1_dibujo  La zona 1: 19 filas de 14 bytes (+ 0x9F)
+D 0xBAD6 0xBB36 objeto9_dibujos  El dibujo del objeto 9 segun cuantos haya: 3 de 32 bytes
+D 0xBB36 0xBCFE salida_columnas  La salida (zona 5): 24 columnas de 19 casillas
+D 0xBCFE 0xBF2E titulo_patrones  Los patrones del nombre del titulo
+D 0xBF2E 0xBF8E salida_patrones  Los patrones de la salida
+D 0xBF8E 0xBFEE salida_colores  Sus colores
+D 0xBFEE 0xC000 relleno_final  Ceros hasta el final del cartucho

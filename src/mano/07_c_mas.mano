@@ -1,0 +1,80 @@
+C 0x41D1 una vuelta menos de espera
+C 0x41D4 hasta 0x1000
+C 0x4293 la cifra baja uno
+C 0x4295 sin pasar de 0 a 0xFF, acabado
+C 0x4299 de 0 a 9 y la siguiente cifra
+C 0x429C la cifra de la izquierda
+C 0x44E0 el siguiente objeto
+C 0x44E1 pasado el 10, ninguno (0)
+C 0x44E8 cuantos hay de ese
+C 0x451B 16 pixeles por objeto
+C 0x464F el dibujo 0x30, al reves con el bit 7 del paso
+C 0x4829 una fila
+C 0x482C 28 casillas
+C 0x4833 la fila siguiente del mapa (32 bytes)
+C 0x4837 HL a la pila; la direccion en la pantalla
+C 0x4838 la fila siguiente de la pantalla (32 bytes)
+C 0x483B DE = la pantalla; HL = el mapa
+C 0x483E las 19 filas
+C 0x4840 las interrupciones otra vez
+C 0x4882 5 bytes por bloque
+C 0x4890 guarda la casilla del mapa
+C 0x4892 B se guarda en A mientras BC hace de 32
+C 0x4896 la fila siguiente del mapa
+C 0x4899 las 5 filas
+C 0x489D y pone el bloque: 5 filas desde 0x7D59
+C 0x48AB 19 bytes por columna
+C 0x48BB HL + 32: la fila siguiente
+C 0x48C0 las filas
+C 0x49EB H = Y - 16
+C 0x4A65 pone el bit de suelo C
+C 0x4A77 las casillas 0xA0-0xA6
+C 0x4A82 0xC2: la plataforma
+C 0x4A86 0xA1: la plataforma de la zona 3
+C 0x4C81 el paso (ix+3)
+C 0x4C87 0xFF: la curva acabo, cae
+C 0x4C8A dos bytes por paso: lee uno de cada dos
+C 0x4C90 0x80: el final
+C 0x4C94 la Y con el paso
+C 0x4DC3 la fila de abajo: Y | 0x0F - 0x10
+C 0x4F18 los vivos (estado 2 o mas)
+C 0x4F1F la X al reves que el mapa
+C 0x50B6 el color
+C 0x50B9 el tipo 0
+C 0x517E el paso a su lado
+C 0x5181 la X de Wiz
+C 0x5187 el tipo 1
+C 0x5206 muere
+C 0x520D con sus puntos
+C 0x53DE la puerta siguiente: 5 bytes
+C 0x5407 la puerta siguiente: 5 bytes
+C 0x55A0 la marca del premio
+C 0x56CB uno mas
+C 0x56CD los 8
+C 0x57B1 32 bytes por dibujo
+C 0x57DE la de la derecha, del cofre
+C 0x57E5 una columna a la izquierda
+C 0x58A9 Wiz es de 32 de alto: su Y + 16
+C 0x58B0 IX con 16 mas
+C 0x5980 HL x 2; con acarreo, + 5: H x 5 en 8 vueltas
+C 0x59A2 las coordenadas guardadas
+C 0x59A4 D = la columna, E = la fila
+C 0x59A6 la casilla en el mapa
+C 0x59AC la casilla nueva
+C 0x59AD B <> 0: dio en algo
+C 0x59B1 sin cambiar nada
+C 0x59B5 B <> 0: dio en algo
+C 0x59FA 0xE2: abajo a la izquierda
+C 0x5A01 0xE3: abajo a la derecha
+C 0x5A88 6 bytes por objeto
+C 0x5BDE el disparo del objeto 9 explota: 10 golpes
+C 0x5CCA un eje mas
+C 0x5CD1 la X
+C 0x5CD9 un pixel hacia el
+C 0x5D10 la X
+C 0x5D17 el estado: 2 o 3 segun el lado
+C 0x5D20 la X nueva
+C 0x5D26 el estado (el sentido)
+C 0x5DEC 0x827E: el estado siguiente
+C 0x5DF4 el estado - 1 de indice
+C 0x5DF7 el estado nuevo

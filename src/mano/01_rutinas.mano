@@ -1,0 +1,316 @@
+D 0x4000 0x4010 cabecera  Cabecera del cartucho: AB e INIT 0x4010
+B 0x4010 ===== ARRANQUE Y BUCLE PRINCIPAL =====
+L 0x4010 init  INIT de la cabecera, que no vuelve: pila propia, la pagina 2 con la ranura del cartucho, sonido, pantalla y H.TIMI; luego el titulo y el juego
+L 0x404D titulo_y_partida  El titulo (0x6F63); al volver, la partida (o la demostracion) desde la primera entrada
+L 0x4065 empieza_vida  Pantalla, vidas y entrada a la zona en que estaba Wiz
+L 0x4093 entra_en_escena  La musica de la zona y la espera del READY (0x2B0 cuadros)
+L 0x40A2 bucle_del_juego  Un cuadro de juego: espera la interrupcion y mueve, comprueba y pinta todo
+L 0x41E5 pinta_game_over  GAME OVER en la fila 0x0C columna 0x0C (texto 0x84C4)
+L 0x41F3 pagina2_cartucho  Copia la ranura de la pagina 1 (la del cartucho) a la pagina 2: los 32 KB a la vista
+L 0x4203 mando_2_de_prueba  Con un boton pulsado, el boton A de la palanca 2 y una direccion: arriba el TIME de nuevo, derecha un objeto de cada, abajo la vida extra, izquierda la muerte
+L 0x4244 mapa_cambiado  Pide repintar el mapa de la pantalla (0xC0E1 = 1)
+L 0x424A byte_del_tramo  A = el byte de atributos del tramo que esta entrando (el siguiente al de 0xC3D9)
+L 0x4250 cuenta_el_tiempo  Resta una unidad al TIME; a cero, la muerte por tiempo
+L 0x42A8 vida_extra_baja  La vida extra que cae: la quita al llegar arriba
+L 0x42C1 pinta_vida_extra  El sprite de la vida extra que cae (dibujo 0x64, color 0x0B) en 0x1B78
+L 0x42D6 color_del_jefe  A = el color de la cara del jefe de la zona (tabla 0x8266)
+L 0x42E2 arranca_el_jefe  Si se pidio, pone al jefe en marcha: su cara en la pantalla, su estado y su musica
+L 0x4347 carga_sprites_pedidos  Copia a la VRAM los sprites que se pidieron en este cuadro (0xC160, 0xC161, 0xC147, 0xC148)
+L 0x43FB pinta_cara_jefe  La cara del jefe en los tercios 2 y 3 de los patrones (0x9946, 0x1E0 bytes)
+L 0x4407 copia_cara_jefe  LDIRVM de los 0x1E0 bytes de la cara del jefe (0x9946) a DE
+L 0x4410 colorea_cara_jefe  Los colores de la cara del jefe en los tercios 2 y 3 (0xC146)
+L 0x441C rellena_color_cara  Rellena 0x1E0 bytes de la VRAM con el color de 0xC146
+L 0x442B pinta_objeto5  El sprite del objeto 5 (0xC105) segun su estado
+L 0x4486 pinta_objetos  Los 10 objetos del marcador (el dibujo lleno o vacio) y la cuenta del objeto 10
+L 0x44C2 cambia_de_objeto  Con la tecla de cambiar, el siguiente objeto que haya (0xC104)
+L 0x450A pinta_cursor_objeto  El cursor sobre el objeto elegido (4 sprites en 0x1B7C)
+L 0x452F pide_enemigo_grande  Con el bit 4 del tramo, el enemigo grande; espera a que no haya enemigos cerca y lo pone
+L 0x454D pide_enemigo_grande_ya  Pide el enemigo grande con la musica 4
+L 0x45BE pide_objeto_que_cruza  En la zona 0, con el objeto 9 en el marcador y Wiz de pie, el objeto que cruza
+L 0x4615 pinta_disparo  El sprite del disparo (0xC165) en 0x1B00 segun su tipo
+L 0x465E pinta_bala_enemiga  El sprite de la bala enemiga (0xC16B) en 0x1B04
+L 0x468A pon_sprite  Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
+L 0x469F parpadea_agua  Las casillas 0xBF de la fila 8 parpadean (agua) al azar
+L 0x46C9 mueve_premio  El premio en pantalla se mueve con el desplazamiento; fuera, se quita
+L 0x46E5 desplaza_mapa  El desplazamiento de una columna (0xC162): mueve el mapa en RAM y mete la columna nueva
+L 0x46FA desplaza_izquierda  Una columna hacia la izquierda: corre el mapa y mete la columna de la derecha
+L 0x477A desplaza_derecha  Una columna hacia la derecha: corre el mapa y mete la columna de la izquierda
+L 0x4813 pinta_mapa  Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantalla 0x1842
+L 0x4842 guarda_posicion  Guarda el puntero de tramos y la columna (0xC3D9, 5 bytes) en 0xC3DE
+L 0x484A vuelve_posicion  Recupera el puntero de tramos y la columna guardados (0xC3DE)
+L 0x4856 columna_del_tramo  HL = la primera columna del tramo A (0xA2F6 + A x 0x98: 8 columnas de 19)
+L 0x486D bloque_en_columna  Mete el bloque de la columna (5x5 de 0x7D59) en la columna que entra
+L 0x48A1 columna_n_del_tramo  HL = la columna B del tramo A
+L 0x48B0 mete_columna  Copia una columna de 19 casillas de DE al mapa en HL (el 0 no se copia)
+L 0x48C4 prepara_bloque  Con el bit 6 del tramo, prepara el bloque de la columna y el premio
+L 0x491E mueve_cofre  El cofre que se abre se mueve con el desplazamiento
+L 0x4946 cofre_izquierda  El cofre de la columna sale por la izquierda
+L 0x4954 cofre_derecha  El cofre de la columna sale por la derecha
+L 0x4961 quita_cofre  Devuelve las 4 casillas de debajo del cofre
+L 0x4987 pon_cofre  Con el bit 7 del tramo, el cofre en una de dos casillas al azar
+L 0x49DB pixel_a_casilla  H = Y, L = X en pixeles -> fila y columna del mapa
+L 0x49EB choques_arriba  Los choques de un objeto 16 pixeles mas arriba
+L 0x49EF choques  B = los choques de un objeto en (H = Y, L = X): bits 0-1 suelo, 2-3 techo, 4-5 lados, 7 especial
+L 0x4A01 choque_izquierda  El lado izquierdo del objeto
+L 0x4A25 choque_derecha  El lado derecho del objeto
+L 0x4A49 choque_suelo  El suelo bajo el objeto (C = el bit a poner)
+L 0x4A82 casilla_especial  Bit 7 si la casilla es 0xC2 o 0xA1 (las que mueven a Wiz)
+L 0x4A8C casilla  A = la casilla del mapa en (L fila, H columna)
+B 0x4A9A ===== LA INTERRUPCION =====
+L 0x4A9A interrupcion  H.TIMI: la cuenta de cuadros y, si toca, los movimientos de cada cuadro; el sonido siempre
+L 0x4AE6 pausa  Con la tecla de pausa (fila 7 bit 4) calla el sonido y espera a que se pulse otra vez
+L 0x4B0D lee_pausa  Z si la tecla de la fila 7 bit 4 (STOP) esta pulsada
+L 0x4B15 cuenta_objeto3  Resta la cuenta del objeto 3 (0xC10E); a cero, se acaba
+L 0x4B2B mueve_disparo  El disparo (0xC165): avanza, sube o baja segun el tipo, y se va fuera de la pantalla
+L 0x4B7F mueve_bala_enemiga  La bala enemiga (0xC16B): avanza y se va fuera
+L 0x4B9C cuenta_cuadro  Suma 1 a la cuenta de cuadros de 16 bits (0xC0DE)
+L 0x4BAF escribe_vram  WRTVRM de A en HL y HL + 1
+L 0x4BB4 sprite_fuera  Sprite fuera (Y = 0xD1) y HL al siguiente
+L 0x4BBD pinta_premio  El premio (0xC0E5): sus colores en 0x3F40 y su sprite en 0x1B60
+B 0x4BF6 ===== WIZ =====
+L 0x4BF6 mueve_wiz  Wiz en cada cuadro (uno si y otro no con 0xC083 = 1): cae, salta, anda o muere
+L 0x4C58 wiz_cae_abajo  Wiz cae por debajo de la pantalla: en la zona 3 sale, en la 5 acaba, si no muere
+L 0x4C6E pinta_vidas_pedido  Pide repintar las vidas (0xC159 = 0xFF)
+L 0x4C74 wiz_muere  La muerte: el salto de la tabla 0x816C y la caida hasta abajo
+L 0x4CAA pierde_vida  Una vida menos; sin vidas, la partida acaba (bit 0 de 0xC002)
+L 0x4CC1 wiz_de_pie  Wiz quieto en la Y 0x0F, X 0x58, estado 3
+L 0x4CE2 wiz_salta  El salto: el impulso mientras se mantiene el boton (0xC171) y la curva de 0x8172
+L 0x4DA5 wiz_aterriza  Wiz toca el suelo: lo encaja en la fila y pasa a estar de pie
+L 0x4DB5 encaja_en_fila  A = la Y encajada en la fila de 16 pixeles
+L 0x4DCA wiz_choca_techo  Wiz da con la cabeza: pasa a caer
+L 0x4DD6 wiz_anda  Lee el mando y anda: choca, desplaza la pantalla o cambia de escena en los bordes
+L 0x4E10 wiz_anda_dentro  Anda dentro (zonas 1-5): mueve la X y mira los bordes
+L 0x4E2E wiz_sale_zona5  En la zona 5, al llegar al borde se acaba la ronda (zona 6)
+L 0x4E5C wiz_sale_zona4  En la zona 4, con el jefe vencido, pasa a la salida (zona 5)
+L 0x4E87 wiz_cruza_zona3  En la zona 3, los bordes llevan al otro lado y cambian los interruptores
+L 0x4EEF mueve_con_scroll  Los enemigos y la bala se mueven con el desplazamiento de la pantalla
+L 0x4F3F borde_del_nivel  Z si el nivel ya no puede desplazarse hacia ese lado
+L 0x4F5B choca_al_andar  A <> 0 si Wiz choca con una pared al andar hacia D
+L 0x4F7B pide_desplazar  Suma el paso de Wiz y, cada 8 pixeles, pide desplazar una columna
+L 0x4FA1 wiz_de_pie_ya  Wiz pasa a estar de pie con su sentido
+L 0x4FAD botones  El boton de salto y el de disparo
+L 0x4FB3 boton_salto  El boton de salto: empieza el salto si Wiz esta de pie y no pisa una puerta
+L 0x5030 boton_disparo  El boton de disparo: el disparo o el objeto elegido
+L 0x50E9 usa_objeto  El objeto elegido hace lo suyo (0xC118: 1-9)
+L 0x5114 usa_objeto8  Objeto 8: el puente de 0x8112
+L 0x5126 usa_objeto9  Objeto 9: el disparo de tipo 5
+L 0x5164 usa_objeto1  Objeto 1: el disparo de tipo 1 (y suelta al enemigo atrapado)
+L 0x518B suelta_atrapado  El enemigo atrapado sale disparado
+L 0x51A7 lanza_atrapado  Pone al enemigo atrapado en el sitio de Wiz, lanzado
+L 0x51C7 usa_objeto2  Objeto 2: la parada (todo quieto 0x300 cuadros)
+L 0x51D6 usa_objeto3  Objeto 3: 0x200 cuadros (0xC10D)
+L 0x51E2 usa_objeto4  Objeto 4: mata a todos los enemigos de la pantalla
+L 0x522F usa_objeto5  Objeto 5: invencible 0x300 cuadros, con los sprites 0xA84E
+L 0x524A usa_objeto6  Objeto 6: el objeto 5 (0xC105) durante 0x500 cuadros
+L 0x5261 usa_objeto7  Objeto 7: quita los efectos de los premios (0xC14F-0xC151) y el paso lento
+L 0x5274 gasta_objeto  Resta uno del objeto elegido; sin ninguno, deja de estar elegido
+L 0x5297 abre_puerta  La animacion de la puerta: las casillas 0x30 y 0x36 alternan y Wiz desaparece
+L 0x52F8 mira_puerta  Wiz sobre una puerta (casilla 0xB2) o sobre la 0xAA: a donde lleva
+L 0x5350 entra_puerta  Abre la puerta y va a lo que diga 0xC062
+L 0x5385 puerta_de_dentro  Las puertas de las zonas 1-2: la lista de la ronda (0xC4CC, 5 bytes cada una)
+L 0x53C4 puerta_a_otra  La puerta lleva a otra puerta de la misma sala
+L 0x5411 entra_zona2  Entra en las salas (zona 2)
+L 0x5431 entra_zona1  Entra en la zona 1 (dibujo 0xB9CC)
+L 0x5485 entra_zona4  Entra en la zona 4, la del jefe (dibujo 0xB8A2)
+L 0x54C6 wiz_sin_suelo  Wiz de pie sin suelo debajo: pasa a caer
+B 0x54E9 ===== CHOQUES =====
+L 0x54E9 choques_de_sprites  Si el VDP marca choque de sprites: Wiz con enemigos, balas, jefe, premios
+L 0x55DD choques_objeto5  El objeto 5 contra los enemigos
+L 0x566B coge_premio  Wiz toca el premio: los puntos y lo que hace (0xC0E9)
+L 0x56C6 todos_los_objetos  Un objeto mas de cada uno de los 8 primeros
+L 0x56DC puntos_del_premio  Los puntos del premio A (tabla 0x7D49)
+L 0x56F0 choca_objeto_que_cruza  Wiz con el objeto que cruza: lo empuja
+L 0x572B coge_vida_extra  Wiz coge la vida extra que cae
+L 0x574C coge_cofre  Wiz toca el cofre abierto: el objeto que tenga
+L 0x57A8 pinta_objeto9  El dibujo del objeto 9 segun cuantos haya (0xBAD6)
+L 0x57C0 cierra_cofre  Quita el cofre y devuelve lo que habia debajo
+L 0x5800 movimientos_cuadro  Los choques del disparo con el mapa, el cofre y los enemigos
+L 0x5893 cerca  CY si los objetos IX e IY estan a menos de 12 pixeles
+L 0x58A9 cerca_wiz  CY si estan cerca, con la Y de IX 16 mas abajo
+L 0x58B0 cerca_grande  CY si IX toca al enemigo grande (32 de alto)
+L 0x58C4 disparo_contra_mapa  El disparo rompe o se para en las casillas
+L 0x58FC disparo_en_casilla  Lo que hace el disparo en una casilla
+L 0x592C para_disparo  Quita el disparo (salvo el de tipo 5)
+L 0x5937 arranca_plataforma  El disparo en la casilla 0xC2 pone en marcha la plataforma
+L 0x5945 rompe_bloque  El disparo golpea un bloque: a los 3 golpes, la casilla de debajo
+L 0x59B7 suelta_premio  El bloque roto suelta el premio
+L 0x59DA casilla_del_disparo  A = la casilla bajo el disparo
+L 0x59E7 abre_cofre  El disparo en el cofre: se abre y muestra su objeto (tabla 0x82B1)
+L 0x5AD0 wiz_toca_enemigo  Wiz toca un enemigo: lo atrapa (tipo 4) o muere
+L 0x5AF7 mata_wiz  Wiz muere: estado 8 y la musica de la muerte
+L 0x5B1F disparo_toca_enemigo  El disparo da a un enemigo: los golpes que aguanta (0x8292)
+L 0x5B41 enemigo_muerto  El enemigo muere: sus puntos (0x8282) y la vida extra cada 8
+L 0x5B81 pide_vida_extra  En la zona 0, la vida extra empieza a caer
+L 0x5B9C disparo_al_jefe  El disparo da al jefe: los golpes
+L 0x5BE8 golpe_al_jefe  Suma A golpes al jefe; con los de la tabla 0x829F, muere
+L 0x5C29 wiz_toca_jefe  Wiz invencible toca al jefe: golpe
+L 0x5C66 mueve_objeto5  El objeto 5 persigue al enemigo mas cercano o a Wiz
+L 0x5D5B mueve_objeto_que_cruza  El objeto que cruza avanza 2 pixeles hasta salir
+L 0x5D84 pinta_objeto_que_cruza  Sus dos sprites en 0x1B10
+L 0x5DB1 mueve_enemigo_grande  El enemigo grande vuela, cambia de sentido al azar y suelta balas
+L 0x5E93 quita_enemigo_grande  Quita el enemigo grande y vuelve la musica
+L 0x5EB5 cuenta_efectos  Las cuentas de la parada, el golpe y la invencibilidad
+L 0x5F01 mueve_plataforma  La plataforma de la sala va y viene (0xC06D) y lleva a Wiz
+L 0x5F5A pon_tres  Pone A en 3 casillas seguidas de IY
+L 0x5F64 lleva_a_wiz  La plataforma arrastra a Wiz 8 pixeles
+L 0x5F8A busca_plataforma  En la zona 3, la plataforma de la altura que entra (tabla 0x7CBC)
+L 0x5FD1 mueve_plataformas  Las 4 plataformas de la zona 3
+L 0x5FF0 mueve_una_plataforma  Una plataforma de la zona 3: va y viene entre dos columnas
+L 0x6026 lleva_a_wiz3  La plataforma de la zona 3 lleva a Wiz
+L 0x605B pon_cuatro  Pone A en 4 casillas de la plataforma
+B 0x6073 ===== ENEMIGOS =====
+L 0x6073 mueve_enemigos  Uno de los 4 enemigos en cada cuadro (0xC0DE): nace, anda, salta, cae o muere
+L 0x6104 nace_enemigo  Un enemigo nuevo segun su tipo, por la izquierda o la derecha
+L 0x61CF enemigo_muere  El enemigo muerto sube y se va
+L 0x6202 enemigo_aterriza  El enemigo toca el suelo
+L 0x6210 enemigo_anda  El enemigo anda segun su tipo (6: vuela con 0x821E; 7: con 0x823E)
+L 0x625E enemigo_ola  Sube y baja con la tabla HL y avanza 2 pixeles
+L 0x631A dispara_enemigo  El enemigo suelta una bala (0xC16B)
+L 0x6358 enemigo_da_vuelta  El enemigo choca con una pared y se da la vuelta
+L 0x637D enemigo_salta_si  El enemigo de tipo 2 salta si Wiz esta abajo
+L 0x63A6 enemigo_salta  El salto del enemigo (tabla 0x81D1)
+L 0x63E5 enemigo_a_saltar  Pone al enemigo a saltar
+L 0x63F4 enemigo_vuela  El enemigo sube con la tabla 0x81D1
+L 0x6415 enemigo_cae_si  El enemigo sin suelo cae
+L 0x6431 enemigo_cae  La caida del enemigo, 4 pixeles por cuadro
+L 0x6454 quita_enemigo  Quita el enemigo y prepara el siguiente (espera al azar)
+L 0x6489 un_enemigo_menos  Resta uno de los enemigos de su lado (0xC0E2)
+L 0x6494 tipo_de_enemigo  A = el tipo del enemigo que nace (del tramo o de la zona 3)
+L 0x64AB pinta_enemigo_grande  Los 4 sprites del enemigo grande en 0x1B64
+L 0x6515 pon_dos_sprites  Dos sprites, uno encima del otro: D y E dibujos, B y C colores
+L 0x6540 pinta_enemigos  El enemigo grande y uno de los 4 enemigos (por turno)
+L 0x6546 pinta_enemigo  El sprite del enemigo IX segun su tipo y estado
+L 0x6634 enemigo_de_turno  IX = el enemigo de este cuadro (0xC099)
+L 0x6647 pinta_wiz  Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+L 0x6660 dos_fuera  Dos sprites fuera
+L 0x6714 wiz_vuela_final  En la zona 7, Wiz sale volando (tabla 0x816C)
+L 0x6741 pinta_atrapado  El enemigo atrapado junto a Wiz (dibujo 0x38, color 0x0D)
+L 0x675A pinta_wiz_invencible  Wiz invencible: 4 sprites que parpadean
+L 0x6783 mueve_jefe  El jefe: anda, salta, lanza bolas o muere a trozos
+L 0x681D colorea_jefe  Los colores de la cara del jefe (0x9946 + 0x10)
+L 0x6834 jefe_salta  El salto del jefe (tabla 0x81E6)
+L 0x6864 pinta_jefe_mapa  El dibujo del jefe en el mapa (0x81F8) en su sitio
+L 0x6871 jefe_muere  El jefe se deshace: borra bits de la cara al azar, con sonido
+L 0x68E7 mueve_salida  La zona 5: la pantalla corre sola y Wiz con ella; al final, el mensaje
+L 0x694A pinta_salida  Los dibujos de la salida (0xBF2E, 0xBF8E) en los tres tercios
+L 0x6959 copia_salida  Copia los patrones y colores de la salida a un tercio
+L 0x696F pon_puente  El objeto 8: pone las casillas del puente una a una (0x8112)
+L 0x69B2 parpadea_mensaje  En la zona 5 parpadea el mensaje 0x8305
+L 0x69D8 mensaje_final  El texto del final (0x841B) letra a letra
+L 0x6A26 final_de_ronda  La zona 6: siguiente ronda o, tras la tercera, los puntos de las vidas y los creditos
+L 0x6A61 a_zona7  Pasa a la zona 7 (Wiz se va volando)
+L 0x6B05 pinta_titulo  El dibujo del titulo (0xBCFE) en los tres tercios
+L 0x6B14 copia_titulo  Los patrones del titulo y sus colores por filas (tabla 0x8523)
+L 0x6B4E creditos  Los creditos suben por la pantalla (textos de 0x6BA8)
+L 0x6C71 mueve_zona8  La zona 8: Wiz baja y la partida sigue o vuelve a empezar
+L 0x6CC0 puntos_del_tiempo  El tiempo que queda se pasa a puntos
+L 0x6CF0 pon_cofre_jefe  El cofre del jefe vencido en la casilla (0x0E, 0x10)
+L 0x6D24 jefe_dispara  El jefe lanza su bola (0xC11D) hacia Wiz
+L 0x6D71 mueve_bola_jefe  La bola del jefe
+L 0x6DA3 pinta_bola_jefe  El sprite de la bola del jefe
+L 0x6DB4 pinta_jefe  El jefe en el mapa segun su estado (0x8337, 0x26 bytes cada dibujo)
+L 0x6DED pon_musica_zona  La musica de la zona (0xC0CB, tabla 0x873D)
+B 0x6DFF ===== SONIDO =====
+L 0x6DFF toca_sonido  Cada cuadro: los tres canales
+L 0x6E16 toca_canal  Un canal: cuando acaba la nota, la siguiente
+L 0x6EA8 abre_canal  Quita el bit del canal en el mezclador (suena)
+L 0x6EB0 cierra_canal  Pone el bit del canal en el mezclador (calla)
+L 0x6EBD bit_del_canal  A = el bit del canal en el mezclador; HL = su copia
+L 0x6EC8 suena  Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
+L 0x6EF9 suena_canal  Un canal de la musica HL
+L 0x6F38 calla  Volumen 0 en los tres canales
+B 0x6F49 ===== TITULO =====
+L 0x6F49 prepara_titulo  La pantalla del titulo
+L 0x6F63 titulo  El titulo: colores que cambian, los trucos y el boton; sin el, la demostracion
+L 0x7002 rellena_b8  0xB8 bytes de A en la VRAM
+L 0x700A truco_palanca  El truco de la palanca 1: 6 direcciones de la tabla 0x81F1 encienden la M (0xC05B)
+L 0x7046 pinta_m  La M del truco en el titulo (o un espacio)
+L 0x706C pinta_1up  El 1UP del marcador, que parpadea
+L 0x707F espera_ready  La cuenta del READY: el texto y la ronda
+L 0x70B1 pinta_puntos  Los puntos (y el record si los pasan)
+L 0x70DA pinta_record  El record en la fila 1
+L 0x70E0 pinta_cifras  6 cifras desde HL hacia atras en la pantalla DE (sin ceros a la izquierda)
+L 0x70FB suma_puntos  Suma los puntos de C, B, D, E (cifras) y da vida extra en cada tramo
+L 0x7144 pinta_vidas_ya  Pide repintar las vidas (0xC159 = 1)
+L 0x714A suma_cifras  Suma C a B cifras de HL con acarreo
+L 0x715A pinta_vidas  Las vidas: hasta 3 sombreros (sprites en 0x1B50)
+L 0x7199 boton_de_salto  NZ con el boton de salto (en la demostracion, al azar)
+L 0x71B4 algun_boton  NZ con un boton (espacio o boton 1)
+L 0x71B9 tecla_de_objeto  NZ con abajo (cambiar de objeto)
+L 0x71BE lee_salto  NZ con arriba o el boton 2
+L 0x71E5 lee_abajo  NZ con abajo en el teclado o la palanca 1
+L 0x7207 lee_boton  NZ con el espacio o el boton 1
+L 0x7219 si  A = 0xFF y NZ
+L 0x721D tecla_pulsada  NZ si en la fila D de la matriz esta pulsado el bit E
+L 0x7227 demo_anda  En la demostracion: anda a la derecha pasado el cuadro 0x3C
+L 0x7233 direccion  A = el sentido del mando: 1 derecha, 0xFF izquierda, 0 nada
+L 0x725A prepara_pantalla  SCREEN 2, 16x16 sprites y los graficos
+L 0x726F carga_graficos  Los patrones y colores de los tres tercios
+L 0x727C carga_tercio  Los patrones (0x9646), colores y el marcador de un tercio
+L 0x72B3 carga_sprites  Los dibujos de los sprites (0x9000) y sus espejos
+L 0x72D5 sprites_espejo  B dibujos de 32 bytes copiados al reves (mirando al otro lado)
+L 0x72E7 espejo_16  16 bytes con los bits al reves
+L 0x7300 prepara_partida  La pantalla de la partida: marcador, puntos, vidas
+L 0x7328 nueva_partida  Puntos a cero, 3 vidas (15 con el truco 1-5-0), los objetos de salida
+L 0x7354 empieza_ronda  La ronda: los tramos (0x7A46), las puertas (0x7E21), los cofres (0x811C) y el TIME
+L 0x7393 pon_tiempo  El TIME de salida (0x8646)
+L 0x73A3 pinta_marcador  Los textos del marcador (0x849F)
+L 0x73A6 pinta_textos  Textos (fila, columna, texto) hasta 0xFF
+L 0x73B2 copia_tramos  La lista de tramos de la ronda (0x7A46 + ronda x 0xC1) a 0xC3ED
+L 0x73C9 pinta_caracter  A en la pantalla (fila E, columna D); D + 1
+L 0x73DA direccion_pantalla  DE = 0x1800 + E x 32 + D
+L 0x73E3 direccion_mapa  DE = 0xC179 + E x 32 + D (el mapa en RAM)
+L 0x73EC fila_columna  DE = BC + E x 32 + D
+L 0x7401 casilla_a_pixel  (H, L) casilla -> pixeles
+L 0x7407 borra_variables  0x8D bytes de variables a cero
+L 0x741D quita_sprites  Los 32 sprites fuera
+L 0x742D prepara_enemigos  Los 4 enemigos a cero y en espera; el jefe y lo demas quitado
+L 0x748F prepara_wiz  Wiz de pie; sin partida, quitado
+L 0x74A8 quita_disparos  El disparo y la bala enemiga quitados
+L 0x74B0 prepara_sonido  Los registros del PSG (0x95C0) y los canales a cero (0x865B)
+L 0x74E6 borra_pantalla  La pantalla de nombres a 0x40 (en blanco)
+L 0x74F1 entra_en_ronda  Vuelve a la zona 0 donde se guardo
+L 0x752E entra_zona0  La zona 0: el mapa de la posicion guardada, columna a columna
+L 0x758A entra_sala  Entra en una sala (zona 2)
+L 0x7596 pinta_sala  La sala 0xC06A: el dibujo (0xAACE), enemigos, cofre y plataforma
+L 0x75F6 pinta_paredes  Las paredes de la sala (0xB832/0xB84A segun la sala)
+L 0x7622 copia_pared  Un dibujo de pared con su color
+L 0x7641 pared_de_sala  HL + 0, 8 o 0x10 segun la sala
+L 0x765A pinta_dibujo  Un dibujo de 19 filas x 14 bytes (2 casillas por byte, + A) en el mapa
+L 0x768E enemigos_de_sala  Los 4 enemigos de la sala (0x7D81, 16 bytes por sala)
+L 0x76B2 cofre_de_sala  El cofre de la sala (0xC4AE)
+L 0x76F6 plataforma_de_sala  La plataforma de la sala (0x813A, 5 bytes por sala)
+L 0x7724 puertas_de_sala  HL = las puertas de la sala 0xC06A en 0xC4CC
+L 0x773D pinta_puertas  Las puertas de la sala; Wiz en la de llegada
+L 0x776A pinta_puerta  Una puerta de 2x3 casillas desde A
+L 0x778C wiz_en_puerta  Wiz en la casilla de la puerta IX
+L 0x7792 wiz_en_casilla  Wiz en la casilla HL
+L 0x77AD wiz_entra  La entrada de Wiz por la puerta (animacion)
+L 0x77D4 entra_zona3  La zona 3: sube con la pantalla (0x7C89)
+L 0x7821 quita_plataformas  Las plataformas de la zona 3 quitadas
+L 0x782F mueve_zona3  La zona 3 sube o baja con Wiz
+L 0x787D sube_zona3  La pantalla baja una fila y entra la de arriba
+L 0x78DE vuelta_zona3  En la ronda 3, sin los interruptores, la zona 3 vuelve atras
+L 0x7903 baja_zona3  La pantalla sube una fila y entra la de abajo
+L 0x794F mueve_plataformas3  Las plataformas siguen a la pantalla
+L 0x7979 fila_de_zona3  HL = la fila de dibujo (0xB532, 0x80 por bloque, 0x10 por fila)
+L 0x799A fila_anterior3  El puntero B filas atras
+L 0x79AC pinta_fila3  Una fila de 16 bytes (2 casillas por byte + 0x9F) en el mapa
+L 0x79E2 pinta_texto  Texto de HL (longitud y bytes) en la pantalla (fila E, columna D)
+L 0x79EA pinta_bloque  Bloque de HL (ancho, alto y bytes) en la pantalla
+L 0x79FA copia_a_pantalla  LDIRVM de B bytes a la pantalla en (D, E)
+L 0x7A0C aleatorio  A = un numero al azar (el registro R mezclado con 0xC011)
+L 0x7A17 a_cero  B bytes a cero desde HL
+L 0x7A1D borra_mapa  El mapa de RAM a 0x40 (en blanco)
+L 0x7A2C espera_larga  Espera D x 256 vueltas de E
+L 0x7A34 espera  Espera E x 256 vueltas
+L 0x55AF quita_objeto_iy  El objeto de IY quitado (estado 0)
+L 0x58B7 cerca_grande_iy  CY si IX toca al enemigo grande (sin sumar 16 a la Y de IX)
+L 0x5B51 puntos_del_enemigo  Los puntos del enemigo IY (0x8282), su sonido y la cuenta para la vida extra
+L 0x6464 enemigo_en_espera  El enemigo vacio, con una espera al azar y el tipo del siguiente
+L 0x67EC jefe_a_su_lado  El jefe una casilla a su lado; en los bordes da la vuelta
+L 0x69D1 pinta_mensaje  Un bloque de mensaje de HL en la fila 0x10, columna 0x18
+L 0x7247 sentido_del_mando  A = 1 derecha, 0xFF izquierda, 0 nada, del valor de GTSTCK
+L 0x74E0 copia_canal  Los 8 bytes de un canal de HL a DE
+L 0x74F4 vuelve_a_entrar  Sprites, vidas y la zona 0 desde la posicion guardada, con la entrada de Wiz
+L 0x7964 mueve_plataforma3  Una plataforma de la zona 3 sube o baja una fila; fuera de la pantalla se quita

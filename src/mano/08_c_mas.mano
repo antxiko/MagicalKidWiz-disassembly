@@ -1,0 +1,81 @@
+C 0x5F4E da la vuelta: cambia el bit 0 del sentido
+C 0x5F5A las tres casillas de la plataforma
+C 0x5F83 Wiz con ella
+C 0x5FB2 un hueco libre (ix+1 = 0)
+C 0x5FB8 6 bytes por plataforma
+C 0x601A da la vuelta
+C 0x6054 Wiz con ella
+C 0x616F el estado (el lado)
+C 0x6172 la Y 0x20: arriba
+C 0x6176 la X de su lado
+C 0x61F3 se aparta de Wiz
+C 0x61F9 sube 12 pixeles
+C 0x6240 la espera entre balas
+C 0x627B la X
+C 0x633E el sentido del enemigo
+C 0x6366 hay pared al lado que mira?
+C 0x6369 o al otro (el bit 1)
+C 0x63DE la X con el paso
+C 0x63F7 2 pixeles a la izquierda
+C 0x63FC el paso de la curva
+C 0x6406 0x80: aterriza
+C 0x640B la Y con el paso
+C 0x6411 el paso siguiente
+C 0x6431 la espera antes de caer
+C 0x6437 un cuadro menos
+C 0x64BC 0: quitado; 1-4: vuela; 5: muerto
+C 0x657F el tipo 2: 0x40 o 0x44 segun el paso
+C 0x658E el tipo 4: 0xF0
+C 0x65C5 los demas: 0x28 o 0x2C segun el paso
+C 0x65FC el bit 4: mirando al otro lado
+C 0x66A0 el bit 0: el sentido; al reves, el dibujo con el bit 7 (los espejos desde el 32)
+C 0x6837 el paso del salto
+C 0x683E 0x80: aterriza
+C 0x6842 la Y con el paso
+C 0x6848 y una casilla a su lado
+C 0x684B el paso siguiente
+C 0x6DCE mirando al otro lado: 3 dibujos mas alla
+C 0x6DDD el dibujo A
+C 0x6E7D la cuenta de la repeticion
+C 0x6E83 la direccion: vuelve atras
+C 0x70CA cifra a cifra, de la alta a la baja
+C 0x70CC menor: no pasa
+C 0x70CF igual: la siguiente
+C 0x7100 la cifra con el acarreo
+C 0x7103 mayor de 9: resta 10 y lleva una
+C 0x710B la cifra siguiente
+C 0x710C los sumandos corren: E <- D <- C <- B
+C 0x7122 los puntos contra la proxima vida, cifra a cifra
+C 0x714A la cifra + C
+C 0x714E C cuenta las decenas: el acarreo
+C 0x7154 la siguiente
+C 0x7157 Z si no hubo acarreo de la ultima
+C 0x716C el sombrero si quedan mas de B vidas
+C 0x7172 la Y 0xA8: el marcador
+C 0x7219 el boton pulsado
+C 0x7254 la mitad izquierda: 0xFF
+C 0x7370 0xFB bytes por ronda
+C 0x74E0 los 8 bytes del canal
+C 0x75B6 0x10A bytes por sala
+C 0x764E salas 3-5
+C 0x767B el byte siguiente
+C 0x767C dos casillas por byte
+C 0x7684 4 casillas de borde: la fila siguiente
+C 0x768B las 19 filas
+C 0x76A2 4 bytes: estado, Y, X, tipo
+C 0x76A8 los 12 restantes del enemigo se saltan
+C 0x782A ix+1 de cada plataforma a 0
+C 0x78D6 los enemigos 8 pixeles mas abajo
+C 0x7947 los enemigos 8 pixeles mas arriba
+C 0x7955 las 4 plataformas en marcha
+C 0x795C 6 bytes por plataforma
+C 0x7984 0x80 bytes por bloque
+C 0x798A 0x10 bytes por fila
+C 0x79A0 una fila atras
+C 0x79A5 por debajo de 0: la fila 7 del bloque anterior
+C 0x79B3 la zona acabada: en blanco
+C 0x79B5 el nibble alto: la casilla de la izquierda
+C 0x79D7 la de la derecha
+C 0x79DA dos casillas
+C 0x79DF las 16 parejas
+C 0x7A17 un 0
