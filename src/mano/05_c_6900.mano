@@ -44,15 +44,15 @@ C 0x6B98 el mapa a la pantalla
 C 0x6C71 la zona 8
 C 0x6C77 la cuenta de bajar
 C 0x6C81 el mapa baja una fila
-C 0x6C88 0xC05D: la partida sigue tras la ronda 3
+C 0x6C88 0xC05D = 1 (RETURN TO EARTH): la misma ronda desde el principio, con los dragones vencidos y las llaves
 C 0x6C92 repite la entrada
-C 0x6C97 los graficos y el objeto 9
+C 0x6C97 los graficos y el dibujo del objeto 8
 C 0x6C9D la ronda desde el principio
-C 0x6CA3 las 8 marcas de jefes vencidos y objetos 8 a cero
+C 0x6CA3 las 8 marcas de jefes vencidos y llaves a cero
 C 0x6CAB los graficos de nuevo
 C 0x6CB1 vuelve a empezar la ronda (siguiente)
-C 0x6CC0 el texto 0x8502
-C 0x6CCB 50 x 10: 500 sumas de un punto con sonido
+C 0x6CC0 DRAGON DIED! y BONUS 5000 PTS (texto 0x8502)
+C 0x6CCB 50 x 10: 500 sumas de 10 puntos (la cifra de las decenas) con sonido
 C 0x6CF0 el cofre en la fila 0x0E, columna 0x10
 C 0x6D0D debajo, 4 casillas en blanco
 C 0x6D24 sin otra bola en marcha

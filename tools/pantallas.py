@@ -115,7 +115,19 @@ def guarda(im, carpeta, nombre, escala=2):
             os.path.join(carpeta, "%s_x%d.png" % (nombre, escala)))
 
 
+def objetos(rom=ROM):
+    """Los diez objetos del marcador (del 0 al 9) uno junto a otro, como los pone pinta_objetos, y el hueco."""
+    bloques, hueco = F.objetos(rom)
+    filas = [[], []]
+    for b in bloques[:10] + [[[F.VACIA] * 2] * 2, hueco]:
+        for f in range(2):
+            filas[f] += b[f]
+    pat, col = F.tercio(rom)
+    return casillas(filas, pat, col)
+
+
 if __name__ == "__main__":
     carpeta = sys.argv[1]
     os.makedirs(carpeta, exist_ok=True)
     guarda(imagen(vram_titulo()), carpeta, "titulo")
+    guarda(objetos(), carpeta, "objetos", escala=3)

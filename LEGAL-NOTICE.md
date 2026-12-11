@@ -4,7 +4,7 @@
 
 ## Who owns what
 
-**The game is not ours.** *Eggerland Mystery* was published by **HAL Laboratory** in 1985 for MSX, on a 32 KB cartridge. All rights over the game remain with
+**The game is not ours.** *Magical Kid Wiz* was published by **Sony** in 1986 (programmed by Seibu Kaihatsu) for MSX, on a 32 KB cartridge. All rights over the game remain with
 their holders.
 
 **What is ours** are the tools in this repository, the comments in the listing,
@@ -13,7 +13,7 @@ the analysis and the documentation. Those are published under the licence in
 
 ## What is in this repository
 
-The file `src/eggerland.asm` is the commented disassembly of the cartridge. It is
+The file `src/wiz.asm` is the commented disassembly of the cartridge. It is
 published for the **preservation, study and documentation** of a title that is
 part of the history of MSX software.
 
@@ -27,7 +27,7 @@ Nobody else's work. Everything stated here comes from reading this binary or fro
 
 ## If you are one of the authors
 
-If you worked on *Eggerland Mystery* or hold rights over the game, and you would rather this
+If you worked on *Magical Kid Wiz* or hold rights over the game, and you would rather this
 material were not published, **say so and it comes down, no argument**. The
 intent of this work is the opposite of harming you: it is to put on record how
 it was made.

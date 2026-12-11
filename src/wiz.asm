@@ -56,7 +56,7 @@ init:		; INIT de la cabecera, que no vuelve: pila propia, la pagina 2 con la ran
 	xor a			;4042
 	ld (0c05bh),a		;4043   ; 0xC05B: el truco de invencible (la M del titulo)
 	ld (0c003h),a		;4046   ; 0xC003: la ronda (0-2)
-	ld (0c061h),a		;4049   ; 0xC061: alterna en cada final
+	ld (0c061h),a		;4049   ; 0xC061: alterna en cada final; con 1, sin enemigos
 	ei			;404c
 titulo_y_partida:		; El titulo (0x6F63); al volver, la partida (o la demostracion) desde la primera entrada
 	call titulo		;404d   ; El titulo: colores que cambian, los trucos y el boton; sin el, la demostracion
@@ -120,9 +120,9 @@ L_40B4:
 	and a			;40c3
 	call nz,wiz_entra		;40c4   ; La entrada de Wiz por la puerta (animacion)
 	call pinta_wiz		;40c7   ; Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
-	call pinta_objetos		;40ca   ; Los 10 objetos del marcador (el dibujo lleno o vacio) y la cuenta del objeto 10
+	call pinta_objetos		;40ca   ; Los 10 objetos del marcador, del 0 al 9 (el dibujo lleno o vacio), y la cuenta del objeto...
 	call pinta_1up		;40cd   ; El 1UP del marcador, que parpadea
-	call pinta_cursor_objeto		;40d0   ; El cursor sobre el objeto elegido (4 sprites en 0x1B7C)
+	call pinta_cursor_objeto		;40d0   ; El cursor sobre el objeto elegido: un sprite en 0x1B7C, Y 0xA8, X 0x40 + 0x10 por objeto
 	ld a,(0c0e1h)		;40d3   ; 0xC0E1: el mapa cambiado (hay que pintarlo)
 	and a			;40d6
 	call nz,pinta_mapa		;40d7   ; Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantalla 0x1842
@@ -143,13 +143,13 @@ L_40ED:
 	call mueve_plataforma		;40f9   ; La plataforma de la sala va y viene (0xC06D) y lleva a Wiz
 	call mueve_salida		;40fc   ; La zona 5: la pantalla corre sola y Wiz con ella; al final, el mensaje
 	call pon_puente		;40ff   ; El objeto 8: pone las casillas del puente una a una (0x8112)
-	call mueve_zona8		;4102   ; La zona 8: Wiz baja y la partida sigue o vuelve a empezar
+	call mueve_zona8		;4102   ; La zona 8: Wiz baja; tras RETURN TO EARTH la misma ronda otra vez, si no la siguiente con...
 	call cambia_de_objeto		;4105   ; Con la tecla de cambiar, el siguiente objeto que haya (0xC104)
 	call arranca_el_jefe		;4108   ; Si se pidio, pone al jefe en marcha: su cara en la pantalla, su estado y su musica
 	call vida_extra_baja		;410b   ; La vida extra que cae: la quita al llegar arriba
 	call pinta_vida_extra		;410e   ; El sprite de la vida extra que cae (dibujo 0x64, color 0x0B) en 0x1B78
 	call cuenta_el_tiempo		;4111   ; Resta una unidad al TIME; a cero, la muerte por tiempo
-	call pinta_premio		;4114   ; El premio (0xC0E5): sus colores en 0x3F40 y su sprite en 0x1B60
+	call pinta_premio		;4114   ; El premio (0xC0E5): su dibujo en la casilla 58 (0x3F40) y su sprite en 0x1B60, color...
 	call pinta_objeto5		;4117   ; El sprite del objeto 5 (0xC105) segun su estado
 	call pinta_disparo		;411a   ; El sprite del disparo (0xC165) en 0x1B00 segun su tipo
 	call pinta_bala_enemiga		;411d   ; El sprite de la bala enemiga (0xC16B) en 0x1B04
@@ -171,7 +171,7 @@ L_40ED:
 	call coge_cofre		;414b   ; Wiz toca el cofre abierto: el objeto que tenga
 	ei			;414e
 	call pide_enemigo_grande		;414f   ; Con el bit 4 del tramo, el enemigo grande; espera a que no haya enemigos cerca y lo pone
-	call pide_objeto_que_cruza		;4152   ; En la zona 0, con el objeto 9 en el marcador y Wiz de pie, el objeto que cruza
+	call pide_objeto_que_cruza		;4152   ; En la zona 0, sin jefe ni enemigo grande, Wiz andando y las decenas del TIME a 0: el...
 	ld a,(0c159h)		;4155   ; 0xC159: 1 pintar las vidas; 0xFF tras morir, la espera
 	and a			;4158
 	jr z,L_416C		;4159
@@ -297,7 +297,7 @@ L_4215:
 	cp 007h		;423a   ; izquierda: Wiz muere
 	ret nz			;423c
 	ld ix,0c004h		;423d   ; 0xC004: Wiz: el estado (bit 0 el sentido; 2 de pie, 4 salto, 6 caida, 8 muerte)
-	jp mata_wiz		;4241   ; -> Wiz muere: estado 8 y la musica de la muerte
+	jp mata_wiz		;4241   ; -> Wiz muere: estado 8 y el sonido que baja (0x8E1F)
 mapa_cambiado:		; Pide repintar el mapa de la pantalla (0xC0E1 = 1)
 	ld a,001h		;4244
 	ld (0c0e1h),a		;4246   ; 0xC0E1: el mapa cambiado (hay que pintarlo)
@@ -581,7 +581,7 @@ L_447F:
 	ld a,0bch		;447f   ; estado 4: el dibujo 0xBC
 	ld c,007h		;4481
 	jp pon_sprite		;4483   ; -> Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
-pinta_objetos:		; Los 10 objetos del marcador (el dibujo lleno o vacio) y la cuenta del objeto 10
+pinta_objetos:		; Los 10 objetos del marcador, del 0 al 9 (el dibujo lleno o vacio), y la cuenta del objeto 9
 	ld ix,0c08fh		;4486   ; 0xC08F: cuantos hay de cada objeto
 	ld de,00815h		;448a   ; en la fila 0x15, desde la columna 8, de 2 en 2
 	ld hl,082afh		;448d   ; 0x82AF: el dibujo de cada objeto (6 bytes)
@@ -605,7 +605,7 @@ L_449C:
 	inc d			;44a7
 	inc ix		;44a8   ; el objeto siguiente
 	djnz L_4492		;44aa
-	ld a,(0c098h)		;44ac   ; el objeto 10 lleva la cuenta: 0 es un espacio
+	ld a,(0c098h)		;44ac   ; el objeto 9 lleva la cuenta: 0 es un espacio
 	or a			;44af
 	jr nz,L_44B6		;44b0
 	ld a,040h		;44b2   ; sin ninguno, un espacio
@@ -649,20 +649,20 @@ L_44E8:
 	ld a,c			;44ef
 	jr z,L_44E0		;44f0
 L_44F2:
-	cp 008h		;44f2   ; el objeto 8 solo en la zona 5 con 3 o mas del 9
+	cp 008h		;44f2   ; el objeto 8 (las llaves) solo se elige en la zona 5 y con 3 o mas
 	jr nz,L_4506		;44f4
 	ld a,(0c069h)		;44f6   ; 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
 	cp 005h		;44f9
 	ld a,c			;44fb
 	jr nz,L_44E0		;44fc
-	ld a,(0c097h)		;44fe   ; 0xC097: el objeto 9
+	ld a,(0c097h)		;44fe   ; 0xC097: el objeto 8: las llaves (3 para el puente de la salida)
 	cp 003h		;4501
 	ld a,c			;4503
 	jr c,L_44E0		;4504
 L_4506:
 	ld (0c104h),a		;4506   ; 0xC104: el objeto elegido
 	ret			;4509
-pinta_cursor_objeto:		; El cursor sobre el objeto elegido (4 sprites en 0x1B7C)
+pinta_cursor_objeto:		; El cursor sobre el objeto elegido: un sprite en 0x1B7C, Y 0xA8, X 0x40 + 0x10 por objeto
 	ld hl,01b7ch		;450a   ; el sprite 31: el cursor sobre el objeto elegido
 	ld a,(0c104h)		;450d   ; 0xC104: el objeto elegido
 	ld d,a			;4510
@@ -754,7 +754,7 @@ L_456D:
 	xor a			;45b9
 	ld (0c0f9h),a		;45ba   ; 0xC0F9: el enemigo grande pedido
 	ret			;45bd
-pide_objeto_que_cruza:		; En la zona 0, con el objeto 9 en el marcador y Wiz de pie, el objeto que cruza
+pide_objeto_que_cruza:		; En la zona 0, sin jefe ni enemigo grande, Wiz andando y las decenas del TIME a 0: el objeto que cruza
 	ld a,(0c069h)		;45be   ; solo en la zona 0, sin nada mas en pantalla
 	and a			;45c1
 	ret nz			;45c2
@@ -1661,8 +1661,8 @@ sprite_fuera:		; Sprite fuera (Y = 0xD1) y HL al siguiente
 	inc hl			;4bba
 	inc hl			;4bbb
 	ret			;4bbc
-pinta_premio:		; El premio (0xC0E5): sus colores en 0x3F40 y su sprite en 0x1B60
-	ld a,(0c0e9h)		;4bbd   ; el color del premio: 32 bytes de 0xA9CE por cada premio
+pinta_premio:		; El premio (0xC0E5): su dibujo en la casilla 58 (0x3F40) y su sprite en 0x1B60, color 0xC0E8
+	ld a,(0c0e9h)		;4bbd   ; el dibujo del premio: 32 bytes de 0xA9CE por cada premio
 	ld l,a			;4bc0
 	ld h,000h		;4bc1
 	add hl,hl			;4bc3
@@ -1750,7 +1750,7 @@ wiz_cae_abajo:		; Wiz cae por debajo de la pantalla: en la zona 3 sale, en la 5 
 	ret			;4c64
 L_4C65:
 	cp 005h		;4c65   ; en la 5 se acaba la partida; en el resto, muerte
-	jp nz,mata_wiz		;4c67   ; -> Wiz muere: estado 8 y la musica de la muerte
+	jp nz,mata_wiz		;4c67   ; -> Wiz muere: estado 8 y el sonido que baja (0x8E1F)
 	xor a			;4c6a
 	ld (0c002h),a		;4c6b   ; 0xC002: bit 0: la partida sigue (quedan vidas)
 pinta_vidas_pedido:		; Pide repintar las vidas (0xC159 = 0xFF)
@@ -2247,14 +2247,14 @@ L_5005:
 	ld (ix+005h),000h		;5008   ; la curva desde el principio
 	ld a,001h		;500c
 	ld (0c170h),a		;500e   ; 0xC170: el boton de salto sigue
-	ld a,(0c0efh)		;5011   ; el impulso: 5 cuadros; con el enemigo atrapado o el disparo del objeto 2, ninguno
+	ld a,(0c0efh)		;5011   ; el impulso: 5 cuadros; con el enemigo atrapado o sin salto (0xC14F), ninguno
 	or a			;5014   ; con el enemigo atrapado, sin impulso
 	jr z,L_501A		;5015
 	xor a			;5017
 	jr L_5025		;5018
 L_501A:
-	ld a,(0c14fh)		;501a   ; 0xC14F: el disparo del objeto 2
-	and a			;501d   ; con el disparo del objeto 2, sin impulso
+	ld a,(0c14fh)		;501a   ; 0xC14F: sin salto (bala de tipo 2 o premio 7)
+	and a			;501d   ; sin salto (0xC14F): sin impulso
 	jr z,L_5023		;501e
 	xor a			;5020
 	jr L_5025		;5021
@@ -2327,22 +2327,22 @@ L_50A2:
 	ld b,(ix+002h)		;50a5   ; la X de Wiz + el paso
 	add a,b			;50a8
 	ld (iy+002h),a		;50a9
-	ld a,(0c08fh)		;50ac   ; el color: 9 con un objeto 1, si no 0x12
-	dec a			;50af   ; con un solo objeto 1, el color 9
+	ld a,(0c08fh)		;50ac   ; el alcance: 9 pasos de 4 pixeles con un solo objeto 0 (0xC08F), 0x12 con mas
+	dec a			;50af   ; con un solo objeto 0, 9 pasos
 	ld a,009h		;50b0
 	jr z,L_50B6		;50b2
 	ld a,012h		;50b4
 L_50B6:
-	ld (iy+004h),a		;50b6   ; el color
+	ld (iy+004h),a		;50b6   ; el alcance (mueve_disparo lo descuenta en 0x4B6D)
 	ld (iy+005h),000h		;50b9   ; el tipo 0
 	ret			;50bd
 L_50BE:
-	ld a,(0c104h)		;50be   ; los objetos 7 y 8 siempre; los demas no con el disparo del objeto 1 ni en la zona 5
+	ld a,(0c104h)		;50be   ; los objetos 7 y 8 siempre; los demas no con la maldicion 0xC151 ni en la zona 5
 	cp 007h		;50c1
 	jr z,L_50D4		;50c3
 	cp 008h		;50c5
 	jr z,L_50D4		;50c7
-	ld a,(0c151h)		;50c9   ; 0xC151: el disparo del objeto 1
+	ld a,(0c151h)		;50c9   ; 0xC151: sin objetos salvo el 7 y el 8 (bala de tipo 1)
 	and a			;50cc
 	ret nz			;50cd
 	ld a,(0c069h)		;50ce   ; 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
@@ -2376,11 +2376,11 @@ usa_objeto:		; El objeto elegido hace lo suyo (0xC118: 1-9)
 	dec a			;5107
 	jp z,usa_objeto7		;5108   ; -> Objeto 7: quita los efectos de los premios (0xC14F-0xC151) y el paso lento
 	dec a			;510b
-	jp z,usa_objeto8		;510c   ; -> Objeto 8: el puente de 0x8112
+	jp z,usa_objeto8		;510c   ; -> Objeto 8, las llaves: el puente de 0x8112
 	dec a			;510f
 	jp z,usa_objeto9		;5110   ; -> Objeto 9: el disparo de tipo 5
 	ret			;5113
-usa_objeto8:		; Objeto 8: el puente de 0x8112
+usa_objeto8:		; Objeto 8, las llaves: el puente de 0x8112
 	ld a,001h		;5114   ; objeto 8 en marcha desde el tramo 0
 	ld (0c0d1h),a		;5116   ; 0xC0D1: el objeto 8 pedido
 	ld (0c0cfh),a		;5119   ; 0xC0CF: el objeto 8 en marcha
@@ -2404,7 +2404,7 @@ L_5140:
 	ld (iy+002h),a		;5146
 	ld (iy+004h),000h		;5149
 	ld (iy+005h),005h		;514d   ; el tipo 5
-	ld a,(0c069h)		;5151   ; en la zona 1, con el jefe a la vista, le da
+	ld a,(0c069h)		;5151   ; en la zona 1, con Wiz en la Y 0xFF y el jefe vivo, cae la vida extra (0x5B86)
 	dec a			;5154   ; en la zona 1
 	ret nz			;5155
 	ld a,(ix+001h)		;5156   ; solo si la Y de Wiz es 0xFF
@@ -2530,7 +2530,7 @@ usa_objeto6:		; Objeto 6: el objeto 5 (0xC105) durante 0x500 cuadros
 	ret			;5260
 usa_objeto7:		; Objeto 7: quita los efectos de los premios (0xC14F-0xC151) y el paso lento
 	ld b,003h		;5261   ; a cero 0xC14F, 0xC150 y 0xC151
-	ld hl,0c14fh		;5263   ; 0xC14F: el disparo del objeto 2
+	ld hl,0c14fh		;5263   ; 0xC14F: sin salto (bala de tipo 2 o premio 7)
 	call a_cero		;5266   ; B bytes a cero desde HL
 	ld a,0ffh		;5269   ; el paso normal
 	ld (0c083h),a		;526b   ; 0xC083: el paso de Wiz (0xFF cada cuadro; 1 uno si y otro no)
@@ -2546,16 +2546,16 @@ gasta_objeto:		; Resta uno del objeto elegido; sin ninguno, deja de estar elegid
 	ld b,000h		;527d
 	add hl,bc			;527f
 	dec (hl)			;5280   ; uno menos de los suyos
-	cp 009h		;5281   ; el objeto 9 se gasta del 10 si hay
+	cp 009h		;5281   ; el objeto 9 sigue elegido mientras quede alguno
 	jr nz,L_528A		;5283
-	ld a,(0c098h)		;5285   ; 0xC098: el objeto 10
+	ld a,(0c098h)		;5285   ; 0xC098: el objeto 9
 	or a			;5288
 	ret nz			;5289
 L_528A:
-	cp 008h		;528a   ; el objeto 8 se queda sin los del 9
+	cp 008h		;528a   ; el objeto 8 gasta todas las llaves
 	jr nz,L_5292		;528c
 	xor a			;528e
-	ld (0c097h),a		;528f   ; 0xC097: el objeto 9
+	ld (0c097h),a		;528f   ; 0xC097: el objeto 8: las llaves (3 para el puente de la salida)
 L_5292:
 	xor a			;5292
 	ld (0c104h),a		;5293   ; 0xC104: el objeto elegido
@@ -2800,7 +2800,7 @@ L_5449:
 	ld (0c0f2h),a		;546f   ; 0xC0F2: el jefe pedido
 	jr L_547D		;5472
 L_5474:
-	ld a,(0c07ah)		;5474   ; 0xC07A: los objetos 8 de la zona 1
+	ld a,(0c07ah)		;5474   ; 0xC07A: las llaves de la zona 1
 	and a			;5477
 	jr nz,L_547D		;5478
 	call pon_cofre_jefe		;547a   ; El cofre del jefe vencido en la casilla (0x0E, 0x10)
@@ -2828,7 +2828,7 @@ entra_zona4:		; Entra en la zona 4, la del jefe (dibujo 0xB8A2)
 	ld (0c0f2h),a		;54b0   ; 0xC0F2: el jefe pedido
 	jr L_54BE		;54b3
 L_54B5:
-	ld a,(0c07ch)		;54b5   ; 0xC07C: los objetos 8 de la zona 4
+	ld a,(0c07ch)		;54b5   ; 0xC07C: las llaves de la zona 4
 	and a			;54b8
 	jr nz,L_54BE		;54b9
 	call pon_cofre_jefe		;54bb   ; El cofre del jefe vencido en la casilla (0x0E, 0x10)
@@ -2912,7 +2912,7 @@ L_554C:
 	jp z,L_5AF0		;5561
 	cp 004h		;5564   ; la de tipo 4 deja a Wiz sin moverse 0x100 cuadros
 	jr z,L_55A4		;5566
-	xor a			;5568   ; las demas son premios: quitan el objeto 5 y el 3 y dan un efecto
+	xor a			;5568   ; las de tipo 1-3 son maldiciones: quitan los objetos 5 y 3, cambian el color de Wiz y dejan un mal
 	ld (0c113h),a		;5569   ; 0xC113: el objeto 5 en marcha (invencible)
 	ld (0c10dh),a		;556c   ; 0xC10D: el objeto 3 en marcha
 	ld a,001h		;556f
@@ -2929,12 +2929,12 @@ L_554C:
 	ld a,(iy+004h)		;5589   ; 1: 0xC151; 2: 0xC14F; 3: el paso lento (0xC083)
 	dec a			;558c
 	jr nz,L_5594		;558d
-	ld hl,0c151h		;558f   ; 0xC151: el disparo del objeto 1
+	ld hl,0c151h		;558f   ; 0xC151: sin objetos salvo el 7 y el 8 (bala de tipo 1)
 	jr L_55A0		;5592
 L_5594:
 	dec a			;5594
 	jr nz,L_559C		;5595
-	ld hl,0c14fh		;5597   ; 0xC14F: el disparo del objeto 2
+	ld hl,0c14fh		;5597   ; 0xC14F: sin salto (bala de tipo 2 o premio 7)
 	jr L_55A0		;559a
 L_559C:
 	dec a			;559c
@@ -2961,7 +2961,7 @@ L_55B4:
 	ret nc			;55c2
 	ld a,(0c113h)		;55c3   ; mata a Wiz salvo invencible
 	and a			;55c6
-	jp z,mata_wiz		;55c7   ; -> Wiz muere: estado 8 y la musica de la muerte
+	jp z,mata_wiz		;55c7   ; -> Wiz muere: estado 8 y el sonido que baja (0x8E1F)
 	ld (iy+000h),005h		;55ca   ; invencible: el enemigo grande muere, 200 puntos
 	ld de,00000h		;55ce
 	ld bc,00002h		;55d1
@@ -3054,7 +3054,7 @@ coge_premio:		; Wiz toca el premio: los puntos y lo que hace (0xC0E9)
 	call puntos_del_premio		;5692   ; Los puntos del premio A (tabla 0x7D49)
 	xor a			;5695   ; quitado
 	ld (0c0e5h),a		;5696   ; 0xC0E5: el premio en pantalla
-	ld a,(0c0e9h)		;5699   ; 0-2: solo puntos; 3: el paso lento; 4: el TIME; 5: un objeto de cada; 6 y 7
+	ld a,(0c0e9h)		;5699   ; 0-2: solo puntos; 3: el paso lento; 4: el TIME de nuevo; 5: un objeto de cada; 6: el TIME a 4 veces; 7: sin salto
 	cp 000h		;569c   ; 0, 1, 2: solo puntos
 	jr z,L_56BC		;569e
 	cp 001h		;56a0
@@ -3089,22 +3089,22 @@ L_56CB:
 	ret			;56cf
 L_56D0:
 	ld a,0ffh		;56d0
-	ld (0c150h),a		;56d2   ; 0xC150: el premio 6
+	ld (0c150h),a		;56d2   ; 0xC150: el TIME a 4 veces (premio 6)
 	ret			;56d5
 L_56D6:
 	ld a,0ffh		;56d6
-	ld (0c14fh),a		;56d8   ; 0xC14F: el disparo del objeto 2
+	ld (0c14fh),a		;56d8   ; 0xC14F: sin salto (bala de tipo 2 o premio 7)
 	ret			;56db
 puntos_del_premio:		; Los puntos del premio A (tabla 0x7D49)
-	push hl			;56dc   ; 0x7D49: los puntos de cada premio (centenas y millares)
+	push hl			;56dc   ; 0x7D49: los puntos de cada premio (millares y centenas)
 	add a,a			;56dd   ; 2 bytes por premio
 	ld l,a			;56de
 	ld h,000h		;56df
 	ld bc,07d49h		;56e1
 	add hl,bc			;56e4
-	ld c,(hl)			;56e5   ; las centenas
+	ld c,(hl)			;56e5   ; C: los millares (0xC065)
 	inc hl			;56e6
-	ld d,(hl)			;56e7   ; los millares
+	ld d,(hl)			;56e7   ; D: las centenas (0xC064)
 	ld e,000h		;56e8
 	ld b,e			;56ea
 	call suma_puntos		;56eb   ; Suma los puntos de C, B, D, E (cifras) y da vida extra en cada tramo
@@ -3185,10 +3185,10 @@ L_5781:
 	add hl,bc			;578c
 	inc (hl)			;578d   ; uno mas en el marcador
 	ld (iy+000h),000h		;578e   ; el cofre cerrado
-	ld a,(iy+007h)		;5792   ; el objeto 8 cuenta por zonas
+	ld a,(iy+007h)		;5792   ; las llaves se cuentan tambien por zonas
 	cp 008h		;5795   ; el objeto 8
 	jr nz,L_57BD		;5797
-	ld hl,0c07ah		;5799   ; 0xC07A: los objetos 8 de la zona 1
+	ld hl,0c07ah		;5799   ; 0xC07A: las llaves de la zona 1
 	ld a,(0c069h)		;579c   ; 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
 	dec a			;579f   ; por zonas: 0xC07A, 0xC07B, 0xC07C
 	jr z,L_57A7		;57a0
@@ -3198,8 +3198,8 @@ L_5781:
 	inc hl			;57a6
 L_57A7:
 	inc (hl)			;57a7
-pinta_objeto9:		; El dibujo del objeto 9 segun cuantos haya (0xBAD6)
-	ld a,(0c097h)		;57a8   ; el dibujo del objeto 9 segun cuantos (32 bytes de 0xBAD6 por cada)
+pinta_objeto8:		; El dibujo del objeto 8 segun las llaves que haya: una, dos o tres (0xBAD6)
+	ld a,(0c097h)		;57a8   ; el dibujo del objeto 8 segun las llaves (32 bytes de 0xBAD6 por cada una)
 	ld bc,00020h		;57ab
 	ld hl,0bad6h		;57ae
 L_57B1:
@@ -3663,7 +3663,7 @@ L_5AF0:
 	ld a,(0c113h)		;5af0   ; 0xC113: el objeto 5 en marcha (invencible)
 	and a			;5af3
 	jp nz,quita_objeto_iy		;5af4   ; -> El objeto de IY quitado (estado 0)
-mata_wiz:		; Wiz muere: estado 8 y la musica de la muerte
+mata_wiz:		; Wiz muere: estado 8 y el sonido que baja (0x8E1F)
 	ld ix,0c004h		;5af7   ; Wiz muere: estado 8 y 0x18 cuadros quieto
 	ld (ix+005h),018h		;5afb
 	ld (ix+000h),008h		;5aff
@@ -3703,8 +3703,8 @@ puntos_del_enemigo:		; Los puntos del enemigo IY (0x8282), su sonido y la cuenta
 	ld c,(iy+003h)		;5b57   ; el tipo
 	sla c		;5b5a   ; x 2
 	add ix,bc		;5b5c
-	ld d,(ix+000h)		;5b5e   ; las decenas
-	ld e,(ix+001h)		;5b61   ; las centenas
+	ld d,(ix+000h)		;5b5e   ; D: las centenas (0xC064)
+	ld e,(ix+001h)		;5b61   ; E: las decenas (0xC063; la pantalla pone el 0 de las unidades)
 	push de			;5b64
 	ld hl,08c15h		;5b65   ; el sonido de enemigo muerto
 	call suena		;5b68   ; Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
@@ -4366,7 +4366,7 @@ mueve_enemigos:		; Uno de los 4 enemigos en cada cuadro (0xC0DE): nace, anda, sa
 	ld a,(0c0fah)		;6078   ; el enemigo grande
 	and a			;607b
 	call nz,mueve_enemigo_grande		;607c   ; El enemigo grande vuela, cambia de sentido al azar y suelta balas
-	ld a,(0c061h)		;607f   ; tras la ultima ronda (0xC061) no hay enemigos
+	ld a,(0c061h)		;607f   ; con 0xC061 = 1, la partida que sigue a acabar el juego, ningun enemigo nace ni se mueve
 	and a			;6082
 	ret nz			;6083
 	ld a,(0c069h)		;6084   ; en la zona 3, en la ronda 1 y 2 solo se mueven 1 de cada 4 cuadros
@@ -5473,8 +5473,8 @@ L_68C8:
 L_68D6:
 	ld a,001h		;68d6
 	ld (hl),a			;68d8
-	ld (0c07fh),a		;68d9   ; escena parada: el TIME a puntos y el cofre
-	call puntos_del_tiempo		;68dc   ; El tiempo que queda se pasa a puntos
+	ld (0c07fh),a		;68d9   ; escena parada: el bonus de 5000 y el cofre
+	call bonus_del_dragon		;68dc   ; DRAGON DIED! y BONUS 5000 PTS: 5000 puntos fijos, de 10 en 10 (el TIME no se toca)
 	call pon_cofre_jefe		;68df   ; El cofre del jefe vencido en la casilla (0x0E, 0x10)
 	xor a			;68e2
 	ld (0c07fh),a		;68e3   ; 0xC07F: la escena parada (no se mueve nada)
@@ -5513,13 +5513,13 @@ L_6903:
 	call pinta_wiz		;692c   ; acabada: Wiz de nuevo
 	xor a			;692f
 	ld (0c07fh),a		;6930   ; 0xC07F: la escena parada (no se mueve nada)
-	ld a,(0c097h)		;6933   ; con menos de 3 del objeto 9, el mensaje y la partida acaba
+	ld a,(0c097h)		;6933   ; con menos de 3 llaves (objeto 8): SORRY! RETURN TO EARTH!, Wiz se va y vuelve a empezar la misma ronda
 	cp 003h		;6936
 	ret nc			;6938
 	ld hl,0860dh		;6939
 	call pinta_textos		;693c   ; Textos (columna, fila, texto) hasta 0xFF
 	ld a,001h		;693f
-	ld (0c05dh),a		;6941   ; 0xC05D: la partida acabada tras el final
+	ld (0c05dh),a		;6941   ; 0xC05D: 1: repetir la misma ronda (RETURN TO EARTH)
 	ld (0c07fh),a		;6944   ; 0xC07F: la escena parada (no se mueve nada)
 	jp a_zona7		;6947   ; -> Pasa a la zona 7 (Wiz se va volando)
 pinta_salida:		; Los dibujos de la salida (0xBF2E, 0xBF8E) en los tres tercios
@@ -5663,7 +5663,7 @@ L_6A4E:
 	ld hl,085cah		;6a57   ; el texto 0x85CA
 	call pinta_textos		;6a5a   ; Textos (columna, fila, texto) hasta 0xFF
 	xor a			;6a5d
-	ld (0c05dh),a		;6a5e   ; 0xC05D: la partida acabada tras el final
+	ld (0c05dh),a		;6a5e   ; 0xC05D: 1: repetir la misma ronda (RETURN TO EARTH)
 a_zona7:		; Pasa a la zona 7 (Wiz se va volando)
 	ld de,00c00h		;6a61   ; la zona 7: Wiz sale volando
 	call espera_larga		;6a64   ; Espera D x 256 vueltas de E
@@ -5733,7 +5733,7 @@ L_6AEE:
 	ld (0c082h),a		;6af5   ; 0xC082: la partida acabada
 	ld a,(0c061h)		;6af8   ; alterna 0xC061 en cada final
 	xor 001h		;6afb
-	ld (0c061h),a		;6afd   ; 0xC061: alterna en cada final
+	ld (0c061h),a		;6afd   ; 0xC061: alterna en cada final; con 1, sin enemigos
 	xor a			;6b00
 	ld (0c003h),a		;6b01   ; 0xC003: la ronda (0-2)
 	ret			;6b04
@@ -5857,7 +5857,7 @@ DATA_creditos_textos:
 ; ======================================================================
 
 
-mueve_zona8:		; La zona 8: Wiz baja y la partida sigue o vuelve a empezar
+mueve_zona8:		; La zona 8: Wiz baja; tras RETURN TO EARTH la misma ronda otra vez, si no la siguiente con los dragones y las llaves a cero
 	ld a,(0c069h)		;6c71   ; la zona 8
 	cp 008h		;6c74
 	ret nz			;6c76
@@ -5870,35 +5870,35 @@ mueve_zona8:		; La zona 8: Wiz baja y la partida sigue o vuelve a empezar
 	call mapa_cambiado		;6c84   ; Pide repintar el mapa de la pantalla (0xC0E1 = 1)
 	ret			;6c87
 L_6C88:
-	ld a,(0c05dh)		;6c88   ; 0xC05D: la partida sigue tras la ronda 3
+	ld a,(0c05dh)		;6c88   ; 0xC05D = 1 (RETURN TO EARTH): la misma ronda desde el principio, con los dragones vencidos y las llaves
 	and a			;6c8b
 	jr z,L_6CA3		;6c8c
 	xor a			;6c8e
-	ld (0c05dh),a		;6c8f   ; 0xC05D: la partida acabada tras el final
+	ld (0c05dh),a		;6c8f   ; 0xC05D: 1: repetir la misma ronda (RETURN TO EARTH)
 	ld a,001h		;6c92   ; repite la entrada
 	ld (0c08ch),a		;6c94   ; 0xC08C: repetir la entrada
-	call carga_graficos		;6c97   ; los graficos y el objeto 9
-	call pinta_objeto9		;6c9a   ; El dibujo del objeto 9 segun cuantos haya (0xBAD6)
+	call carga_graficos		;6c97   ; los graficos y el dibujo del objeto 8
+	call pinta_objeto8		;6c9a   ; El dibujo del objeto 8 segun las llaves que haya: una, dos o tres (0xBAD6)
 	call empieza_ronda		;6c9d   ; la ronda desde el principio
 	jp entra_en_ronda		;6ca0   ; -> Vuelve a la zona 0 donde se guardo
 L_6CA3:
-	ld b,008h		;6ca3   ; las 8 marcas de jefes vencidos y objetos 8 a cero
+	ld b,008h		;6ca3   ; las 8 marcas de jefes vencidos y llaves a cero
 	ld hl,0c077h		;6ca5   ; 0xC077: el jefe de la zona 1 vencido
 	call a_cero		;6ca8   ; B bytes a cero desde HL
 	call carga_graficos		;6cab   ; los graficos de nuevo
-	call pinta_objeto9		;6cae   ; El dibujo del objeto 9 segun cuantos haya (0xBAD6)
+	call pinta_objeto8		;6cae   ; El dibujo del objeto 8 segun las llaves que haya: una, dos o tres (0xBAD6)
 	ld a,001h		;6cb1   ; vuelve a empezar la ronda (siguiente)
 	ld (0c05ch),a		;6cb3   ; 0xC05C: volver a empezar la ronda
 	ld (0c08ch),a		;6cb6   ; 0xC08C: repetir la entrada
 	call empieza_ronda		;6cb9   ; La ronda: los tramos (0x7A46), las puertas (0x7E21), los cofres (0x811C) y el TIME
 	call vuelve_a_entrar		;6cbc   ; Sprites, vidas y la zona 0 desde la posicion guardada, con la entrada de Wiz
 	ret			;6cbf
-puntos_del_tiempo:		; El tiempo que queda se pasa a puntos
-	ld hl,08502h		;6cc0   ; el texto 0x8502
+bonus_del_dragon:		; DRAGON DIED! y BONUS 5000 PTS: 5000 puntos fijos, de 10 en 10 (el TIME no se toca)
+	ld hl,08502h		;6cc0   ; DRAGON DIED! y BONUS 5000 PTS (texto 0x8502)
 	call pinta_textos		;6cc3   ; Textos (columna, fila, texto) hasta 0xFF
 	ld e,050h		;6cc6
 	call espera		;6cc8   ; Espera E x 256 vueltas
-	ld c,032h		;6ccb   ; 50 x 10: 500 sumas de un punto con sonido
+	ld c,032h		;6ccb   ; 50 x 10: 500 sumas de 10 puntos (la cifra de las decenas) con sonido
 L_6CCD:
 	push bc			;6ccd
 	ld hl,08cf5h		;6cce
@@ -7190,7 +7190,7 @@ L_75DF:
 	ld a,(0c078h)		;75e2   ; 0xC078: el jefe de la zona 2 vencido
 	and a			;75e5
 	jr z,L_75F0		;75e6
-	ld a,(0c07bh)		;75e8   ; 0xC07B: los objetos 8 de la zona 2
+	ld a,(0c07bh)		;75e8   ; 0xC07B: las llaves de la zona 2
 	and a			;75eb
 	ret nz			;75ec
 	jp pon_cofre_jefe		;75ed   ; -> El cofre del jefe vencido en la casilla (0x0E, 0x10)
@@ -7919,8 +7919,8 @@ DATA_premios_colores:
 	defb 00fh,00fh,00fh,004h,007h,009h,00dh,007h	; 7d41  ........
 
 ; ----------------------------------------------------------------------
-; DATOS premios_puntos: Los puntos de cada premio: 2 cifras (centenas,
-;   millares) para 0x70FB
+; DATOS premios_puntos: Los puntos de cada premio: 2 cifras (millares,
+;   centenas) para 0x70FB: 100 300 500 100 100 100 100 100
 ;   0x7d49..0x7d59  (16 bytes)
 DATA_premios_puntos:
 	defb 000h,001h,000h,003h,000h,005h,000h,001h,000h,001h,000h,001h,000h,001h,000h,001h	; 7d49  ................
@@ -8006,7 +8006,8 @@ DATA_puertas_rondas:
 	defb 0ffh	; 8111
 
 ; ----------------------------------------------------------------------
-; DATOS puente: Las 5 casillas (columna, fila) del puente del objeto 8
+; DATOS puente: Las 5 casillas (columna, fila) del puente que tienden las
+;   llaves (objeto 8)
 ;   0x8112..0x811c  (10 bytes)
 DATA_puente:
 	defb 00bh,010h,00dh,00eh,00fh,00eh,011h,00eh,013h,010h	; 8112  ..........
@@ -8138,7 +8139,7 @@ DATA_grande_estados:
 
 ; ----------------------------------------------------------------------
 ; DATOS enemigos_puntos: Los puntos de cada tipo de enemigo: 2 cifras
-;   (decenas, centenas)
+;   (centenas, decenas): 100 100 300 120 150 100 200 200
 ;   0x8282..0x8292  (16 bytes)
 DATA_enemigos_puntos:
 	defb 001h,000h,001h,000h,003h,000h,001h,002h,001h,005h,001h,000h,002h,000h,002h,000h	; 8282  ................
@@ -9458,10 +9459,10 @@ DATA_zona1_dibujo:
 	defb 077h,077h,077h,077h,077h,077h,077h,077h,071h,011h	; bacc  wwwwwwwwq.
 
 ; ----------------------------------------------------------------------
-; DATOS objeto9_dibujos: El dibujo del objeto 9 segun cuantos haya: 3 de 32
-;   bytes
+; DATOS objeto8_dibujos: El dibujo del objeto 8: una, dos y tres llaves, 3 de
+;   32 bytes (caracteres 0xD4-0xD7)
 ;   0xbad6..0xbb36  (96 bytes)
-DATA_objeto9_dibujos:
+DATA_objeto8_dibujos:
 	defb 050h,054h,07ch,07fh,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bad6  PT|.............
 	defb 000h,01ch,036h,0e2h,036h,01ch,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bae6  ..6.6...........
 	defb 050h,054h,07ch,07fh,000h,050h,054h,07ch,07fh,000h,000h,000h,000h,000h,000h,000h	; baf6  PT|..PT|........

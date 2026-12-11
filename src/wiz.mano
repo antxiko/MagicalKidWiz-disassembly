@@ -22,12 +22,12 @@ L 0x4407 copia_cara_jefe  LDIRVM de los 0x1E0 bytes de la cara del jefe (0x9946)
 L 0x4410 colorea_cara_jefe  Los colores de la cara del jefe en los tercios 2 y 3 (0xC146)
 L 0x441C rellena_color_cara  Rellena 0x1E0 bytes de la VRAM con el color de 0xC146
 L 0x442B pinta_objeto5  El sprite del objeto 5 (0xC105) segun su estado
-L 0x4486 pinta_objetos  Los 10 objetos del marcador (el dibujo lleno o vacio) y la cuenta del objeto 10
+L 0x4486 pinta_objetos  Los 10 objetos del marcador, del 0 al 9 (el dibujo lleno o vacio), y la cuenta del objeto 9
 L 0x44C2 cambia_de_objeto  Con la tecla de cambiar, el siguiente objeto que haya (0xC104)
-L 0x450A pinta_cursor_objeto  El cursor sobre el objeto elegido (4 sprites en 0x1B7C)
+L 0x450A pinta_cursor_objeto  El cursor sobre el objeto elegido: un sprite en 0x1B7C, Y 0xA8, X 0x40 + 0x10 por objeto
 L 0x452F pide_enemigo_grande  Con el bit 4 del tramo, el enemigo grande; espera a que no haya enemigos cerca y lo pone
 L 0x454D pide_enemigo_grande_ya  Pide el enemigo grande con la musica 4
-L 0x45BE pide_objeto_que_cruza  En la zona 0, con el objeto 9 en el marcador y Wiz de pie, el objeto que cruza
+L 0x45BE pide_objeto_que_cruza  En la zona 0, sin jefe ni enemigo grande, Wiz andando y las decenas del TIME a 0: el objeto que cruza
 L 0x4615 pinta_disparo  El sprite del disparo (0xC165) en 0x1B00 segun su tipo
 L 0x465E pinta_bala_enemiga  El sprite de la bala enemiga (0xC16B) en 0x1B04
 L 0x468A pon_sprite  Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
@@ -67,7 +67,7 @@ L 0x4B7F mueve_bala_enemiga  La bala enemiga (0xC16B): avanza y se va fuera
 L 0x4B9C cuenta_cuadro  Suma 1 a la cuenta de cuadros de 16 bits (0xC0DE)
 L 0x4BAF escribe_vram  WRTVRM de A en HL y HL + 1
 L 0x4BB4 sprite_fuera  Sprite fuera (Y = 0xD1) y HL al siguiente
-L 0x4BBD pinta_premio  El premio (0xC0E5): sus colores en 0x3F40 y su sprite en 0x1B60
+L 0x4BBD pinta_premio  El premio (0xC0E5): su dibujo en la casilla 58 (0x3F40) y su sprite en 0x1B60, color 0xC0E8
 B 0x4BF6 ===== WIZ =====
 L 0x4BF6 mueve_wiz  Wiz en cada cuadro (uno si y otro no con 0xC083 = 1): cae, salta, anda o muere
 L 0x4C58 wiz_cae_abajo  Wiz cae por debajo de la pantalla: en la zona 3 sale, en la 5 acaba, si no muere
@@ -93,7 +93,7 @@ L 0x4FAD botones  El boton de salto y el de disparo
 L 0x4FB3 boton_salto  El boton de salto: empieza el salto si Wiz esta de pie y no pisa una puerta
 L 0x5030 boton_disparo  El boton de disparo: el disparo o el objeto elegido
 L 0x50E9 usa_objeto  El objeto elegido hace lo suyo (0xC118: 1-9)
-L 0x5114 usa_objeto8  Objeto 8: el puente de 0x8112
+L 0x5114 usa_objeto8  Objeto 8, las llaves: el puente de 0x8112
 L 0x5126 usa_objeto9  Objeto 9: el disparo de tipo 5
 L 0x5164 usa_objeto1  Objeto 1: el disparo de tipo 1 (y suelta al enemigo atrapado)
 L 0x518B suelta_atrapado  El enemigo atrapado sale disparado
@@ -123,7 +123,7 @@ L 0x56DC puntos_del_premio  Los puntos del premio A (tabla 0x7D49)
 L 0x56F0 choca_objeto_que_cruza  Wiz con el objeto que cruza: lo empuja
 L 0x572B coge_vida_extra  Wiz coge la vida extra que cae
 L 0x574C coge_cofre  Wiz toca el cofre abierto: el objeto que tenga
-L 0x57A8 pinta_objeto9  El dibujo del objeto 9 segun cuantos haya (0xBAD6)
+L 0x57A8 pinta_objeto8  El dibujo del objeto 8 segun las llaves que haya: una, dos o tres (0xBAD6)
 L 0x57C0 cierra_cofre  Quita el cofre y devuelve lo que habia debajo
 L 0x5800 movimientos_cuadro  Los choques del disparo con el mapa, el cofre y los enemigos
 L 0x5893 cerca  CY si los objetos IX e IY estan a menos de 12 pixeles
@@ -138,7 +138,7 @@ L 0x59B7 suelta_premio  El bloque roto suelta el premio
 L 0x59DA casilla_del_disparo  A = la casilla bajo el disparo
 L 0x59E7 abre_cofre  El disparo en el cofre: se abre y muestra su objeto (tabla 0x82B1)
 L 0x5AD0 wiz_toca_enemigo  Wiz toca un enemigo: lo atrapa (tipo 4) o muere
-L 0x5AF7 mata_wiz  Wiz muere: estado 8 y la musica de la muerte
+L 0x5AF7 mata_wiz  Wiz muere: estado 8 y el sonido que baja (0x8E1F)
 L 0x5B1F disparo_toca_enemigo  El disparo da a un enemigo: los golpes que aguanta (0x8292)
 L 0x5B41 enemigo_muerto  El enemigo muere: sus puntos (0x8282) y la vida extra cada 8
 L 0x5B81 pide_vida_extra  En la zona 0, la vida extra empieza a caer
@@ -203,8 +203,8 @@ L 0x6A61 a_zona7  Pasa a la zona 7 (Wiz se va volando)
 L 0x6B05 pinta_titulo  El dibujo del titulo (0xBCFE) en los tres tercios
 L 0x6B14 copia_titulo  Los patrones del titulo y sus colores por filas (tabla 0x8523)
 L 0x6B4E creditos  Los creditos suben por la pantalla (textos de 0x6BA8)
-L 0x6C71 mueve_zona8  La zona 8: Wiz baja y la partida sigue o vuelve a empezar
-L 0x6CC0 puntos_del_tiempo  El tiempo que queda se pasa a puntos
+L 0x6C71 mueve_zona8  La zona 8: Wiz baja; tras RETURN TO EARTH la misma ronda otra vez, si no la siguiente con los dragones y las llaves a cero
+L 0x6CC0 bonus_del_dragon  DRAGON DIED! y BONUS 5000 PTS: 5000 puntos fijos, de 10 en 10 (el TIME no se toca)
 L 0x6CF0 pon_cofre_jefe  El cofre del jefe vencido en la casilla (0x0E, 0x10)
 L 0x6D24 jefe_dispara  El jefe lanza su bola (0xC11D) hacia Wiz
 L 0x6D71 mueve_bola_jefe  La bola del jefe
@@ -398,13 +398,13 @@ C 0x4486 0xC08F: cuantos hay de cada objeto
 C 0x448A en la fila 0x15, desde la columna 8, de 2 en 2
 C 0x448D 0x82AF: el dibujo de cada objeto (6 bytes)
 C 0x4499 sin ninguno, el dibujo vacio (0x82F1)
-C 0x44AC el objeto 10 lleva la cuenta: 0 es un espacio
+C 0x44AC el objeto 9 lleva la cuenta: 0 es un espacio
 C 0x44B6 de 10 en adelante se resta 10 (una cifra)
 C 0x44C2 en una escena parada no se cambia
 C 0x44C7 abajo
 C 0x44D1 una vez por pulsacion
 C 0x44DB el siguiente objeto del que haya alguno (0 = ninguno)
-C 0x44F2 el objeto 8 solo en la zona 5 con 3 o mas del 9
+C 0x44F2 el objeto 8 (las llaves) solo se elige en la zona 5 y con 3 o mas
 C 0x450A el sprite 31: el cursor sobre el objeto elegido
 C 0x4512 la Y 0xA8: la fila del marcador
 C 0x4518 la X: 0x40 + objeto x 16
@@ -525,7 +525,7 @@ C 0x4B88 la bala avanza el doble de su paso
 C 0x4B92 fuera de la pantalla, se quita
 C 0x4BAF WRTVRM
 C 0x4BB4 la Y 0xD1 deja el sprite fuera
-C 0x4BBD el color del premio: 32 bytes de 0xA9CE por cada premio
+C 0x4BBD el dibujo del premio: 32 bytes de 0xA9CE por cada premio
 C 0x4BCC en el sprite 0x3F40 (el dibujo 26)
 C 0x4BD9 el sprite 24
 C 0x4BEB el dibujo 0xE8
@@ -604,7 +604,7 @@ C 0x4FE3 sin suelo no salta
 C 0x4FEF estado 4-5: salta
 C 0x4FFA el paso a los lados: 0xFF o 1 segun el sentido
 C 0x4FFD quieto, salta recto
-C 0x5011 el impulso: 5 cuadros; con el enemigo atrapado o el disparo del objeto 2, ninguno
+C 0x5011 el impulso: 5 cuadros; con el enemigo atrapado o sin salto (0xC14F), ninguno
 C 0x5028 el sonido del salto
 C 0x5030 en la zona 6 no se dispara
 C 0x5036 la espera del objeto usado
@@ -617,8 +617,8 @@ C 0x507E el sonido del disparo
 C 0x5084 cuenta los disparos (elige el premio de los bloques)
 C 0x508C el disparo: estado 1, 16 pixeles mas abajo que Wiz
 C 0x5098 el paso: 4 pixeles al lado que mira
-C 0x50AC el color: 9 con un objeto 1, si no 0x12
-C 0x50BE los objetos 7 y 8 siempre; los demas no con el disparo del objeto 1 ni en la zona 5
+C 0x50AC el alcance: 9 pasos de 4 pixeles con un solo objeto 0 (0xC08F), 0x12 con mas
+C 0x50BE los objetos 7 y 8 siempre; los demas no con la maldicion 0xC151 ni en la zona 5
 C 0x50DA uno menos
 C 0x50DD 0x30 cuadros de espera
 C 0x50E2 el sonido del objeto
@@ -626,7 +626,7 @@ C 0x50ED el objeto usado, de 1 a 9
 C 0x5114 objeto 8 en marcha desde el tramo 0
 C 0x5120 su musica
 C 0x5126 el disparo de tipo 5: baja en curva, 2 pixeles por cuadro
-C 0x5151 en la zona 1, con el jefe a la vista, le da
+C 0x5151 en la zona 1, con Wiz en la Y 0xFF y el jefe vivo, cae la vida extra (0x5B86)
 C 0x5164 el disparo de tipo 1: 3 pixeles por cuadro
 C 0x518B con un enemigo atrapado, sale con el disparo
 C 0x5199 el enemigo en estado 0x0A (atrapado)
@@ -646,8 +646,8 @@ C 0x5269 el paso normal
 C 0x526E el color 6
 C 0x5274 ningun objeto elegido
 C 0x5280 uno menos de los suyos
-C 0x5281 el objeto 9 se gasta del 10 si hay
-C 0x528A el objeto 8 se queda sin los del 9
+C 0x5281 el objeto 9 sigue elegido mientras quede alguno
+C 0x528A el objeto 8 gasta todas las llaves
 C 0x5297 la puerta: casillas 0x30, 0x36, 0x36, 0x30 y 0xB0, con pausas
 C 0x52B5 la primera vez Wiz se va (sprites fuera); despues se le pinta
 C 0x52F3 la escena sigue
@@ -692,7 +692,7 @@ C 0x5538 invencible: la bola se va
 C 0x554C la bala enemiga
 C 0x555D la bala de tipo 0 mata
 C 0x5564 la de tipo 4 deja a Wiz sin moverse 0x100 cuadros
-C 0x5568 las demas son premios: quitan el objeto 5 y el 3 y dan un efecto
+C 0x5568 las de tipo 1-3 son maldiciones: quitan los objetos 5 y 3, cambian el color de Wiz y dejan un mal
 C 0x557C el color del cuerpo de Wiz segun el premio
 C 0x5589 1: 0xC151; 2: 0xC14F; 3: el paso lento (0xC083)
 C 0x55B4 el enemigo grande
@@ -708,9 +708,9 @@ C 0x566F el premio en pantalla
 C 0x5677 a menos de 12 pixeles de Wiz
 C 0x5689 el sonido del premio
 C 0x568F los puntos del premio
-C 0x5699 0-2: solo puntos; 3: el paso lento; 4: el TIME; 5: un objeto de cada; 6 y 7
+C 0x5699 0-2: solo puntos; 3: el paso lento; 4: el TIME de nuevo; 5: un objeto de cada; 6: el TIME a 4 veces; 7: sin salto
 C 0x56C6 los 8 primeros objetos + 1
-C 0x56DC 0x7D49: los puntos de cada premio (centenas y millares)
+C 0x56DC 0x7D49: los puntos de cada premio (millares y centenas)
 C 0x56F0 el objeto que cruza en pantalla
 C 0x56FF Wiz a menos de 12 pixeles
 C 0x571B Wiz cae
@@ -721,8 +721,8 @@ C 0x574C el cofre abierto
 C 0x5759 solo en las filas de arriba (Y < 0x5A)
 C 0x576A la casilla bajo Wiz: el cofre abierto (0xE4 en adelante, 0xBB, 0xDC o 0xD4)
 C 0x5781 el cofre se cierra y da su objeto (iy+7)
-C 0x5792 el objeto 8 cuenta por zonas
-C 0x57A8 el dibujo del objeto 9 segun cuantos (32 bytes de 0xBAD6 por cada)
+C 0x5792 las llaves se cuentan tambien por zonas
+C 0x57A8 el dibujo del objeto 8 segun las llaves (32 bytes de 0xBAD6 por cada una)
 C 0x57B7 en los patrones del marcador
 C 0x57C0 nada en el cofre
 C 0x57CD la casilla del cofre
@@ -851,7 +851,7 @@ C 0x604A se mueve con ella 8 pixeles
 C 0x6062 la casilla de la plataforma
 C 0x6073 en una escena parada no se mueve nada
 C 0x6078 el enemigo grande
-C 0x607F tras la ultima ronda (0xC061) no hay enemigos
+C 0x607F con 0xC061 = 1, la partida que sigue a acabar el juego, ningun enemigo nace ni se mueve
 C 0x6084 en la zona 3, en la ronda 1 y 2 solo se mueven 1 de cada 4 cuadros
 C 0x609D el enemigo de este cuadro: 0xC0DE & 3
 C 0x60AC vivo y fuera de la pantalla: se quita
@@ -969,7 +969,7 @@ C 0x6899 RDVRM: el byte de la cara
 C 0x68AF el jefe en el mapa
 C 0x68B2 el jefe acabado
 C 0x68BC en las zonas 1, 2 y 4 queda vencido
-C 0x68D9 escena parada: el TIME a puntos y el cofre
+C 0x68D9 escena parada: el bonus de 5000 y el cofre
 C 0x68E7 cada 8 cuadros
 C 0x68F3 la cuenta de la salida
 C 0x68FC al principio, los dibujos de la salida
@@ -977,7 +977,7 @@ C 0x6903 el mapa una columna a la izquierda
 C 0x690E la columna de la salida
 C 0x691C Wiz se queda en su sitio
 C 0x692C acabada: Wiz de nuevo
-C 0x6933 con menos de 3 del objeto 9, el mensaje y la partida acaba
+C 0x6933 con menos de 3 llaves (objeto 8): SORRY! RETURN TO EARTH!, Wiz se va y vuelve a empezar la misma ronda
 C 0x694A el mismo dibujo en las filas 0x180, 0x980 y 0x1180 (un tercio cada una)
 C 0x6959 0x60 bytes de patrones
 C 0x6964 y sus colores (+0x2000)
@@ -1024,15 +1024,15 @@ C 0x6B98 el mapa a la pantalla
 C 0x6C71 la zona 8
 C 0x6C77 la cuenta de bajar
 C 0x6C81 el mapa baja una fila
-C 0x6C88 0xC05D: la partida sigue tras la ronda 3
+C 0x6C88 0xC05D = 1 (RETURN TO EARTH): la misma ronda desde el principio, con los dragones vencidos y las llaves
 C 0x6C92 repite la entrada
-C 0x6C97 los graficos y el objeto 9
+C 0x6C97 los graficos y el dibujo del objeto 8
 C 0x6C9D la ronda desde el principio
-C 0x6CA3 las 8 marcas de jefes vencidos y objetos 8 a cero
+C 0x6CA3 las 8 marcas de jefes vencidos y llaves a cero
 C 0x6CAB los graficos de nuevo
 C 0x6CB1 vuelve a empezar la ronda (siguiente)
-C 0x6CC0 el texto 0x8502
-C 0x6CCB 50 x 10: 500 sumas de un punto con sonido
+C 0x6CC0 DRAGON DIED! y BONUS 5000 PTS (texto 0x8502)
+C 0x6CCB 50 x 10: 500 sumas de 10 puntos (la cifra de las decenas) con sonido
 C 0x6CF0 el cofre en la fila 0x0E, columna 0x10
 C 0x6D0D debajo, 4 casillas en blanco
 C 0x6D24 sin otra bola en marcha
@@ -1285,11 +1285,11 @@ D 0x7A46 0x7C89 tramos_rondas  La zona 0 de cada ronda: 3 listas de 0xC1 bytes (
 D 0x7C89 0x7CBC zona3_alturas  La zona 3: 2 bytes por bloque de 8 filas (el dibujo en 0xB532, el tipo de enemigo) hasta 0xFF; la ronda 3 vuelve a 0x7C9B sin los interruptores
 D 0x7CBC 0x7D41 zona3_plataformas  Las plataformas de la zona 3: 22 de 6 bytes (altura, estado, fila, columna, extremos) y 0xFF
 D 0x7D41 0x7D49 premios_colores  El color de cada uno de los 8 premios de los bloques (0x48C4)
-D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (centenas, millares) para 0x70FB
+D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (millares, centenas) para 0x70FB: 100 300 500 100 100 100 100 100
 D 0x7D59 0x7D81 bloques_columna  Los 8 bloques que se rompen: 5 casillas cada uno (las columnas que entran con el bit 6 del tramo)
 D 0x7D81 0x7E21 salas_enemigos  Los enemigos de cada una de las 10 salas: 4 de 4 bytes (estado, Y, X, tipo)
 D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (columna, fila, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
-D 0x8112 0x811C puente  Las 5 casillas (columna, fila) del puente del objeto 8
+D 0x8112 0x811C puente  Las 5 casillas (columna, fila) del puente que tienden las llaves (objeto 8)
 D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, columna, fila); se copian a 0xC4AE
 D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, fila, columna, extremos); 0 = ninguna
 D 0x816C 0x8195 curva_salto  La curva del salto en pixeles por cuadro hasta 0x80: Wiz salta desde 0x8172; la muerte lee un byte de cada dos desde 0x816C; el vuelo del final, todos desde 0x816C
@@ -1307,7 +1307,7 @@ D 0x826B 0x8273 enemigos_muertos  El dibujo de cada tipo al morir
 D 0x8273 0x8279 enemigos_caen  El dibujo de cada tipo al caer
 D 0x8279 0x827E tipo5_dibujos  Los dibujos del enemigo de tipo 5
 D 0x827E 0x8282 grande_estados  El estado siguiente del enemigo grande al cambiar de rumbo
-D 0x8282 0x8292 enemigos_puntos  Los puntos de cada tipo de enemigo: 2 cifras (decenas, centenas)
+D 0x8282 0x8292 enemigos_puntos  Los puntos de cada tipo de enemigo: 2 cifras (centenas, decenas): 100 100 300 120 150 100 200 200
 D 0x8292 0x829A enemigos_golpes  Los golpes que aguanta cada tipo
 D 0x829A 0x829F balas_colores  El color de cada bala o premio que cae (0x16F)
 D 0x829F 0x82A4 jefe_golpes  Los golpes que aguanta el jefe de cada zona
@@ -1381,7 +1381,7 @@ D 0xB862 0xB8A2 sprites_zona3  2 sprites de la zona 3 (los 10 y 11)
 D 0xB8A2 0xB9AC zona4_dibujo  La zona 4: 19 filas de 14 bytes (+ 0xCC)
 D 0xB9AC 0xB9CC sprite_zona3  El sprite 12 de la zona 3
 D 0xB9CC 0xBAD6 zona1_dibujo  La zona 1: 19 filas de 14 bytes (+ 0x9F)
-D 0xBAD6 0xBB36 objeto9_dibujos  El dibujo del objeto 9 segun cuantos haya: 3 de 32 bytes
+D 0xBAD6 0xBB36 objeto8_dibujos  El dibujo del objeto 8: una, dos y tres llaves, 3 de 32 bytes (caracteres 0xD4-0xD7)
 D 0xBB36 0xBCFE salida_columnas  La salida (zona 5): 24 columnas de 19 casillas
 D 0xBCFE 0xBF2E titulo_patrones  Los patrones del nombre del titulo
 D 0xBF2E 0xBF8E salida_patrones  Los patrones de la salida
@@ -1428,7 +1428,7 @@ C 0x4C94 la Y con el paso
 C 0x4DC3 la fila de abajo: Y | 0x0F - 0x10
 C 0x4F18 los vivos (estado 2 o mas)
 C 0x4F1F la X al reves que el mapa
-C 0x50B6 el color
+C 0x50B6 el alcance (mueve_disparo lo descuenta en 0x4B6D)
 C 0x50B9 el tipo 0
 C 0x517E el paso a su lado
 C 0x5181 la X de Wiz
@@ -1705,9 +1705,9 @@ C 0x4F79 el bit del lado
 C 0x5005 el paso del salto a los lados
 C 0x5008 la curva desde el principio
 C 0x5014 con el enemigo atrapado, sin impulso
-C 0x501D con el disparo del objeto 2, sin impulso
+C 0x501D sin salto (0xC14F): sin impulso
 C 0x50A5 la X de Wiz + el paso
-C 0x50AF con un solo objeto 1, el color 9
+C 0x50AF con un solo objeto 0, 9 pasos
 C 0x512A el disparo en marcha
 C 0x512E 16 pixeles mas abajo que Wiz
 C 0x5136 2 pixeles por cuadro
@@ -1749,8 +1749,8 @@ C 0x56B0 5
 C 0x56B4 6
 C 0x56B8 7
 C 0x56DD 2 bytes por premio
-C 0x56E5 las centenas
-C 0x56E7 los millares
+C 0x56E5 C: los millares (0xC065)
+C 0x56E7 D: las centenas (0xC064)
 C 0x56F3 en marcha
 C 0x56F9 Wiz vivo
 C 0x5703 la Y a menos de 12 (con 16 de alto mas)
@@ -1783,8 +1783,8 @@ C 0x5AC6 sala x 3
 C 0x5ACE el cofre de la sala ya cogido
 C 0x5B57 el tipo
 C 0x5B5A x 2
-C 0x5B5E las decenas
-C 0x5B61 las centenas
+C 0x5B5E D: las centenas (0xC064)
+C 0x5B61 E: las decenas (0xC063; la pantalla pone el 0 de las unidades)
 C 0x5B6C las demas cifras a 0
 C 0x5B75 un enemigo mas
 C 0x5B79 cada 8

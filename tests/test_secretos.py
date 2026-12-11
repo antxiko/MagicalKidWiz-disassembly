@@ -148,5 +148,117 @@ class JefeSinColor(unittest.TestCase):
         self.assertEqual(self.cara(4, 0, 1), (0x00, {0x00}))
 
 
+def puntos(g):
+    """Los puntos de la pantalla: las cifras 0xC063 (decenas) a 0xC068, y el 0 de las unidades."""
+    return int("".join(str(x) for x in reversed(g.mem[0xC063:0xC069]))) * 10
+
+
+def sin_esperas(g):
+    g.pc = g._pop()
+
+
+CALLADO = {0x7A34: sin_esperas, 0x7A2C: sin_esperas, 0x6EC8: sin_esperas}     # espera, espera_larga, suena
+
+
+class Puntos(unittest.TestCase):
+    def test_cada_tipo_de_enemigo(self):
+        """puntos_del_enemigo (0x5B51) con la tabla 0x8282: (centenas, decenas) por tipo."""
+        vistos = []
+        for t in range(8):
+            g = Juego()
+            g.mem[0xC14B] = 1
+            g.mem[0xC200:0xC204] = bytes([2, 0x50, 0x50, t])
+            g.iy = 0xC200
+            g.llama(0x5B51)
+            vistos.append(puntos(g))
+        self.assertEqual(vistos, [100, 100, 300, 120, 150, 100, 200, 200])
+
+    def test_cada_premio(self):
+        """puntos_del_premio (0x56DC) con la tabla 0x7D49: (millares, centenas) por premio."""
+        vistos = []
+        for t in range(8):
+            g = Juego()
+            g.a = t
+            g.llama(0x56DC)
+            vistos.append(puntos(g))
+        self.assertEqual(vistos, [100, 300, 500, 100, 100, 100, 100, 100])
+
+    def octavo(self, centenas):
+        """El octavo enemigo (de tipo 0, 100 puntos) con la cifra de las centenas de los puntos en `centenas`."""
+        g = Juego()
+        g.mem[0xC069], g.mem[0xC14B], g.mem[0xC14C], g.mem[0xC064] = 0, 7, 0, centenas
+        g.mem[0xC200:0xC204] = bytes([2, 0x50, 0x50, 0])
+        g.iy = 0xC200
+        g.llama(0x5B51)
+        return g.mem[0xC14C]
+
+    def test_la_vida_del_octavo_solo_con_las_centenas_a_cero(self):
+        self.assertEqual(self.octavo(9), 1)              # 900 + 100: las centenas pasan a 0 y cae la vida
+        for c in range(9):
+            self.assertEqual(self.octavo(c), 0, c)       # en los otros nueve casos, nada
+
+    def test_el_dragon_da_5000(self):
+        """bonus_del_dragon (0x6CC0): DRAGON DIED! y 500 sumas de 10 puntos, sin mirar el TIME."""
+        for time in (0, 9):
+            g = Juego()
+            g.mem[0xC3E6:0xC3EB] = bytes([time] * 5)       # 0xC3E6: el TIME, 5 cifras
+            g.llama(0x6CC0, dict(CALLADO))
+            self.assertEqual(puntos(g), 5000)
+
+
+class VidaDelObjeto9(unittest.TestCase):
+    """usa_objeto9 (0x5126): en la zona 1, con la Y de Wiz a 0xFF y el jefe vivo, salta a 0x5B86 y cae la vida."""
+    def vida(self, zona, y, jefe):
+        g = Juego()
+        g.mem[0xC069], g.mem[0xC0F3], g.mem[0xC14C] = zona, jefe, 0
+        g.mem[0xC004:0xC007] = bytes([2, y, 0x60])
+        g.ix = 0xC004
+        g.llama(0x5126)
+        return g.mem[0xC14C]
+
+    def test_solo_con_la_y_0xff(self):
+        self.assertEqual(self.vida(1, 0xFF, 2), 1)
+        self.assertEqual(self.vida(1, 0x60, 2), 0)
+        self.assertEqual(self.vida(1, 0xFF, 0), 0)
+        self.assertEqual(self.vida(2, 0xFF, 2), 0)
+
+
+class Maldiciones(unittest.TestCase):
+    """La bala enemiga (0xC16B) contra Wiz (0x554C): el tipo 0 mata y los tipos 1-3 dejan un mal y un color."""
+    def bala(self, tipo):
+        g = Juego()
+        g.mem[0xC004:0xC007] = bytes([2, 0x60, 0x60])
+        g.mem[0xC00C], g.mem[0xC083] = 3, 0xFF
+        g.mem[0xC16B:0xC170] = bytes([1, 0x70, 0x60, 0, tipo])
+        g.llama(0x54E9, bios(vdp=0xA0))
+        return g.mem[0xC004], g.mem[0xC151], g.mem[0xC14F], g.mem[0xC083], g.mem[0xC152]
+
+    def test_cada_tipo(self):
+        self.assertEqual(self.bala(0)[0], 8)                     # la muerte
+        self.assertEqual(self.bala(1)[1:], (1, 0, 0xFF, 0x04))   # sin objetos, cuerpo azul oscuro
+        self.assertEqual(self.bala(2)[1:], (0, 1, 0xFF, 0x07))   # sin salto, cuerpo azul claro
+        self.assertEqual(self.bala(3)[1:], (0, 0, 1, 0x0D))      # paso lento, cuerpo magenta
+
+
+class SegundaVuelta(unittest.TestCase):
+    """0xC061 cambia de 0 a 1 en cada final de la partida (0x6AF8) y solo se pone a 0 al encender (0x4049); con 1,
+    mueve_enemigos (0x6073) sale antes de mover, y de hacer nacer, a los cuatro enemigos."""
+    def enemigos(self, c061):
+        g = Juego()
+        g.arranca()
+        g.cuadros(40)
+        pulsa(g, ["espacio"])
+        assert g.hasta_pc(0x7328, 300) == 0x7328
+        pulsa(g, [])
+        g.mem[0xC061] = c061
+        vistos = set()
+        g.cuadros(600, lambda g: vistos.update(g.mem[0xC013 + 16 * k] for k in range(4)))   # el primero, hacia el 423
+        return vistos - {0}
+
+    def test_sin_enemigos_tras_acabar(self):
+        self.assertTrue(self.enemigos(0))                # algun enemigo en algun cuadro
+        self.assertEqual(self.enemigos(1), set())        # ninguno en ninguno
+
+
 if __name__ == "__main__":
     unittest.main()

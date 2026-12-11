@@ -1,9 +1,9 @@
 C 0x5005 el paso del salto a los lados
 C 0x5008 la curva desde el principio
 C 0x5014 con el enemigo atrapado, sin impulso
-C 0x501D con el disparo del objeto 2, sin impulso
+C 0x501D sin salto (0xC14F): sin impulso
 C 0x50A5 la X de Wiz + el paso
-C 0x50AF con un solo objeto 1, el color 9
+C 0x50AF con un solo objeto 0, 9 pasos
 C 0x512A el disparo en marcha
 C 0x512E 16 pixeles mas abajo que Wiz
 C 0x5136 2 pixeles por cuadro
@@ -45,8 +45,8 @@ C 0x56B0 5
 C 0x56B4 6
 C 0x56B8 7
 C 0x56DD 2 bytes por premio
-C 0x56E5 las centenas
-C 0x56E7 los millares
+C 0x56E5 C: los millares (0xC065)
+C 0x56E7 D: las centenas (0xC064)
 C 0x56F3 en marcha
 C 0x56F9 Wiz vivo
 C 0x5703 la Y a menos de 12 (con 16 de alto mas)
@@ -79,8 +79,8 @@ C 0x5AC6 sala x 3
 C 0x5ACE el cofre de la sala ya cogido
 C 0x5B57 el tipo
 C 0x5B5A x 2
-C 0x5B5E las decenas
-C 0x5B61 las centenas
+C 0x5B5E D: las centenas (0xC064)
+C 0x5B61 E: las decenas (0xC063; la pantalla pone el 0 de las unidades)
 C 0x5B6C las demas cifras a 0
 C 0x5B75 un enemigo mas
 C 0x5B79 cada 8

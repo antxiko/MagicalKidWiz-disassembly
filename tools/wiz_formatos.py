@@ -312,3 +312,45 @@ def puertas_ronda(rom, ronda):
         a += 1
         out[s] = lst
     return out
+
+
+def objetos(rom):
+    """Los dibujos del marcador (0x82AF): 11 bloques de (ancho 2, alto 2, 4 casillas por filas), los de los
+    objetos 0-9 (pinta_objetos, 0x4486, los pone desde la columna 8 de la fila 0x15, de 2 en 2) y uno mas; y el
+    hueco de un objeto que no hay (0x82F1). Devuelve (bloques, hueco), cada bloque [[a, b], [c, d]]."""
+    def bloque(a):
+        an, al = _r(rom, a, 2)
+        cs = _r(rom, a + 2, an * al)
+        return [list(cs[f * an:(f + 1) * an]) for f in range(al)]
+    return [bloque(0x82AF + 6 * k) for k in range(11)], bloque(0x82F1)
+
+
+def tabla_puertas(rom, idioma="es"):
+    """La tabla en markdown de las puertas de dentro: cada puerta (sala, numero, columna y fila de la pantalla) y a
+    donde lleva en cada ronda (puerta_de_dentro, 0x5385: el destino 0xF0 es el exterior, 0xE0 la torre; si no,
+    la puerta de ese numero en la sala que dice)."""
+    P = [puertas_ronda(rom, r) for r in range(3)]
+    nombre = {}
+    for s_, lst in P[0].items():
+        for c, f, _d, _l, n in lst:
+            nombre[n] = s_
+    es = idioma == "es"
+    sala = (lambda s_: "zona 1" if s_ == 10 else "sala %d" % s_) if es else \
+           (lambda s_: "zone 1" if s_ == 10 else "room %d" % s_)
+    out = ["| %s | %s | %s 1 | %s 2 | %s 3 |" % (("puerta", "en", "ronda", "ronda", "ronda") if es else
+                                                ("door", "at", "round", "round", "round")),
+           "|---|---|---|---|---|"]
+    for s_ in range(11):
+        for k, (c, f, *_r2, n) in enumerate(P[0][s_]):
+            dest = []
+            for r in range(3):
+                _c, _f, d, ll, _n = P[r][s_][k]
+                if ll == 0xF0:
+                    dest.append("exterior" if es else "outside")
+                elif ll == 0xE0:
+                    dest.append("torre" if es else "tower")
+                else:
+                    dest.append("%s, %s 0x%02X" % (sala(nombre.get(ll, d)), "puerta" if es else "door", ll))
+            out.append("| %s, 0x%02X | %d, %d | %s |" % (sala(s_), n, c, f, " | ".join(dest)))
+    return "\n".join(out)
+

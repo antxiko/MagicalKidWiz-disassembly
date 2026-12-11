@@ -30,7 +30,7 @@ PIEZAS = [
     (10, 0x86BD, "10_ronda_acabada.mp3", "Ronda acabada", "Round cleared"),
 ]
 DIRECCION = {n: d for n, d, *_ in PIEZAS}
-# 0x8E1F (la muerte) no entra: es un efecto de 9 cuadros (8 notas que bajan en los tres canales a la vez).
+# 0x8E1F (al morir y al irse volando) no entra: es un efecto de 9 cuadros (8 notas que bajan en los tres canales a la vez).
 # Las que se acaban (READY, GAME OVER y la ronda acabada) se cortan en el cuadro en que cierran el ultimo canal;
 # despues el canal vuelve a la lista callada (0x8654: 0x80 cuadros sin sonido y vuelta).
 FIN = {6: 271, 8: 77, 10: 513}

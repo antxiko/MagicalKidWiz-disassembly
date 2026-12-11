@@ -96,3 +96,31 @@ clean:
 # Lo que sale de ejecutar la ROM, y la web
 # ---------------------------------------------------------------------------
 # Necesitan PIL, numpy y lameenc: el python de Programs.
+
+imagenes:
+	$(PYIMG) tools/pantallas.py docs/imagenes
+	$(PYIMG) tools/mapas.py docs/imagenes
+	$(PYIMG) tools/sprites.py docs/imagenes
+	$(PYIMG) tools/personajes.py docs/imagenes
+	$(PYIMG) tools/gif_demo.py docs/imagenes/demo.gif 3000
+
+musica:
+	$(PYIMG) tools/musica.py todas docs/audio
+
+# Las musicas contra el PSG de openMSX (sin ventana): tests/datos/psg_openmsx.txt
+coteja-psg:
+	$(PYIMG) tools/coteja_psg.py --omsx
+
+# La web: en el repositorio solo van las paginas en markdown; GitHub Pages las
+# convierte con Jekyll (tools/jekyll.py escribe su configuracion y plantillas).
+# La portada la monta make_web.py con lo de tools/contenido_web.py.
+JEKYLL ?= C:/msys64/mingw64/bin/ruby C:/msys64/mingw64/bin/jekyll
+web:
+	$(PYIMG) tools/jekyll.py docs
+	$(PYIMG) tools/make_web.py docs/imagenes docs/index.html en
+	$(PYIMG) tools/make_web.py docs/imagenes docs/es/index.html es
+	rm -rf $(WORK)/_site
+	$(JEKYLL) build -s docs -d $(WORK)/_site
+	$(PYIMG) tools/check_enlaces.py $(WORK)/_site
+
+.PHONY: imagenes musica coteja-psg web

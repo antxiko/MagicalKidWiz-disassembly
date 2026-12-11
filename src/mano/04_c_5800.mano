@@ -121,7 +121,7 @@ C 0x604A se mueve con ella 8 pixeles
 C 0x6062 la casilla de la plataforma
 C 0x6073 en una escena parada no se mueve nada
 C 0x6078 el enemigo grande
-C 0x607F tras la ultima ronda (0xC061) no hay enemigos
+C 0x607F con 0xC061 = 1, la partida que sigue a acabar el juego, ningun enemigo nace ni se mueve
 C 0x6084 en la zona 3, en la ronda 1 y 2 solo se mueven 1 de cada 4 cuadros
 C 0x609D el enemigo de este cuadro: 0xC0DE & 3
 C 0x60AC vivo y fuera de la pantalla: se quita
@@ -239,7 +239,7 @@ C 0x6899 RDVRM: el byte de la cara
 C 0x68AF el jefe en el mapa
 C 0x68B2 el jefe acabado
 C 0x68BC en las zonas 1, 2 y 4 queda vencido
-C 0x68D9 escena parada: el TIME a puntos y el cofre
+C 0x68D9 escena parada: el bonus de 5000 y el cofre
 C 0x68E7 cada 8 cuadros
 C 0x68F3 la cuenta de la salida
 C 0x68FC al principio, los dibujos de la salida
@@ -247,4 +247,4 @@ C 0x6903 el mapa una columna a la izquierda
 C 0x690E la columna de la salida
 C 0x691C Wiz se queda en su sitio
 C 0x692C acabada: Wiz de nuevo
-C 0x6933 con menos de 3 del objeto 9, el mensaje y la partida acaba
+C 0x6933 con menos de 3 llaves (objeto 8): SORRY! RETURN TO EARTH!, Wiz se va y vuelve a empezar la misma ronda

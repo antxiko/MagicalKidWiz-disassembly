@@ -81,13 +81,13 @@ C 0x4486 0xC08F: cuantos hay de cada objeto
 C 0x448A en la fila 0x15, desde la columna 8, de 2 en 2
 C 0x448D 0x82AF: el dibujo de cada objeto (6 bytes)
 C 0x4499 sin ninguno, el dibujo vacio (0x82F1)
-C 0x44AC el objeto 10 lleva la cuenta: 0 es un espacio
+C 0x44AC el objeto 9 lleva la cuenta: 0 es un espacio
 C 0x44B6 de 10 en adelante se resta 10 (una cifra)
 C 0x44C2 en una escena parada no se cambia
 C 0x44C7 abajo
 C 0x44D1 una vez por pulsacion
 C 0x44DB el siguiente objeto del que haya alguno (0 = ninguno)
-C 0x44F2 el objeto 8 solo en la zona 5 con 3 o mas del 9
+C 0x44F2 el objeto 8 (las llaves) solo se elige en la zona 5 y con 3 o mas
 C 0x450A el sprite 31: el cursor sobre el objeto elegido
 C 0x4512 la Y 0xA8: la fila del marcador
 C 0x4518 la X: 0x40 + objeto x 16

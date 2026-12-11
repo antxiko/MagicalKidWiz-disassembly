@@ -10,11 +10,11 @@ D 0x7A46 0x7C89 tramos_rondas  La zona 0 de cada ronda: 3 listas de 0xC1 bytes (
 D 0x7C89 0x7CBC zona3_alturas  La zona 3: 2 bytes por bloque de 8 filas (el dibujo en 0xB532, el tipo de enemigo) hasta 0xFF; la ronda 3 vuelve a 0x7C9B sin los interruptores
 D 0x7CBC 0x7D41 zona3_plataformas  Las plataformas de la zona 3: 22 de 6 bytes (altura, estado, fila, columna, extremos) y 0xFF
 D 0x7D41 0x7D49 premios_colores  El color de cada uno de los 8 premios de los bloques (0x48C4)
-D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (centenas, millares) para 0x70FB
+D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (millares, centenas) para 0x70FB: 100 300 500 100 100 100 100 100
 D 0x7D59 0x7D81 bloques_columna  Los 8 bloques que se rompen: 5 casillas cada uno (las columnas que entran con el bit 6 del tramo)
 D 0x7D81 0x7E21 salas_enemigos  Los enemigos de cada una de las 10 salas: 4 de 4 bytes (estado, Y, X, tipo)
 D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (columna, fila, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
-D 0x8112 0x811C puente  Las 5 casillas (columna, fila) del puente del objeto 8
+D 0x8112 0x811C puente  Las 5 casillas (columna, fila) del puente que tienden las llaves (objeto 8)
 D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, columna, fila); se copian a 0xC4AE
 D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, fila, columna, extremos); 0 = ninguna
 D 0x816C 0x8195 curva_salto  La curva del salto en pixeles por cuadro hasta 0x80: Wiz salta desde 0x8172; la muerte lee un byte de cada dos desde 0x816C; el vuelo del final, todos desde 0x816C
@@ -32,7 +32,7 @@ D 0x826B 0x8273 enemigos_muertos  El dibujo de cada tipo al morir
 D 0x8273 0x8279 enemigos_caen  El dibujo de cada tipo al caer
 D 0x8279 0x827E tipo5_dibujos  Los dibujos del enemigo de tipo 5
 D 0x827E 0x8282 grande_estados  El estado siguiente del enemigo grande al cambiar de rumbo
-D 0x8282 0x8292 enemigos_puntos  Los puntos de cada tipo de enemigo: 2 cifras (decenas, centenas)
+D 0x8282 0x8292 enemigos_puntos  Los puntos de cada tipo de enemigo: 2 cifras (centenas, decenas): 100 100 300 120 150 100 200 200
 D 0x8292 0x829A enemigos_golpes  Los golpes que aguanta cada tipo
 D 0x829A 0x829F balas_colores  El color de cada bala o premio que cae (0x16F)
 D 0x829F 0x82A4 jefe_golpes  Los golpes que aguanta el jefe de cada zona
@@ -106,7 +106,7 @@ D 0xB862 0xB8A2 sprites_zona3  2 sprites de la zona 3 (los 10 y 11)
 D 0xB8A2 0xB9AC zona4_dibujo  La zona 4: 19 filas de 14 bytes (+ 0xCC)
 D 0xB9AC 0xB9CC sprite_zona3  El sprite 12 de la zona 3
 D 0xB9CC 0xBAD6 zona1_dibujo  La zona 1: 19 filas de 14 bytes (+ 0x9F)
-D 0xBAD6 0xBB36 objeto9_dibujos  El dibujo del objeto 9 segun cuantos haya: 3 de 32 bytes
+D 0xBAD6 0xBB36 objeto8_dibujos  El dibujo del objeto 8: una, dos y tres llaves, 3 de 32 bytes (caracteres 0xD4-0xD7)
 D 0xBB36 0xBCFE salida_columnas  La salida (zona 5): 24 columnas de 19 casillas
 D 0xBCFE 0xBF2E titulo_patrones  Los patrones del nombre del titulo
 D 0xBF2E 0xBF8E salida_patrones  Los patrones de la salida

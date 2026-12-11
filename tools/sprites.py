@@ -77,13 +77,13 @@ TABLA = [
     (0x94C0, 56, 0x07, "el objeto 5 junto a Wiz, a un lado", "item 5 next to Wiz, one side", [(0x4464, 0xE0)]),
     (0x94E0, 57, 0x07, "al otro lado", "the other side", [(0x4468, 0x04)]),
     (0x9500, 58, None, "la casilla del premio (pinta_premio la llena desde 0xA9CE)", "the prize slot (pinta_premio fills it from 0xA9CE)", [(0x4BEC, 0xE8)]),
-    (0x9520, 59, 0x07, "el disparo de tipo 2", "the type 2 shot", [(0x4649, 0xEC)]),
+    (0x9520, 59, 0x07, "el disparo del objeto 9 (tipo 5)", "item 9's shot (type 5)", [(0x4649, 0xEC)]),
     (0x9540, 60, None, "enemigo de tipo 4 (el que se puede atrapar)", "enemy type 4 (the one that can be caught)", [(0x6593, 0xF0)]),
     (0x9560, 61, 0x04, "el disparo de Wiz y la bala de los enemigos", "Wiz's shot and the enemies' bullet", [(0x4642, 0xF4), (0x4677, 0xF4)]),
-    (0x9580, 62, None, "la bala de los enemigos de tipo 1-4 (color 0x829A)", "the bullet of enemy types 1-4 (colour 0x829A)", [(0x4673, 0xF8)]),
+    (0x9580, 62, None, "la bala de tipo 1-4: las maldiciones y la que deja quieto (color 0x829A)", "the type 1-4 bullet: the curses and the one that freezes (colour 0x829A)", [(0x4673, 0xF8)]),
     (0x95A0, 63, 0x0B, "el disparo que se apaga (cuenta de 0xC168)", "the shot fading out (0xC168 count)", [(0x4632, 0xFC)]),
     (0xA84E, 0, 0x0B, "Wiz invencible, 8 dibujos en las casillas 0-7 (pinta_wiz_invencible, 0x675A: 4 de 16 x 16, dos parejas que se alternan cada 4 cuadros)", "invincible Wiz, 8 drawings in slots 0-7 (pinta_wiz_invencible, 0x675A: four 16 x 16, two sets swapping every 4 frames)", [(0x523E, 0x4E)]),
-    (0xA94E, 18, None, "el enemigo grande, 4 dibujos en 18-21 (pinta_enemigo_grande, 0x64AB: dos de ancho y dos de alto)", "the big enemy, 4 drawings in 18-21 (pinta_enemigo_grande, 0x64AB: two wide and two high)", [(0x64D8, 0x48)]),
+    (0xA94E, 18, None, "el enemigo grande, 4 dibujos en 18-21 (pinta_enemigo_grande, 0x64AB: dos capas de dos de alto en el mismo sitio, la de 18-19 en negro)", "the big enemy, 4 drawings in 18-21 (pinta_enemigo_grande, 0x64AB: two layers two high in the same place, the 18-19 one in black)", [(0x64D8, 0x48)]),
     (0xA9CE, 58, None, "los 8 premios de los bloques, uno cada vez en la casilla 58", "the 8 prizes from the blocks, one at a time in slot 58", [(0x4BC9, 0xCE)]),
     (0xB862, 10, None, "en la zona 3, los enemigos de tipo 0, 1 y 7", "in zone 3, enemy types 0, 1 and 7", [(0x43D0, 0x62)]),
     (0xB9AC, 13, None, "en la zona 3, el enemigo muerto", "in zone 3, the dead enemy", [(0x43E6, 0xAC)]),
@@ -114,6 +114,20 @@ def lamina(color_por_defecto=0x0F):
                 if spr[y + (16 if x >= 8 else 0)] & (0x80 >> (x & 7)):
                     im.putpixel((x0 + x, y0 + y), tinta)
     return im
+
+
+def tabla_md(idioma="es"):
+    """La tabla de la web: un renglon por entrada de TABLA, en el orden de la lamina."""
+    es = idioma == "es"
+    out = ["| %s | %s | %s | %s |" % (("n", "ROM", "casilla", "quien") if es else ("n", "ROM", "slot", "who")),
+           "|---|---|---|---|"]
+    n = 0
+    for a, s, _color, t_es, t_en, _c in TABLA:
+        k = GRUPO.get(a, 1)
+        num = str(n) if k == 1 else "%d-%d" % (n, n + k - 1)
+        out.append("| %s | 0x%04X | %d | %s |" % (num, a, s, (t_es if es else t_en) or "-"))
+        n += k
+    return "\n".join(out)
 
 
 if __name__ == "__main__":

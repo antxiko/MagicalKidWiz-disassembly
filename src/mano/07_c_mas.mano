@@ -39,7 +39,7 @@ C 0x4C94 la Y con el paso
 C 0x4DC3 la fila de abajo: Y | 0x0F - 0x10
 C 0x4F18 los vivos (estado 2 o mas)
 C 0x4F1F la X al reves que el mapa
-C 0x50B6 el color
+C 0x50B6 el alcance (mueve_disparo lo descuenta en 0x4B6D)
 C 0x50B9 el tipo 0
 C 0x517E el paso a su lado
 C 0x5181 la X de Wiz
