@@ -88,6 +88,19 @@ class Mapas(unittest.TestCase):
             g.llama(0x765A)                                   # pinta_dibujo
             self.assertEqual(mapa(g), [bytes(f) for f in F.sala(ROM, n)], "sala %d" % n)
 
+    def test_las_salas_montadas(self):
+        """pinta_sala (0x7596) entera: dibujo, cofre, plataforma y puertas, en las tres rondas."""
+        for ronda in range(3):
+            for n in range(10):
+                g = Juego()
+                g.mem[0xC003] = ronda
+                g.llama(0x7354)
+                g.mem[0xC06A] = n
+                g.mem[0xC06C] = 1
+                g.llama(0x7596)
+                self.assertEqual(mapa(g), [bytes(f) for f in F.sala_montada(ROM, n, ronda)],
+                                 "ronda %d sala %d" % (ronda + 1, n))
+
     def test_zonas_1_y_4(self):
         for a, base, fn in ((0xB9CC, 0x9F, F.zona1), (0xB8A2, 0xCC, F.zona4)):
             g = Juego()

@@ -181,7 +181,7 @@ L 0x6515 pon_dos_sprites  Dos sprites, uno encima del otro: D y E dibujos, B y C
 L 0x6540 pinta_enemigos  El enemigo grande y uno de los 4 enemigos (por turno)
 L 0x6546 pinta_enemigo  El sprite del enemigo IX segun su tipo y estado
 L 0x6634 enemigo_de_turno  IX = el enemigo de este cuadro (0xC099)
-L 0x6647 pinta_wiz  Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+L 0x6647 pinta_wiz  Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 L 0x6660 dos_fuera  Dos sprites fuera
 L 0x6714 wiz_vuela_final  En la zona 7, Wiz sale volando (tabla 0x816C)
 L 0x6741 pinta_atrapado  El enemigo atrapado junto a Wiz (dibujo 0x38, color 0x0D)

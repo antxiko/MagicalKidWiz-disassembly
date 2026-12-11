@@ -119,7 +119,7 @@ L_40B4:
 	ld a,(0c156h)		;40c0   ; volver a la puerta de entrada (sin uso medido en la demostracion)
 	and a			;40c3
 	call nz,wiz_entra		;40c4   ; La entrada de Wiz por la puerta (animacion)
-	call pinta_wiz		;40c7   ; Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+	call pinta_wiz		;40c7   ; Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 	call pinta_objetos		;40ca   ; Los 10 objetos del marcador (el dibujo lleno o vacio) y la cuenta del objeto 10
 	call pinta_1up		;40cd   ; El 1UP del marcador, que parpadea
 	call pinta_cursor_objeto		;40d0   ; El cursor sobre el objeto elegido (4 sprites en 0x1B7C)
@@ -2535,7 +2535,7 @@ usa_objeto7:		; Objeto 7: quita los efectos de los premios (0xC14F-0xC151) y el 
 	ld a,0ffh		;5269   ; el paso normal
 	ld (0c083h),a		;526b   ; 0xC083: el paso de Wiz (0xFF cada cuadro; 1 uno si y otro no)
 	ld a,006h		;526e   ; el color 6
-	ld (0c152h),a		;5270   ; 0xC152: el color del sombrero
+	ld (0c152h),a		;5270   ; 0xC152: el color del cuerpo de Wiz
 	ret			;5273
 gasta_objeto:		; Resta uno del objeto elegido; sin ninguno, deja de estar elegido
 	ld a,(0c104h)		;5274   ; ningun objeto elegido
@@ -2583,7 +2583,7 @@ abre_puerta:		; La animacion de la puerta: las casillas 0x30 y 0x36 alternan y W
 	jr L_52C8		;52c1
 L_52C3:
 	push de			;52c3
-	call pinta_wiz		;52c4   ; Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+	call pinta_wiz		;52c4   ; Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 	pop de			;52c7
 L_52C8:
 	push de			;52c8
@@ -2920,12 +2920,12 @@ L_554C:
 	ld a,005h		;5574
 	ld (0c105h),a		;5576   ; 0xC105: el objeto 5: el estado
 	call quita_objeto_iy		;5579   ; El objeto de IY quitado (estado 0)
-	ld c,(iy+004h)		;557c   ; el color del sombrero segun el premio
+	ld c,(iy+004h)		;557c   ; el color del cuerpo de Wiz segun el premio
 	ld b,000h		;557f
 	ld hl,0829ah		;5581
 	add hl,bc			;5584
 	ld a,(hl)			;5585
-	ld (0c152h),a		;5586   ; 0xC152: el color del sombrero
+	ld (0c152h),a		;5586   ; 0xC152: el color del cuerpo de Wiz
 	ld a,(iy+004h)		;5589   ; 1: 0xC151; 2: 0xC14F; 3: el paso lento (0xC083)
 	dec a			;558c
 	jr nz,L_5594		;558d
@@ -5125,7 +5125,7 @@ enemigo_de_turno:		; IX = el enemigo de este cuadro (0xC099)
 	ld d,000h		;6642
 	add ix,de		;6644
 	ret			;6646
-pinta_wiz:		; Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+pinta_wiz:		; Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 	ld ix,0c004h		;6647   ; 0xC004: Wiz: el estado (bit 0 el sentido; 2 de pie, 4 salto, 6 caida, 8 muerte)
 	call pinta_atrapado		;664b   ; el enemigo atrapado
 	ld hl,01b20h		;664e   ; los sprites 8 y 9
@@ -5187,7 +5187,7 @@ L_66C3:
 	ld a,010h		;66c3
 	jr L_66A0		;66c5
 L_66C7:
-	ld c,a			;66c7   ; el cuerpo (color 0x0B) y, 15 pixeles mas abajo, el dibujo + 4 con el color del sombrero
+	ld c,a			;66c7   ; el sombrero (color 0x0B) y, 15 pixeles mas abajo, el cuerpo (dibujo + 4) con su color (0xC152)
 	call escribe_vram		;66c8   ; WRTVRM de A en HL y HL + 1
 	ld a,00bh		;66cb
 	call escribe_vram		;66cd   ; WRTVRM de A en HL y HL + 1
@@ -5199,7 +5199,7 @@ L_66C7:
 	ld a,c			;66de
 	add a,004h		;66df
 	call escribe_vram		;66e1   ; WRTVRM de A en HL y HL + 1
-	ld a,(0c152h)		;66e4   ; 0xC152: el color del sombrero
+	ld a,(0c152h)		;66e4   ; 0xC152: el color del cuerpo de Wiz
 	call escribe_vram		;66e7   ; WRTVRM de A en HL y HL + 1
 	call dos_fuera		;66ea   ; Dos sprites fuera
 	ret			;66ed
@@ -5552,7 +5552,7 @@ pon_puente:		; El objeto 8: pone las casillas del puente una a una (0x8112)
 	ld (0c0d1h),a		;6982   ; 0xC0D1: el objeto 8 pedido
 	ret			;6985
 L_6986:
-	ld ix,08112h		;6986   ; 0x8112: la casilla de cada tramo (fila, columna)
+	ld ix,08112h		;6986   ; 0x8112: la casilla de cada tramo (columna, fila)
 	sla a		;698a
 	ld e,a			;698c
 	ld d,000h		;698d
@@ -6964,8 +6964,8 @@ borra_variables:		; 0x8D bytes de variables a cero
 	call a_cero		;740c   ; B bytes a cero desde HL
 	ld a,001h		;740f
 	ld (0c0dch),a		;7411   ; 0xC0DC: los puntos cambiados
-	ld a,006h		;7414   ; el color del sombrero: 6
-	ld (0c152h),a		;7416   ; 0xC152: el color del sombrero
+	ld a,006h		;7414   ; el color del cuerpo: 6
+	ld (0c152h),a		;7416   ; 0xC152: el color del cuerpo de Wiz
 	xor a			;7419
 	ld (0c104h),a		;741a   ; 0xC104: el objeto elegido
 quita_sprites:		; Los 32 sprites fuera
@@ -7325,7 +7325,7 @@ cofre_de_sala:		; El cofre de la sala (0xC4AE)
 	ld (0c61ch),a		;76ba
 	ld (0c61dh),a		;76bd
 	ld (0c61eh),a		;76c0
-	ld a,(0c06ah)		;76c3   ; 0xC4AE + sala x 3: (hay cofre, fila, columna)
+	ld a,(0c06ah)		;76c3   ; 0xC4AE + sala x 3: (hay cofre, columna, fila)
 	ld c,a			;76c6
 	rlca			;76c7
 	add a,c			;76c8
@@ -7400,7 +7400,7 @@ pinta_puertas:		; Las puertas de la sala; Wiz en la de llegada
 	ld a,(0c06ch)		;7743   ; 0xC06C: la puerta por la que se llega
 	ld b,a			;7746
 L_7747:
-	ld a,(ix+000h)		;7747   ; (fila, columna, destino, ...) hasta 0xFF
+	ld a,(ix+000h)		;7747   ; (columna, fila, destino, ...) hasta 0xFF
 	cp 0ffh		;774a
 	ret z			;774c
 	ld d,a			;774d
@@ -7952,7 +7952,7 @@ DATA_salas_enemigos:
 
 ; ----------------------------------------------------------------------
 ; DATOS puertas_rondas: Las puertas de cada ronda: 3 listas de 0xFB bytes; por
-;   sala, puertas de 5 bytes (fila, columna, sala o 0xF0/0xE0, puerta de
+;   sala, puertas de 5 bytes (columna, fila, sala o 0xF0/0xE0, puerta de
 ;   llegada, numero) y 0xFF
 ;   0x7e21..0x8112  (753 bytes)
 DATA_puertas_rondas:
@@ -8006,13 +8006,13 @@ DATA_puertas_rondas:
 	defb 0ffh	; 8111
 
 ; ----------------------------------------------------------------------
-; DATOS puente: Las 5 casillas (fila, columna) del puente del objeto 8
+; DATOS puente: Las 5 casillas (columna, fila) del puente del objeto 8
 ;   0x8112..0x811c  (10 bytes)
 DATA_puente:
 	defb 00bh,010h,00dh,00eh,00fh,00eh,011h,00eh,013h,010h	; 8112  ..........
 
 ; ----------------------------------------------------------------------
-; DATOS salas_cofres: Los cofres de las 10 salas: (hay, fila, columna); se
+; DATOS salas_cofres: Los cofres de las 10 salas: (hay, columna, fila); se
 ;   copian a 0xC4AE
 ;   0x811c..0x813a  (30 bytes)
 DATA_salas_cofres:
@@ -8020,8 +8020,8 @@ DATA_salas_cofres:
 	defb 00eh,006h,001h,01bh,004h,001h,006h,005h,001h,004h,004h,000h,000h,000h	; 812c  ..............
 
 ; ----------------------------------------------------------------------
-; DATOS salas_plataformas: La plataforma de cada sala: 5 bytes (estado,
-;   columna, fila, extremos); 0 = ninguna
+; DATOS salas_plataformas: La plataforma de cada sala: 5 bytes (estado, fila,
+;   columna, extremos); 0 = ninguna
 ;   0x813a..0x816c  (50 bytes)
 DATA_salas_plataformas:
 	defb 003h,006h,00ch,00ah,00fh,000h,000h,000h,000h,000h,001h,00eh,00fh,009h,014h,000h	; 813a  ................
@@ -8250,7 +8250,7 @@ DATA_dibujo_final:
 	defb 040h,040h,040h,040h	; 849b
 
 ; ----------------------------------------------------------------------
-; DATOS textos_marcador: Los textos del marcador (fila, columna, longitud,
+; DATOS textos_marcador: Los textos del marcador (columna, fila, longitud,
 ;   letras): SCORE, HI-SCORE, TIME
 ;   0x849f..0x84c2  (35 bytes)
 DATA_textos_marcador:

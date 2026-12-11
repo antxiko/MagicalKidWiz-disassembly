@@ -701,6 +701,10 @@ class Z80:
             self._push(idx); return
         if op == 0xE1:                                   # pop ix
             setattr(self, nombre, self._pop()); return
+        if op == 0xE3:                                   # ex (sp),ix
+            tope = self._leer16(self.sp)
+            self._escribir16(self.sp, idx)
+            setattr(self, nombre, tope); return
         if op == 0xE9:                                   # jp (ix)
             self.pc = idx; return
         if op in (0x09, 0x19, 0x29, 0x39):               # add ix,rr

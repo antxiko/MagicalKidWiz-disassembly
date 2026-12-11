@@ -79,11 +79,13 @@ sanity: $(WORK)/$(JUEGO).trace.json
 densidad:
 	@python3 tools/densidad.py $(SRC)/$(JUEGO).asm
 
+PYIMG ?= /c/Users/Antxiko/AppData/Local/Programs/Python/Python313/python.exe
+
 test:
 	@echo "=================================================================="
 	@echo " Tests"
 	@echo "=================================================================="
-	@python3 -m unittest discover -s tests -v
+	@$(PYIMG) -m unittest discover -s tests -v
 
 clean:
 	rm -rf $(WORK)/$(JUEGO).trace.json $(WORK)/$(JUEGO).blocks
@@ -94,4 +96,3 @@ clean:
 # Lo que sale de ejecutar la ROM, y la web
 # ---------------------------------------------------------------------------
 # Necesitan PIL, numpy y lameenc: el python de Programs.
-PYIMG ?= /c/Users/Antxiko/AppData/Local/Programs/Python/Python313/python.exe

@@ -208,7 +208,7 @@ C 0x666E invencible: otros sprites
 C 0x6681 muerto: los dibujos de la muerte
 C 0x6689 de pie: 0 o 8 (el paso) mirando a su lado
 C 0x66AA saltando 0x18; cayendo 0x10, 0x18 o 0x20 segun la cuenta
-C 0x66C7 el cuerpo (color 0x0B) y, 15 pixeles mas abajo, el dibujo + 4 con el color del sombrero
+C 0x66C7 el sombrero (color 0x0B) y, 15 pixeles mas abajo, el cuerpo (dibujo + 4) con su color (0xC152)
 C 0x66EE la muerte: 0x68, 0x70 y 0x78 segun la cuenta
 C 0x6714 la zona 7: sube con la tabla 0x816C
 C 0x6736 al acabar, la zona 8

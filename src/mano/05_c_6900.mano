@@ -4,7 +4,7 @@ C 0x6964 y sus colores (+0x2000)
 C 0x696F el objeto 8 en marcha
 C 0x6974 cada 64 cuadros un tramo
 C 0x697A 5 tramos
-C 0x6986 0x8112: la casilla de cada tramo (fila, columna)
+C 0x6986 0x8112: la casilla de cada tramo (columna, fila)
 C 0x699D las casillas 0xCE y 0xCD
 C 0x69A9 un sonido por tramo
 C 0x69B2 cada 16 cuadros
@@ -196,7 +196,7 @@ C 0x73EF E x 32
 C 0x73FC + D + la base
 C 0x7401 (fila + 1) x 8 - 1: la Y
 C 0x7407 0xC0CD-0xC159 a cero
-C 0x7414 el color del sombrero: 6
+C 0x7414 el color del cuerpo: 6
 C 0x741D los 32 sprites fuera
 C 0x742D ningun enemigo por ningun lado
 C 0x7433 los 4 enemigos (0x40 bytes) a cero
@@ -237,14 +237,14 @@ C 0x7682 al final de la fila, la siguiente (4 columnas de borde)
 C 0x768E 0x7D81: 16 bytes por sala (4 enemigos de 4 bytes)
 C 0x76A1 los 4 primeros bytes de cada enemigo
 C 0x76B2 lo que habia debajo del cofre: blanco
-C 0x76C3 0xC4AE + sala x 3: (hay cofre, fila, columna)
+C 0x76C3 0xC4AE + sala x 3: (hay cofre, columna, fila)
 C 0x76E5 las 4 casillas del cofre
 C 0x76F6 0x813A: 5 bytes por sala
 C 0x7707 a 0xC06D
 C 0x771F pintada con 0xC2
 C 0x7724 la lista 0xC4CC: 5 bytes por puerta, 0xFF entre sala y sala
 C 0x773D las puertas de la sala
-C 0x7747 (fila, columna, destino, ...) hasta 0xFF
+C 0x7747 (columna, fila, destino, ...) hasta 0xFF
 C 0x7752 la puerta cerrada (0xB0)
 C 0x7757 la de llegada: Wiz ahi
 C 0x776A 6 casillas seguidas: A, A+1 arriba; A+2, A+3; A+4, A+5 abajo

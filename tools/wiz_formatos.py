@@ -174,8 +174,45 @@ def sala(rom, n, mapa=None):
     return dibujo(rom, 0xAACE + n * 0x10A, 0xC2, mapa)
 
 
+def sala_montada(rom, n, ronda=0):
+    """La sala n como la deja pinta_sala (0x7596) en el mapa: el dibujo; el cofre de 0x811C (hay, columna,
+    fila: 0xE0-0xE3 en 2x2); la plataforma de 0x813A (estado, fila, columna, extremos: tres 0xC2, pon_tres);
+    y las puertas de la ronda (columna, fila, ...: 0xB0-0xB5 en 2 de ancho por 3 de alto, pinta_puerta)."""
+    m = sala(rom, n)
+    hay, c, f = _r(rom, 0x811C + 3 * n, 3)
+    if hay:
+        m[f][c], m[f][c + 1], m[f + 1][c], m[f + 1][c + 1] = 0xE0, 0xE1, 0xE2, 0xE3
+    est, f, c = _r(rom, 0x813A + 5 * n, 3)
+    if est:
+        m[f][c:c + 3] = bytes([0xC2]) * 3
+    for c, f, *_ in puertas_ronda(rom, ronda)[n]:
+        for k in range(6):
+            m[f + k // 2][c + k % 2] = 0xB0 + k
+    return m
+
+
+def plataformas_zona3(rom):
+    """Las plataformas de la zona 3 (0x7CBC, 6 bytes: altura, estado, fila, columna, extremos) hasta 0xFF.
+    busca_plataforma (0x5F8A) la apunta cuando la cuenta de filas 0xC125 llega a la altura, en la fila que
+    entra; mueve_una_plataforma (0x5FF0) la pinta con cuatro 0xA1 y la lleva de un extremo a otro."""
+    a, out = 0x7CBC, []
+    while _r(rom, a)[0] != 0xFF:
+        out.append(tuple(_r(rom, a, 6)))
+        a += 6
+    return out
+
+
 def zona1(rom, mapa=None):
     return dibujo(rom, 0xB9CC, 0x9F, mapa)
+
+
+def zona1_montada(rom, ronda=0):
+    """La zona 1 como la deja entra_zona1 (0x5431): el dibujo y las puertas de la sala 0x0A de la ronda."""
+    m = zona1(rom)
+    for c, f, *_ in puertas_ronda(rom, ronda)[10]:
+        for k in range(6):
+            m[f + k // 2][c + k % 2] = 0xB0 + k
+    return m
 
 
 def zona4(rom, mapa=None):
@@ -264,10 +301,10 @@ def enemigos_sala(rom, n):
 
 
 def puertas_ronda(rom, ronda):
-    """{sala: [(fila, columna, destino, puerta de llegada, numero)]}: 0x7E21 + ronda x 0xFB."""
+    """{sala: [(columna, fila, destino, puerta de llegada, numero)]}: 0x7E21 + ronda x 0xFB."""
     a = 0x7E21 + ronda * 0xFB
     out = {}
-    for s in range(10):
+    for s in range(11):                       # la 10 (0x0A) es la zona 1 (entra_zona1, 0x5431)
         lst = []
         while _r(rom, a)[0] != 0xFF:
             lst.append(tuple(_r(rom, a, 5)))

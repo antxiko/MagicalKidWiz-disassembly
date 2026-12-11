@@ -13,10 +13,10 @@ D 0x7D41 0x7D49 premios_colores  El color de cada uno de los 8 premios de los bl
 D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (centenas, millares) para 0x70FB
 D 0x7D59 0x7D81 bloques_columna  Los 8 bloques que se rompen: 5 casillas cada uno (las columnas que entran con el bit 6 del tramo)
 D 0x7D81 0x7E21 salas_enemigos  Los enemigos de cada una de las 10 salas: 4 de 4 bytes (estado, Y, X, tipo)
-D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (fila, columna, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
-D 0x8112 0x811C puente  Las 5 casillas (fila, columna) del puente del objeto 8
-D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, fila, columna); se copian a 0xC4AE
-D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, columna, fila, extremos); 0 = ninguna
+D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (columna, fila, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
+D 0x8112 0x811C puente  Las 5 casillas (columna, fila) del puente del objeto 8
+D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, columna, fila); se copian a 0xC4AE
+D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, fila, columna, extremos); 0 = ninguna
 D 0x816C 0x8195 curva_salto  La curva del salto en pixeles por cuadro hasta 0x80: Wiz salta desde 0x8172; la muerte lee un byte de cada dos desde 0x816C; el vuelo del final, todos desde 0x816C
 D 0x8195 0x81D1 curva_disparo5  La curva del disparo del objeto 9 (tipo 5): el paso de la Y en cada cuadro
 D 0x81D1 0x81E6 curva_enemigo  La curva del salto de los enemigos, hasta 0x80
@@ -45,7 +45,7 @@ D 0x82FD 0x8305 final_casillas  4 parejas de casillas que se ponen en el mapa al
 D 0x8305 0x8337 mensajes_bloques  5 bloques de 4 x 2 casillas (2 de ancho y alto + 8): los rotulos de la salida y del final
 D 0x8337 0x841B jefe_dibujos  Los 6 dibujos del jefe: 6 x 6 casillas (boca cerrada o abierta, mirando a un lado u otro, y uno mas)
 D 0x841B 0x849F dibujo_final  El dibujo del final: 12 lineas de 11 casillas, que se pintan una a una (0x69D8)
-D 0x849F 0x84C2 textos_marcador  Los textos del marcador (fila, columna, longitud, letras): SCORE, HI-SCORE, TIME
+D 0x849F 0x84C2 textos_marcador  Los textos del marcador (columna, fila, longitud, letras): SCORE, HI-SCORE, TIME
 D 0x84C2 0x84CF game_over  GAME OVER: una entrada de lista (0x0A, 0x17) cuyo texto usa el codigo en 0x84C4 con su propia posicion
 D 0x84CF 0x84F5 textos_bonus  CONGRATULATIONS y BONUS ... PTS
 D 0x84F5 0x8502 textos_time_over  TIME OVER

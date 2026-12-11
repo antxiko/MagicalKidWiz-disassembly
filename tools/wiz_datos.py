@@ -77,7 +77,7 @@ VARIABLES = {
     0xC149: "el reloj parado", 0xC14A: "los bloques rotos en la sala",
     0xC14B: "los enemigos muertos (de 8 en 8 sale la vida)", 0xC14C: "la vida extra que cae",
     0xC14F: "el disparo del objeto 2", 0xC150: "el premio 6", 0xC151: "el disparo del objeto 1",
-    0xC152: "el color del sombrero", 0xC153: "se pone a 1 al entrar (nadie lo lee)",
+    0xC152: "el color del cuerpo de Wiz", 0xC153: "se pone a 1 al entrar (nadie lo lee)",
     0xC154: "la casilla de entrada (fila, columna)",
     0xC156: "volver a la entrada", 0xC157: "la espera de la caida",
     0xC158: "el boton ya pulsado (disparo)", 0xC159: "pintar las vidas",

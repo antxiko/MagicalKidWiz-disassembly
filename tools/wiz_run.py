@@ -41,7 +41,8 @@ STICK = {frozenset(): 0, frozenset(["arriba"]): 1, frozenset(["arriba", "der"]):
 class Juego(Msx):
     def __init__(self, rom=None):
         if rom is None:
-            rom = open(os.path.join(RAIZ, "wiz.rom"), "rb").read()
+            with open(os.path.join(RAIZ, "wiz.rom"), "rb") as f:
+                rom = f.read()
         super().__init__(rom, 0x4000)
         self.rom = rom
         self.mem[0x0006] = 0x98

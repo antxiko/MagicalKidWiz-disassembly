@@ -182,7 +182,7 @@ L 0x6515 pon_dos_sprites  Dos sprites, uno encima del otro: D y E dibujos, B y C
 L 0x6540 pinta_enemigos  El enemigo grande y uno de los 4 enemigos (por turno)
 L 0x6546 pinta_enemigo  El sprite del enemigo IX segun su tipo y estado
 L 0x6634 enemigo_de_turno  IX = el enemigo de este cuadro (0xC099)
-L 0x6647 pinta_wiz  Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+L 0x6647 pinta_wiz  Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 L 0x6660 dos_fuera  Dos sprites fuera
 L 0x6714 wiz_vuela_final  En la zona 7, Wiz sale volando (tabla 0x816C)
 L 0x6741 pinta_atrapado  El enemigo atrapado junto a Wiz (dibujo 0x38, color 0x0D)
@@ -693,7 +693,7 @@ C 0x554C la bala enemiga
 C 0x555D la bala de tipo 0 mata
 C 0x5564 la de tipo 4 deja a Wiz sin moverse 0x100 cuadros
 C 0x5568 las demas son premios: quitan el objeto 5 y el 3 y dan un efecto
-C 0x557C el color del sombrero segun el premio
+C 0x557C el color del cuerpo de Wiz segun el premio
 C 0x5589 1: 0xC151; 2: 0xC14F; 3: el paso lento (0xC083)
 C 0x55B4 el enemigo grande
 C 0x55C3 mata a Wiz salvo invencible
@@ -938,7 +938,7 @@ C 0x666E invencible: otros sprites
 C 0x6681 muerto: los dibujos de la muerte
 C 0x6689 de pie: 0 o 8 (el paso) mirando a su lado
 C 0x66AA saltando 0x18; cayendo 0x10, 0x18 o 0x20 segun la cuenta
-C 0x66C7 el cuerpo (color 0x0B) y, 15 pixeles mas abajo, el dibujo + 4 con el color del sombrero
+C 0x66C7 el sombrero (color 0x0B) y, 15 pixeles mas abajo, el cuerpo (dibujo + 4) con su color (0xC152)
 C 0x66EE la muerte: 0x68, 0x70 y 0x78 segun la cuenta
 C 0x6714 la zona 7: sube con la tabla 0x816C
 C 0x6736 al acabar, la zona 8
@@ -984,7 +984,7 @@ C 0x6964 y sus colores (+0x2000)
 C 0x696F el objeto 8 en marcha
 C 0x6974 cada 64 cuadros un tramo
 C 0x697A 5 tramos
-C 0x6986 0x8112: la casilla de cada tramo (fila, columna)
+C 0x6986 0x8112: la casilla de cada tramo (columna, fila)
 C 0x699D las casillas 0xCE y 0xCD
 C 0x69A9 un sonido por tramo
 C 0x69B2 cada 16 cuadros
@@ -1176,7 +1176,7 @@ C 0x73EF E x 32
 C 0x73FC + D + la base
 C 0x7401 (fila + 1) x 8 - 1: la Y
 C 0x7407 0xC0CD-0xC159 a cero
-C 0x7414 el color del sombrero: 6
+C 0x7414 el color del cuerpo: 6
 C 0x741D los 32 sprites fuera
 C 0x742D ningun enemigo por ningun lado
 C 0x7433 los 4 enemigos (0x40 bytes) a cero
@@ -1217,14 +1217,14 @@ C 0x7682 al final de la fila, la siguiente (4 columnas de borde)
 C 0x768E 0x7D81: 16 bytes por sala (4 enemigos de 4 bytes)
 C 0x76A1 los 4 primeros bytes de cada enemigo
 C 0x76B2 lo que habia debajo del cofre: blanco
-C 0x76C3 0xC4AE + sala x 3: (hay cofre, fila, columna)
+C 0x76C3 0xC4AE + sala x 3: (hay cofre, columna, fila)
 C 0x76E5 las 4 casillas del cofre
 C 0x76F6 0x813A: 5 bytes por sala
 C 0x7707 a 0xC06D
 C 0x771F pintada con 0xC2
 C 0x7724 la lista 0xC4CC: 5 bytes por puerta, 0xFF entre sala y sala
 C 0x773D las puertas de la sala
-C 0x7747 (fila, columna, destino, ...) hasta 0xFF
+C 0x7747 (columna, fila, destino, ...) hasta 0xFF
 C 0x7752 la puerta cerrada (0xB0)
 C 0x7757 la de llegada: Wiz ahi
 C 0x776A 6 casillas seguidas: A, A+1 arriba; A+2, A+3; A+4, A+5 abajo
@@ -1288,10 +1288,10 @@ D 0x7D41 0x7D49 premios_colores  El color de cada uno de los 8 premios de los bl
 D 0x7D49 0x7D59 premios_puntos  Los puntos de cada premio: 2 cifras (centenas, millares) para 0x70FB
 D 0x7D59 0x7D81 bloques_columna  Los 8 bloques que se rompen: 5 casillas cada uno (las columnas que entran con el bit 6 del tramo)
 D 0x7D81 0x7E21 salas_enemigos  Los enemigos de cada una de las 10 salas: 4 de 4 bytes (estado, Y, X, tipo)
-D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (fila, columna, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
-D 0x8112 0x811C puente  Las 5 casillas (fila, columna) del puente del objeto 8
-D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, fila, columna); se copian a 0xC4AE
-D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, columna, fila, extremos); 0 = ninguna
+D 0x7E21 0x8112 puertas_rondas  Las puertas de cada ronda: 3 listas de 0xFB bytes; por sala, puertas de 5 bytes (columna, fila, sala o 0xF0/0xE0, puerta de llegada, numero) y 0xFF
+D 0x8112 0x811C puente  Las 5 casillas (columna, fila) del puente del objeto 8
+D 0x811C 0x813A salas_cofres  Los cofres de las 10 salas: (hay, columna, fila); se copian a 0xC4AE
+D 0x813A 0x816C salas_plataformas  La plataforma de cada sala: 5 bytes (estado, fila, columna, extremos); 0 = ninguna
 D 0x816C 0x8195 curva_salto  La curva del salto en pixeles por cuadro hasta 0x80: Wiz salta desde 0x8172; la muerte lee un byte de cada dos desde 0x816C; el vuelo del final, todos desde 0x816C
 D 0x8195 0x81D1 curva_disparo5  La curva del disparo del objeto 9 (tipo 5): el paso de la Y en cada cuadro
 D 0x81D1 0x81E6 curva_enemigo  La curva del salto de los enemigos, hasta 0x80
@@ -1320,7 +1320,7 @@ D 0x82FD 0x8305 final_casillas  4 parejas de casillas que se ponen en el mapa al
 D 0x8305 0x8337 mensajes_bloques  5 bloques de 4 x 2 casillas (2 de ancho y alto + 8): los rotulos de la salida y del final
 D 0x8337 0x841B jefe_dibujos  Los 6 dibujos del jefe: 6 x 6 casillas (boca cerrada o abierta, mirando a un lado u otro, y uno mas)
 D 0x841B 0x849F dibujo_final  El dibujo del final: 12 lineas de 11 casillas, que se pintan una a una (0x69D8)
-D 0x849F 0x84C2 textos_marcador  Los textos del marcador (fila, columna, longitud, letras): SCORE, HI-SCORE, TIME
+D 0x849F 0x84C2 textos_marcador  Los textos del marcador (columna, fila, longitud, letras): SCORE, HI-SCORE, TIME
 D 0x84C2 0x84CF game_over  GAME OVER: una entrada de lista (0x0A, 0x17) cuyo texto usa el codigo en 0x84C4 con su propia posicion
 D 0x84CF 0x84F5 textos_bonus  CONGRATULATIONS y BONUS ... PTS
 D 0x84F5 0x8502 textos_time_over  TIME OVER
@@ -1912,7 +1912,7 @@ C 0x40B7 Las cuentas de la parada, el golpe y la invencibilidad
 C 0x40BA Los puntos (y el record si los pasan)
 C 0x40BD Con la tecla de pausa (fila 7 bit 4) calla el sonido y espera a que se pulse otra vez
 C 0x40C4 La entrada de Wiz por la puerta (animacion)
-C 0x40C7 Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+C 0x40C7 Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 C 0x40CA Los 10 objetos del marcador (el dibujo lleno o vacio) y la cuenta del objeto 10
 C 0x40CD El 1UP del marcador, que parpadea
 C 0x40D0 El cursor sobre el objeto elegido (4 sprites en 0x1B7C)
@@ -2362,7 +2362,7 @@ C 0x5250 0xC105: el objeto 5: el estado
 C 0x5263 0xC14F: el disparo del objeto 2
 C 0x5266 B bytes a cero desde HL
 C 0x526B 0xC083: el paso de Wiz (0xFF cada cuadro; 1 uno si y otro no)
-C 0x5270 0xC152: el color del sombrero
+C 0x5270 0xC152: el color del cuerpo de Wiz
 C 0x527A 0xC08F: los 10 objetos (cuantos de cada)
 C 0x5285 0xC098: el objeto 10
 C 0x528F 0xC097: el objeto 9
@@ -2375,7 +2375,7 @@ C 0x52AC Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantall
 C 0x52B1 Espera E x 256 vueltas
 C 0x52BB 0x1B20: atributos de sprites, el 8
 C 0x52BE Dos sprites fuera
-C 0x52C4 Los sprites de Wiz (cuerpo y sombrero) en 0x1B20
+C 0x52C4 Los sprites de Wiz (sombrero y cuerpo) en 0x1B20
 C 0x52CB Una puerta de 2x3 casillas desde A
 C 0x52CE Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantalla 0x1842
 C 0x52D3 Espera E x 256 vueltas
@@ -2464,7 +2464,7 @@ C 0x556C 0xC10D: el objeto 3 en marcha
 C 0x5571 0xC161: cargar los sprites 0-7 (0x9000)
 C 0x5576 0xC105: el objeto 5: el estado
 C 0x5579 El objeto de IY quitado (estado 0)
-C 0x5586 0xC152: el color del sombrero
+C 0x5586 0xC152: el color del cuerpo de Wiz
 C 0x558F 0xC151: el disparo del objeto 1
 C 0x5597 0xC14F: el disparo del objeto 2
 C 0x559D 0xC083: el paso de Wiz (0xFF cada cuadro; 1 uno si y otro no)
@@ -2747,7 +2747,7 @@ C 0x66CD WRTVRM de A en HL y HL + 1
 C 0x66D5 WRTVRM de A en HL y HL + 1
 C 0x66DB WRTVRM de A en HL y HL + 1
 C 0x66E1 WRTVRM de A en HL y HL + 1
-C 0x66E4 0xC152: el color del sombrero
+C 0x66E4 0xC152: el color del cuerpo de Wiz
 C 0x66E7 WRTVRM de A en HL y HL + 1
 C 0x66EA Dos sprites fuera
 C 0x670A WRTVRM de A en HL y HL + 1
@@ -3024,7 +3024,7 @@ C 0x73E4 0xC179: el mapa de la pantalla en RAM (32 x 19)
 C 0x73E7 DE = BC + E x 32 + D
 C 0x740C B bytes a cero desde HL
 C 0x7411 0xC0DC: los puntos cambiados
-C 0x7416 0xC152: el color del sombrero
+C 0x7416 0xC152: el color del cuerpo de Wiz
 C 0x741A 0xC104: el objeto elegido
 C 0x7424 WRTVRM de A en HL y HL + 1
 C 0x7430 0xC0E2: los enemigos por la izquierda

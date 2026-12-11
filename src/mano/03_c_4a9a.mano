@@ -192,7 +192,7 @@ C 0x554C la bala enemiga
 C 0x555D la bala de tipo 0 mata
 C 0x5564 la de tipo 4 deja a Wiz sin moverse 0x100 cuadros
 C 0x5568 las demas son premios: quitan el objeto 5 y el 3 y dan un efecto
-C 0x557C el color del sombrero segun el premio
+C 0x557C el color del cuerpo de Wiz segun el premio
 C 0x5589 1: 0xC151; 2: 0xC14F; 3: el paso lento (0xC083)
 C 0x55B4 el enemigo grande
 C 0x55C3 mata a Wiz salvo invencible
