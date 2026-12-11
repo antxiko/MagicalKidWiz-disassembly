@@ -87,6 +87,7 @@ Each format has its decoder in `tools/` (`wiz_formatos.py`, `sprites.py`, `motor
 | `tools/mapas.py`, `tools/pantallas.py` | the maps and screens, from the ROM |
 | `tools/sprites.py`, `tools/personajes.py` | the drawings and the characters, with the routines that place them translated to Python |
 | `tools/gif_demo.py` | the demo, played by the cartridge in `wiz_run` |
+| `tools/gif_juego.py` | the enemies and dragons, played by the cartridge: a real game with the round and the place written into RAM on entry |
 | `tools/musica.py`, `tools/motor_musica.py` | the music, with the cartridge's engine and an AY-3-8910 in Python |
 | `tools/coteja_psg.py`, `tools/omsx_psg.tcl` | the check of the music against openMSX |
 | `tools/check_citas.py` | that every routine quoted on these pages carries its real address |

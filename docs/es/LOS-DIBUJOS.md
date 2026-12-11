@@ -6,6 +6,12 @@ de pintar, pasadas a Python en `tools/personajes.py`. Cada cuadro es un estado d
 `tests/test_personajes.py` hace correr cada rutina del cartucho en nuestro Z80 para todos los estados (más de 2.000
 casos) y comprueba que la tabla de atributos y los dibujos que deja son estos.
 
+Debajo de cada uno, un GIF jugado por el cartucho en nuestro emulador (`tools/gif_juego.py`): se empieza una partida
+de verdad y, al llegar a `empieza_vida` (0x4065), se escribe en la RAM la ronda y el sitio; el resto lo hace el
+cartucho. Wiz lleva la M del truco ([Secretos](SECRETOS.html)) para que no lo maten y se queda quieto. El tipo de
+enemigo que nace lo elige `tipo_de_enemigo` (0x6494): en el exterior, el del tramo que entra por la derecha; en la
+torre, el de su lista; y no nace ninguno mientras hay un enemigo grande o un dragón (0xC0F0).
+
 Los dibujos están en la ROM en 0x9000 y 0x9400, y `carga_sprites` (0x72B3) los copia a la VRAM con los 18
 primeros vueltos del revés (el dibujo | 0x80 es el mismo mirando al otro lado). Algunas escenas cambian casillas:
 Wiz invencible (0xA84E), el enemigo grande (0xA94E), la torre (0xB862 y 0xB9AC) y el premio (0xA9CE).
@@ -37,11 +43,19 @@ puntos, los de 0x8282.
 
 [![](../imagenes/personajes/enemigo_0_x3.png)](../imagenes/personajes/enemigo_0.png)
 
+![](../imagenes/juego/enemigo_0.gif)
+
+*Jugado por el cartucho: ronda 1, con el tramo 4 del exterior entrando por la derecha.*
+
 Color rojo claro (0x09); aguanta 1 golpe y da 100 puntos.
 
 ### Tipo 1
 
 [![](../imagenes/personajes/enemigo_1_x3.png)](../imagenes/personajes/enemigo_1.png)
+
+![](../imagenes/juego/enemigo_1.gif)
+
+*Jugado por el cartucho: ronda 1, con el tramo 34 del exterior entrando por la derecha.*
 
 Color rojo oscuro (0x06); aguanta 2 golpes y da 100 puntos.
 
@@ -49,11 +63,19 @@ Color rojo oscuro (0x06); aguanta 2 golpes y da 100 puntos.
 
 [![](../imagenes/personajes/enemigo_2_x3.png)](../imagenes/personajes/enemigo_2.png)
 
+![](../imagenes/juego/enemigo_2.gif)
+
+*Jugado por el cartucho: ronda 1, con el tramo 38 del exterior entrando por la derecha.*
+
 Color azul oscuro (0x04); aguanta 10 golpes y da 300 puntos. Salta si Wiz está más abajo (`enemigo_salta_si`).
 
 ### Tipo 3
 
 [![](../imagenes/personajes/enemigo_3_x3.png)](../imagenes/personajes/enemigo_3.png)
+
+![](../imagenes/juego/enemigo_3.gif)
+
+*Jugado por el cartucho: ronda 1, con el tramo 29 del exterior entrando por la derecha.*
 
 Color blanco (0x0F); aguanta 2 golpes y da 120 puntos.
 
@@ -61,11 +83,19 @@ Color blanco (0x0F); aguanta 2 golpes y da 120 puntos.
 
 [![](../imagenes/personajes/enemigo_4_x3.png)](../imagenes/personajes/enemigo_4.png)
 
+![](../imagenes/juego/enemigo_4.gif)
+
+*Jugado por el cartucho: ronda 2, con el tramo 62 del exterior entrando por la derecha.*
+
 Color morado (0x0D); aguanta 3 golpes y da 150 puntos. Es el que se puede atrapar: al tocarlo, Wiz se lo lleva consigo (estado 0x0A, dibujado junto a él por `pinta_atrapado`, 0x6741, en morado) y lo lanza con la media luna o el estallido.
 
 ### Tipo 5
 
 [![](../imagenes/personajes/enemigo_5_x3.png)](../imagenes/personajes/enemigo_5.png)
+
+![](../imagenes/juego/enemigo_5.gif)
+
+*Jugado por el cartucho: ronda 3, con el tramo 24 del exterior entrando por la derecha.*
 
 Color azul oscuro (0x04); aguanta 1 golpe y da 100 puntos. Anda con cuatro dibujos (tabla 0x8279).
 
@@ -73,11 +103,19 @@ Color azul oscuro (0x04); aguanta 1 golpe y da 100 puntos. Anda con cuatro dibuj
 
 [![](../imagenes/personajes/enemigo_6_x3.png)](../imagenes/personajes/enemigo_6.png)
 
+![](../imagenes/juego/enemigo_6.gif)
+
+*Jugado por el cartucho: ronda 1, con el tramo 68 del exterior entrando por la derecha.*
+
 Color blanco (0x0F); aguanta 1 golpe y da 200 puntos. Sube y baja en ola con la tabla 0x821E.
 
 ### Tipo 7
 
 [![](../imagenes/personajes/enemigo_7_x3.png)](../imagenes/personajes/enemigo_7.png)
+
+![](../imagenes/juego/enemigo_7.gif)
+
+*Jugado por el cartucho en la torre de la ronda 2 (en la 1 solo nacen pasada la altura 0x50).*
 
 Color azul claro (0x05); aguanta 1 golpe y da 200 puntos. Sube y baja en ola con la tabla 0x823E.
 
@@ -97,9 +135,28 @@ Sale en el exterior cuando un tramo lleva el bit 4 y no hay enemigos cerca, con 
 pone dos parejas en el mismo sitio: la de arriba en la lista, en negro, recorta a la de color. El tercer cuadro es
 el de morir.
 
+![](../imagenes/juego/enemigo_grande.gif)
+
+*Jugado por el cartucho: ronda 1, tramo 32, que lleva el bit 4.*
+
 ### Los dragones y su bola
 
-Los dragones no son sprites: son casillas del mapa (ver [Las rondas](LAS-RONDAS.html)). Lo que lanzan sí:
+Los dragones no son sprites: son casillas del mapa (ver [Las rondas](LAS-RONDAS.html)), que `pinta_jefe` (0x6DB4)
+pinta según su estado. Jugados por el cartucho en la ronda 1, con Wiz quieto en la puerta por la que entra:
+
+![](../imagenes/juego/dragon_1.gif)
+
+*El primero, en la zona 1.*
+
+![](../imagenes/juego/dragon_2.gif)
+
+*El segundo, en la sala 9, con el primero vencido (0xC077 = 1; si no, sería invisible).*
+
+![](../imagenes/juego/dragon_3.gif)
+
+*El tercero, en la zona 4, con los dos anteriores vencidos.*
+
+Lo que lanzan sí es un sprite:
 
 [![](../imagenes/personajes/bola_x3.png)](../imagenes/personajes/bola.png)
 

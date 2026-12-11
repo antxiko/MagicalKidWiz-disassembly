@@ -103,6 +103,7 @@ imagenes:
 	$(PYIMG) tools/sprites.py docs/imagenes
 	$(PYIMG) tools/personajes.py docs/imagenes
 	$(PYIMG) tools/gif_demo.py docs/imagenes/demo.gif 3000
+	$(PYIMG) tools/gif_juego.py docs/imagenes/juego
 
 musica:
 	$(PYIMG) tools/musica.py todas docs/audio

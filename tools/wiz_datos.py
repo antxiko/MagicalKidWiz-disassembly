@@ -57,7 +57,7 @@ VARIABLES = {
     0xC0E2: "los enemigos por la izquierda", 0xC0E3: "los enemigos por la derecha",
     0xC0E5: "el premio en pantalla", 0xC0E6: "el premio: la Y", 0xC0E7: "el premio: la X",
     0xC0E8: "el premio: el color", 0xC0E9: "el premio: cual (0-7)",
-    0xC0EF: "un enemigo atrapado va con Wiz", 0xC0F0: "los enemigos rapidos",
+    0xC0EF: "un enemigo atrapado va con Wiz", 0xC0F0: "el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)",
     0xC0F1: "el jefe en marcha", 0xC0F2: "el jefe pedido",
     0xC0F3: "el jefe: el estado", 0xC0F4: "el jefe: la Y", 0xC0F5: "el jefe: la X",
     0xC0F8: "el jefe: los golpes",

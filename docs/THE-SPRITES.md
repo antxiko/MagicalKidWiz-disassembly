@@ -6,6 +6,12 @@ translated to Python in `tools/personajes.py`. Each frame is a different state; 
 `tests/test_personajes.py` runs each of the cartridge's routines on our Z80 for every state (more than 2,000 cases)
 and checks that the attribute table and the drawings it leaves are these.
 
+Below each one, a GIF played by the cartridge on our emulator (`tools/gif_juego.py`): a real game is started and,
+when it reaches `empieza_vida` (0x4065), the round and the place are written into RAM; the cartridge does the rest.
+Wiz carries the M of the trick ([Secrets](SECRETS.html)) so that he is not killed, and stands still. The type of
+enemy that appears is chosen by `tipo_de_enemigo` (0x6494): outdoors, that of the strip coming in from the right;
+in the tower, that of its list; and none appears while there is a big enemy or a dragon (0xC0F0).
+
 The drawings are in the ROM at 0x9000 and 0x9400, and `carga_sprites` (0x72B3) copies them to VRAM with the first 18
 mirrored (drawing | 0x80 is the same one facing the other way). Some scenes change slots: invincible Wiz (0xA84E),
 the big enemy (0xA94E), the tower (0xB862 and 0xB9AC) and the prize (0xA9CE).
@@ -37,11 +43,19 @@ points, those of 0x8282.
 
 [![](imagenes/personajes/enemigo_0_x3.png)](imagenes/personajes/enemigo_0.png)
 
+![](imagenes/juego/enemigo_0.gif)
+
+*Played by the cartridge: round 1, with outdoor strip 4 coming in from the right.*
+
 Colour light red (0x09); it takes 1 hit and gives 100 points.
 
 ### Type 1
 
 [![](imagenes/personajes/enemigo_1_x3.png)](imagenes/personajes/enemigo_1.png)
+
+![](imagenes/juego/enemigo_1.gif)
+
+*Played by the cartridge: round 1, with outdoor strip 34 coming in from the right.*
 
 Colour dark red (0x06); it takes 2 hits and gives 100 points.
 
@@ -49,11 +63,19 @@ Colour dark red (0x06); it takes 2 hits and gives 100 points.
 
 [![](imagenes/personajes/enemigo_2_x3.png)](imagenes/personajes/enemigo_2.png)
 
+![](imagenes/juego/enemigo_2.gif)
+
+*Played by the cartridge: round 1, with outdoor strip 38 coming in from the right.*
+
 Colour dark blue (0x04); it takes 10 hits and gives 300 points. It jumps if Wiz is lower down (`enemigo_salta_si`).
 
 ### Type 3
 
 [![](imagenes/personajes/enemigo_3_x3.png)](imagenes/personajes/enemigo_3.png)
+
+![](imagenes/juego/enemigo_3.gif)
+
+*Played by the cartridge: round 1, with outdoor strip 29 coming in from the right.*
 
 Colour white (0x0F); it takes 2 hits and gives 120 points.
 
@@ -61,11 +83,19 @@ Colour white (0x0F); it takes 2 hits and gives 120 points.
 
 [![](imagenes/personajes/enemigo_4_x3.png)](imagenes/personajes/enemigo_4.png)
 
+![](imagenes/juego/enemigo_4.gif)
+
+*Played by the cartridge: round 2, with outdoor strip 62 coming in from the right.*
+
 Colour magenta (0x0D); it takes 3 hits and gives 150 points. It is the one that can be caught: on touching it, Wiz carries it along (state 0x0A, drawn beside him by `pinta_atrapado`, 0x6741, in magenta) and throws it with the half moon or the burst.
 
 ### Type 5
 
 [![](imagenes/personajes/enemigo_5_x3.png)](imagenes/personajes/enemigo_5.png)
+
+![](imagenes/juego/enemigo_5.gif)
+
+*Played by the cartridge: round 3, with outdoor strip 24 coming in from the right.*
 
 Colour dark blue (0x04); it takes 1 hit and gives 100 points. It walks with four drawings (table 0x8279).
 
@@ -73,11 +103,19 @@ Colour dark blue (0x04); it takes 1 hit and gives 100 points. It walks with four
 
 [![](imagenes/personajes/enemigo_6_x3.png)](imagenes/personajes/enemigo_6.png)
 
+![](imagenes/juego/enemigo_6.gif)
+
+*Played by the cartridge: round 1, with outdoor strip 68 coming in from the right.*
+
 Colour white (0x0F); it takes 1 hit and gives 200 points. It moves up and down in a wave with table 0x821E.
 
 ### Type 7
 
 [![](imagenes/personajes/enemigo_7_x3.png)](imagenes/personajes/enemigo_7.png)
+
+![](imagenes/juego/enemigo_7.gif)
+
+*Played by the cartridge in the round 2 tower (in round 1 they only appear above height 0x50).*
 
 Colour light blue (0x05); it takes 1 hit and gives 200 points. It moves up and down in a wave with table 0x823E.
 
@@ -97,9 +135,28 @@ It comes out outdoors when a strip carries bit 4 and there are no enemies nearby
 puts two pairs in the same place: the one higher in the list, in black, cuts out the coloured one. The third frame is
 the dying one.
 
+![](imagenes/juego/enemigo_grande.gif)
+
+*Played by the cartridge: round 1, strip 32, which carries bit 4.*
+
 ### The dragons and their ball
 
-The dragons are not sprites: they are map tiles (see [The rounds](THE-ROUNDS.html)). What they throw is:
+The dragons are not sprites: they are map tiles (see [The rounds](THE-ROUNDS.html)), which `pinta_jefe` (0x6DB4)
+draws according to its state. Played by the cartridge in round 1, with Wiz standing at the door he comes in by:
+
+![](imagenes/juego/dragon_1.gif)
+
+*The first, in zone 1.*
+
+![](imagenes/juego/dragon_2.gif)
+
+*The second, in room 9, with the first one beaten (0xC077 = 1; otherwise it would be invisible).*
+
+![](imagenes/juego/dragon_3.gif)
+
+*The third, in zone 4, with the two before it beaten.*
+
+What they throw is a sprite:
 
 [![](imagenes/personajes/bola_x3.png)](imagenes/personajes/bola.png)
 

@@ -131,7 +131,7 @@ C 0x60F7 atrapado: va pegado a Wiz
 C 0x6104 en las salas los enemigos no vuelven
 C 0x610A en la zona 3 acabada no nacen
 C 0x610F espera para nacer
-C 0x6115 con los enemigos rapidos, no espera
+C 0x6115 con el jefe o el enemigo grande en marcha no nacen (no baja la espera)
 C 0x611A en la zona 3, ronda 1, solo nacen por encima de la altura 0x50
 C 0x6131 el tipo 6 nace volando por la derecha a una Y al azar
 C 0x6154 el tipo 7 por arriba (Y 0x20), por la izquierda o al azar por la derecha
@@ -156,7 +156,7 @@ C 0x62A8 el tipo 2 salta si Wiz esta abajo
 C 0x62B4 el tipo 3 siempre salta
 C 0x62B9 el tipo 4 salta al llegar cerca de Wiz
 C 0x62DB el tipo 5 va a 5 pixeles por cuadro
-C 0x62E3 el paso: 2 (4 con los enemigos rapidos)
+C 0x62E3 el paso: 2 (4 con el jefe o el enemigo grande en marcha)
 C 0x62F7 cada tanto dispara
 C 0x630D si es el unico de su lado
 C 0x631A la bala: en la Y y la X del enemigo

@@ -861,7 +861,7 @@ C 0x60F7 atrapado: va pegado a Wiz
 C 0x6104 en las salas los enemigos no vuelven
 C 0x610A en la zona 3 acabada no nacen
 C 0x610F espera para nacer
-C 0x6115 con los enemigos rapidos, no espera
+C 0x6115 con el jefe o el enemigo grande en marcha no nacen (no baja la espera)
 C 0x611A en la zona 3, ronda 1, solo nacen por encima de la altura 0x50
 C 0x6131 el tipo 6 nace volando por la derecha a una Y al azar
 C 0x6154 el tipo 7 por arriba (Y 0x20), por la izquierda o al azar por la derecha
@@ -886,7 +886,7 @@ C 0x62A8 el tipo 2 salta si Wiz esta abajo
 C 0x62B4 el tipo 3 siempre salta
 C 0x62B9 el tipo 4 salta al llegar cerca de Wiz
 C 0x62DB el tipo 5 va a 5 pixeles por cuadro
-C 0x62E3 el paso: 2 (4 con los enemigos rapidos)
+C 0x62E3 el paso: 2 (4 con el jefe o el enemigo grande en marcha)
 C 0x62F7 cada tanto dispara
 C 0x630D si es el unico de su lado
 C 0x631A la bala: en la Y y la X del enemigo
@@ -2003,7 +2003,7 @@ C 0x42D3 -> Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
 C 0x42D9 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
 C 0x42ED 0xC0F2: el jefe pedido
 C 0x42F1 0xC0F1: el jefe en marcha
-C 0x42F4 0xC0F0: los enemigos rapidos
+C 0x42F4 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x4302 0xC077: el jefe de la zona 1 vencido
 C 0x430B 0xC077: el jefe de la zona 1 vencido
 C 0x430F 0xC078: el jefe de la zona 2 vencido
@@ -2055,7 +2055,7 @@ C 0x4522 WRTVRM de A en HL y HL + 1
 C 0x4527 WRTVRM de A en HL y HL + 1
 C 0x452C -> WRTVRM de A en HL y HL + 1
 C 0x4534 0xC0F9: el enemigo grande pedido
-C 0x454A 0xC0F0: los enemigos rapidos
+C 0x454A 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x454F 0xC0CB: la musica de la zona
 C 0x4552 0xC15E: la espera del READY
 C 0x455C Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
@@ -2432,7 +2432,7 @@ C 0x5464 La entrada de Wiz por la puerta (animacion)
 C 0x546F 0xC0F2: el jefe pedido
 C 0x5474 0xC07A: las llaves de la zona 1
 C 0x547A El cofre del jefe vencido en la casilla (0x0E, 0x10)
-C 0x547F 0xC0F0: los enemigos rapidos
+C 0x547F 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x5482 -> Pide repintar el mapa de la pantalla (0xC0E1 = 1)
 C 0x5487 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
 C 0x548B 0xC0E5: el premio en pantalla
@@ -2442,7 +2442,7 @@ C 0x5499 Un dibujo de 19 filas x 14 bytes (2 casillas por byte, + A) en el mapa
 C 0x54B0 0xC0F2: el jefe pedido
 C 0x54B5 0xC07C: las llaves de la zona 4
 C 0x54BB El cofre del jefe vencido en la casilla (0x0E, 0x10)
-C 0x54C0 0xC0F0: los enemigos rapidos
+C 0x54C0 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x54C3 -> Pide repintar el mapa de la pantalla (0xC0E1 = 1)
 C 0x54D8 B = los choques de un objeto en (H = Y, L = X): bits 0-1 suelo, 2-3 techo, 4-5 lados, 7...
 C 0x54E9 El disparo da al jefe: los golpes
@@ -2616,7 +2616,7 @@ C 0x5E0F 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el fina
 C 0x5E21 La musica de la zona (0xC0CB, tabla 0x873D)
 C 0x5E50 0xC004: Wiz: el estado (bit 0 el sentido; 2 de pie, 4 salto, 6 caida, 8 muerte)
 C 0x5E64 0xC16B: la bala enemiga: el estado
-C 0x5E98 0xC0F0: los enemigos rapidos
+C 0x5E98 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x5E9B 0xC0FA: el enemigo grande en marcha
 C 0x5EA0 0xC160: cargar los sprites 18-21 (0x9240)
 C 0x5EA3 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
@@ -2685,7 +2685,7 @@ C 0x6296 El enemigo choca con una pared y se da la vuelta
 C 0x62A3 -> El enemigo sin suelo cae
 C 0x62AF -> El enemigo de tipo 2 salta si Wiz esta abajo
 C 0x62B6 -> Pone al enemigo a saltar
-C 0x62BE 0xC0F0: los enemigos rapidos
+C 0x62BE 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x62C2 -> Pone al enemigo a saltar
 C 0x62C5 0xC004: Wiz: el estado (bit 0 el sentido; 2 de pie, 4 salto, 6 caida, 8 muerte)
 C 0x62D7 -> Pone al enemigo a saltar
@@ -3034,7 +3034,7 @@ C 0x745F El sprite del enemigo IX segun su tipo y estado
 C 0x746D 0xC0F1: el jefe en marcha
 C 0x7470 B bytes a cero desde HL
 C 0x7474 0xC06D: la plataforma de la sala (5 bytes)
-C 0x7477 0xC0F0: los enemigos rapidos
+C 0x7477 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x747A 0xC11D: la bola del jefe
 C 0x747D 0xC14A: los bloques rotos en la sala
 C 0x7480 0xC100: el objeto que cruza pedido
@@ -3063,7 +3063,7 @@ C 0x7511 0xC3DC: el tramo (desde el principio)
 C 0x751A Wiz en la casilla HL
 C 0x7521 0xC08C: repetir la entrada
 C 0x7524 0xC124: la zona 3 acabada
-C 0x7527 0xC0F0: los enemigos rapidos
+C 0x7527 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 C 0x752A 0xC07F: la escena parada (no se mueve nada)
 C 0x752F 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
 C 0x7533 0xC0CB: la musica de la zona

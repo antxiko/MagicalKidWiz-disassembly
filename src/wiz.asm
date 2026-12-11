@@ -397,7 +397,7 @@ arranca_el_jefe:		; Si se pidio, pone al jefe en marcha: su cara en la pantalla,
 	ld (0c0f2h),a		;42ed   ; 0xC0F2: el jefe pedido
 	inc a			;42f0
 	ld (0c0f1h),a		;42f1   ; 0xC0F1: el jefe en marcha
-	ld (0c0f0h),a		;42f4   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;42f4   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	ld a,(0c069h)		;42f7   ; la cara lleva color en la zona 1; en la 2 solo con el jefe 1 vencido; en la 4 con los dos
 	cp 001h		;42fa
 	jr z,L_4318		;42fc
@@ -699,7 +699,7 @@ pide_enemigo_grande:		; Con el bit 4 del tramo, el enemigo grande; espera a que 
 	xor 010h		;4545
 	ld (hl),a			;4547
 	ld a,001h		;4548
-	ld (0c0f0h),a		;454a   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;454a   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 pide_enemigo_grande_ya:		; Pide el enemigo grande con la musica 4
 	ld a,004h		;454d   ; la musica del enemigo grande
 	ld (0c0cbh),a		;454f   ; 0xC0CB: la musica de la zona
@@ -2806,7 +2806,7 @@ L_5474:
 	call pon_cofre_jefe		;547a   ; El cofre del jefe vencido en la casilla (0x0E, 0x10)
 L_547D:
 	ld a,001h		;547d
-	ld (0c0f0h),a		;547f   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;547f   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	jp mapa_cambiado		;5482   ; -> Pide repintar el mapa de la pantalla (0xC0E1 = 1)
 entra_zona4:		; Entra en la zona 4, la del jefe (dibujo 0xB8A2)
 	ld a,004h		;5485   ; la zona 4
@@ -2834,7 +2834,7 @@ L_54B5:
 	call pon_cofre_jefe		;54bb   ; El cofre del jefe vencido en la casilla (0x0E, 0x10)
 L_54BE:
 	ld a,001h		;54be
-	ld (0c0f0h),a		;54c0   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;54c0   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	jp mapa_cambiado		;54c3   ; -> Pide repintar el mapa de la pantalla (0xC0E1 = 1)
 wiz_sin_suelo:		; Wiz de pie sin suelo debajo: pasa a caer
 	ld ix,0c004h		;54c6   ; solo de pie
@@ -4102,7 +4102,7 @@ quita_enemigo_grande:		; Quita el enemigo grande y vuelve la musica
 	ld (iy+000h),000h		;5e93
 L_5E97:
 	xor a			;5e97   ; la musica de la zona otra vez
-	ld (0c0f0h),a		;5e98   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;5e98   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	ld (0c0fah),a		;5e9b   ; 0xC0FA: el enemigo grande en marcha
 	ld a,001h		;5e9e
 	ld (0c160h),a		;5ea0   ; 0xC160: cargar los sprites 18-21 (0x9240)
@@ -4442,7 +4442,7 @@ nace_enemigo:		; Un enemigo nuevo segun su tipo, por la izquierda o la derecha
 	ld a,(iy+006h)		;610f   ; espera para nacer
 	and a			;6112
 	jr z,L_6131		;6113
-	ld a,(0c0f0h)		;6115   ; con los enemigos rapidos, no espera
+	ld a,(0c0f0h)		;6115   ; con el jefe o el enemigo grande en marcha no nacen (no baja la espera)
 	and a			;6118
 	ret nz			;6119
 	ld a,(0c003h)		;611a   ; en la zona 3, ronda 1, solo nacen por encima de la altura 0x50
@@ -4652,7 +4652,7 @@ L_62B4:
 	jp z,enemigo_a_saltar		;62b6   ; -> Pone al enemigo a saltar
 	cp 004h		;62b9   ; el tipo 4 salta al llegar cerca de Wiz
 	jp nz,L_62DB		;62bb
-	ld a,(0c0f0h)		;62be   ; 0xC0F0: los enemigos rapidos
+	ld a,(0c0f0h)		;62be   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	and a			;62c1
 	jp nz,enemigo_a_saltar		;62c2   ; -> Pone al enemigo a saltar
 	ld ix,0c004h		;62c5   ; 0xC004: Wiz: el estado (bit 0 el sentido; 2 de pie, 4 salto, 6 caida, 8 muerte)
@@ -4670,7 +4670,7 @@ L_62DB:
 	ld a,005h		;62df
 	jr L_62F1		;62e1
 L_62E3:
-	ld a,(0c0f0h)		;62e3   ; el paso: 2 (4 con los enemigos rapidos)
+	ld a,(0c0f0h)		;62e3   ; el paso: 2 (4 con el jefe o el enemigo grande en marcha)
 	rlca			;62e6   ; x 2
 	add a,002h		;62e7
 	bit 0,(iy+000h)		;62e9   ; el sentido
@@ -7019,7 +7019,7 @@ L_7444:
 	call a_cero		;7470   ; B bytes a cero desde HL
 	xor a			;7473
 	ld (0c06dh),a		;7474   ; 0xC06D: la plataforma de la sala (5 bytes)
-	ld (0c0f0h),a		;7477   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;7477   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	ld (0c11dh),a		;747a   ; 0xC11D: la bola del jefe
 	ld (0c14ah),a		;747d   ; 0xC14A: los bloques rotos en la sala
 	ld (0c100h),a		;7480   ; 0xC100: el objeto que cruza pedido
@@ -7099,7 +7099,7 @@ L_7520:
 	xor a			;7520
 	ld (0c08ch),a		;7521   ; 0xC08C: repetir la entrada
 	ld (0c124h),a		;7524   ; 0xC124: la zona 3 acabada
-	ld (0c0f0h),a		;7527   ; 0xC0F0: los enemigos rapidos
+	ld (0c0f0h),a		;7527   ; 0xC0F0: el jefe o el enemigo grande en marcha (no nacen enemigos y los que hay van mas rapidos)
 	ld (0c07fh),a		;752a   ; 0xC07F: la escena parada (no se mueve nada)
 	ret			;752d
 entra_zona0:		; La zona 0: el mapa de la posicion guardada, columna a columna

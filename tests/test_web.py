@@ -135,6 +135,13 @@ class TestWeb(unittest.TestCase):
         import check_citas
         self.assertEqual(check_citas.malas(), [])
 
+    def test_los_gif_jugados_estan_en_las_dos_lenguas(self):
+        gifs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(DOCS, "imagenes", "juego", "*.gif")))
+        self.assertEqual(len(gifs), 12)
+        for g in gifs:
+            for p in (os.path.join(DOCS, "THE-SPRITES.md"), os.path.join(DOCS, "es", "LOS-DIBUJOS.md")):
+                self.assertIn("juego/" + g, lee(p))
+
     def test_las_musicas_estan(self):
         import musica
         for _, _, f, *_ in musica.PIEZAS:

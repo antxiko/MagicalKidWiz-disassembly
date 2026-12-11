@@ -88,6 +88,7 @@ decodificado con lo que dejan las rutinas del cartucho corriendo en nuestro emul
 | `tools/mapas.py`, `tools/pantallas.py` | los mapas y las pantallas, desde la ROM |
 | `tools/sprites.py`, `tools/personajes.py` | los dibujos y los personajes, con las rutinas que los colocan traducidas a Python |
 | `tools/gif_demo.py` | la demostración, jugada por el cartucho en `wiz_run` |
+| `tools/gif_juego.py` | los enemigos y los dragones, jugados por el cartucho: una partida de verdad con la ronda y el sitio escritos en la RAM al entrar |
 | `tools/musica.py`, `tools/motor_musica.py` | las músicas, con el motor del cartucho y un AY-3-8910 en Python |
 | `tools/coteja_psg.py`, `tools/omsx_psg.tcl` | el cotejo de la música con openMSX |
 | `tools/check_citas.py` | que cada rutina citada en estas páginas lleve su dirección de verdad |
