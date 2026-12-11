@@ -47,9 +47,9 @@ C 0x4641 el tipo 0: 0xF4
 C 0x4648 el tipo 1: 0xEC
 C 0x4678 D = el dibujo
 C 0x4683 el color de la bala
-C 0x46A2 con signo, la fila de abajo
+C 0x46A2 hacia la izquierda, + 0x1E: la columna 30
 C 0x46AF la cuenta del parpadeo
-C 0x46B3 uno si y otro no
+C 0x46B3 una columna si y otra no
 C 0x46B7 las dos casillas
 C 0x46BE 8 de 256: empieza
 C 0x46C1 6 u 8 cuadros

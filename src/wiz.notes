@@ -31,7 +31,7 @@ L 0x45BE pide_objeto_que_cruza  En la zona 0, con el objeto 9 en el marcador y W
 L 0x4615 pinta_disparo  El sprite del disparo (0xC165) en 0x1B00 segun su tipo
 L 0x465E pinta_bala_enemiga  El sprite de la bala enemiga (0xC16B) en 0x1B04
 L 0x468A pon_sprite  Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
-L 0x469F parpadea_agua  Las casillas 0xBF de la fila 8 parpadean (agua) al azar
+L 0x469F casillas_bf  Al azar, la casilla 0xBF en dos casillas de la fila 9 del borde por el que entra la columna
 L 0x46C9 mueve_premio  El premio en pantalla se mueve con el desplazamiento; fuera, se quita
 L 0x46E5 desplaza_mapa  El desplazamiento de una columna (0xC162): mueve el mapa en RAM y mete la columna nueva
 L 0x46FA desplaza_izquierda  Una columna hacia la izquierda: corre el mapa y mete la columna de la derecha
@@ -247,7 +247,7 @@ L 0x7227 demo_anda  En la demostracion: anda a la derecha pasado el cuadro 0x3C
 L 0x7233 direccion  A = el sentido del mando: 1 derecha, 0xFF izquierda, 0 nada
 L 0x725A prepara_pantalla  SCREEN 2, 16x16 sprites y los graficos
 L 0x726F carga_graficos  Los patrones y colores de los tres tercios
-L 0x727C carga_tercio  Los patrones (0x9646), colores y el marcador de un tercio
+L 0x727C carga_tercio  Los patrones (0x9646) y los colores (0x9E46, 0x9FF6) de un tercio
 L 0x72B3 carga_sprites  Los dibujos de los sprites (0x9000) y sus espejos
 L 0x72D5 sprites_espejo  B dibujos de 32 bytes copiados al reves (mirando al otro lado)
 L 0x72E7 espejo_16  16 bytes con los bits al reves
@@ -256,7 +256,7 @@ L 0x7328 nueva_partida  Puntos a cero, 3 vidas (15 con el truco 1-5-0), los obje
 L 0x7354 empieza_ronda  La ronda: los tramos (0x7A46), las puertas (0x7E21), los cofres (0x811C) y el TIME
 L 0x7393 pon_tiempo  El TIME de salida (0x8646)
 L 0x73A3 pinta_marcador  Los textos del marcador (0x849F)
-L 0x73A6 pinta_textos  Textos (fila, columna, texto) hasta 0xFF
+L 0x73A6 pinta_textos  Textos (columna, fila, texto) hasta 0xFF
 L 0x73B2 copia_tramos  La lista de tramos de la ronda (0x7A46 + ronda x 0xC1) a 0xC3ED
 L 0x73C9 pinta_caracter  A en la pantalla (fila E, columna D); D + 1
 L 0x73DA direccion_pantalla  DE = 0x1800 + E x 32 + D
@@ -429,10 +429,10 @@ C 0x466C la bala gorda (ix+4 <> 0) o la normal
 C 0x467F el color de 0x829A segun el tipo
 C 0x468A B = el dibujo
 C 0x469B C = el color
-C 0x469F la fila 8 (0xC299) o, con signo, la 9
+C 0x469F 0xC299: la fila 9, columna 0 (hacia la derecha)
 C 0x46A9 parpadea unos cuadros
-C 0x46B5 0xBF: la casilla de agua
-C 0x46BB al azar, uno de cada 32 cuadros
+C 0x46B5 0xBF en las dos casillas (en el borde: el desplazamiento la mete en pantalla)
+C 0x46BB al azar, una de cada 32 columnas
 C 0x46C9 A x 8 pixeles de desplazamiento
 C 0x46D4 fuera de la pantalla se quita
 C 0x46E5 el cofre se mueve con el mapa
@@ -774,7 +774,7 @@ C 0x5AD0 invencible: el enemigo muere
 C 0x5AD6 el enemigo de tipo 4 se queda con Wiz
 C 0x5AF7 Wiz muere: estado 8 y 0x18 cuadros quieto
 C 0x5B0F se acaban los efectos
-C 0x5B19 la musica de la muerte
+C 0x5B19 el sonido que baja (0x8E1F, 9 cuadros)
 C 0x5B1F el disparo normal se gasta
 C 0x5B29 un golpe mas; los que aguanta cada tipo (0x8292)
 C 0x5B3B aun vivo: el sonido del golpe
@@ -997,11 +997,11 @@ C 0x69FB 11 letras, una cada 0x20 esperas
 C 0x6A0A las primeras lineas se borran con espacios (0x40)
 C 0x6A26 la zona 6
 C 0x6A31 rondas 1 y 2: la siguiente
-C 0x6A3C la musica de ronda acabada
+C 0x6A3C el sonido 0x8ECD (el de los objetos)
 C 0x6A42 el mensaje 0x8323 (ronda 1) o 0x832D (ronda 2)
 C 0x6A57 el texto 0x85CA
 C 0x6A61 la zona 7: Wiz sale volando
-C 0x6A70 la musica del final
+C 0x6A70 el sonido que baja (0x8E1F): Wiz sale volando
 C 0x6A76 ronda 3: los mensajes 0x8319 y 0x8305
 C 0x6A91 el texto del final 0x84CF
 C 0x6A97 100 x 10: 1000 sumas de 100 puntos con sonido
@@ -1353,7 +1353,7 @@ D 0x8C49 0x8CF5 sonido_jefe  Efecto: el jefe lanza su bola, y sus pasos al morir
 D 0x8CF5 0x8D05 sonido_golpe  Efecto: golpe
 D 0x8D05 0x8D2B sonido_salto  Efecto: salto
 D 0x8D2B 0x8E1F musica_final  La musica del final de la partida
-D 0x8E1F 0x8E37 sonido_muerte  La musica de la muerte
+D 0x8E1F 0x8E37 sonido_baja  Efecto: 8 notas que bajan, los tres canales a la vez (9 cuadros); la muerte y Wiz que sale volando al final
 D 0x8E37 0x8E59 sonido_vida  Efecto: vida extra
 D 0x8E59 0x8EAF musica_game_over  La musica del GAME OVER
 D 0x8EAF 0x8ECD sonido_disparo  Efecto: disparo
@@ -1597,9 +1597,9 @@ C 0x4641 el tipo 0: 0xF4
 C 0x4648 el tipo 1: 0xEC
 C 0x4678 D = el dibujo
 C 0x4683 el color de la bala
-C 0x46A2 con signo, la fila de abajo
+C 0x46A2 hacia la izquierda, + 0x1E: la columna 30
 C 0x46AF la cuenta del parpadeo
-C 0x46B3 uno si y otro no
+C 0x46B3 una columna si y otra no
 C 0x46B7 las dos casillas
 C 0x46BE 8 de 256: empieza
 C 0x46C1 6 u 8 cuadros
@@ -1988,7 +1988,7 @@ C 0x4241 -> Wiz muere: estado 8 y la musica de la muerte
 C 0x4246 0xC0E1: el mapa cambiado (hay que pintarlo)
 C 0x4260 0xC0DE: la cuenta de cuadros (16 bits)
 C 0x426D 0xC3E6: el TIME (5 cifras)
-C 0x427A Textos (fila, columna, texto) hasta 0xFF
+C 0x427A Textos (columna, fila, texto) hasta 0xFF
 C 0x427F Espera E x 256 vueltas
 C 0x4284 0xC149: el reloj parado
 C 0x4287 0xC004: Wiz: el estado (bit 0 el sentido; 2 de pie, 4 salto, 6 caida, 8 muerte)
@@ -2089,13 +2089,13 @@ C 0x468E WRTVRM de A en HL y HL + 1
 C 0x4694 WRTVRM de A en HL y HL + 1
 C 0x4698 WRTVRM de A en HL y HL + 1
 C 0x469C -> WRTVRM de A en HL y HL + 1
-C 0x46B0 0xC0DD: el parpadeo de las casillas 0xBF
-C 0x46C5 0xC0DD: el parpadeo de las casillas 0xBF
+C 0x46B0 0xC0DD: la cuenta de las casillas 0xBF al azar
+C 0x46C5 0xC0DD: la cuenta de las casillas 0xBF al azar
 C 0x46D0 0xC0E7: el premio: la X
 C 0x46DC 0xC0E7: el premio: la X
 C 0x46E1 0xC0E5: el premio en pantalla
 C 0x46EE El premio en pantalla se mueve con el desplazamiento; fuera, se quita
-C 0x46F3 Las casillas 0xBF de la fila 8 parpadean (agua) al azar
+C 0x46F3 Al azar, la casilla 0xBF en dos casillas de la fila 9 del borde por el que entra la...
 C 0x46F7 -> Una columna hacia la derecha: corre el mapa y mete la columna de la izquierda
 C 0x46FE 0xC162: el desplazamiento pedido (+1 o -1)
 C 0x4708 0xC179: el mapa de la pantalla en RAM (32 x 19)
@@ -2794,7 +2794,7 @@ C 0x6921 0xC006: Wiz: la X
 C 0x6924 Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantalla 0x1842
 C 0x6927 0xC0D2: la cuenta de la salida
 C 0x6930 0xC07F: la escena parada (no se mueve nada)
-C 0x693C Textos (fila, columna, texto) hasta 0xFF
+C 0x693C Textos (columna, fila, texto) hasta 0xFF
 C 0x6941 0xC05D: la partida acabada tras el final
 C 0x6944 0xC07F: la escena parada (no se mueve nada)
 C 0x6947 -> Pasa a la zona 7 (Wiz se va volando)
@@ -2821,7 +2821,7 @@ C 0x6A39 0xC003: la ronda (0-2)
 C 0x6A3F Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
 C 0x6A4E Un bloque de mensaje de HL en la fila 0x10, columna 0x18
 C 0x6A54 Espera D x 256 vueltas de E
-C 0x6A5A Textos (fila, columna, texto) hasta 0xFF
+C 0x6A5A Textos (columna, fila, texto) hasta 0xFF
 C 0x6A5E 0xC05D: la partida acabada tras el final
 C 0x6A64 Espera D x 256 vueltas de E
 C 0x6A69 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
@@ -2832,7 +2832,7 @@ C 0x6A7F Un bloque de mensaje de HL en la fila 0x10, columna 0x18
 C 0x6A85 Espera D x 256 vueltas de E
 C 0x6A8B Un bloque de mensaje de HL en la fila 0x10, columna 0x18
 C 0x6A8E Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantalla 0x1842
-C 0x6A94 Textos (fila, columna, texto) hasta 0xFF
+C 0x6A94 Textos (columna, fila, texto) hasta 0xFF
 C 0x6A9D Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
 C 0x6AAA Suma los puntos de C, B, D, E (cifras) y da vida extra en cada tramo
 C 0x6AAD Los puntos (y el record si los pasan)
@@ -2873,7 +2873,7 @@ C 0x6CB3 0xC05C: volver a empezar la ronda
 C 0x6CB6 0xC08C: repetir la entrada
 C 0x6CB9 La ronda: los tramos (0x7A46), las puertas (0x7E21), los cofres (0x811C) y el TIME
 C 0x6CBC Sprites, vidas y la zona 0 desde la posicion guardada, con la entrada de Wiz
-C 0x6CC3 Textos (fila, columna, texto) hasta 0xFF
+C 0x6CC3 Textos (columna, fila, texto) hasta 0xFF
 C 0x6CC8 Espera E x 256 vueltas
 C 0x6CD1 Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
 C 0x6CDE Suma los puntos de C, B, D, E (cifras) y da vida extra en cada tramo
@@ -2915,7 +2915,7 @@ C 0x6F5A Los 32 sprites fuera
 C 0x6F5D Los dibujos de los sprites (0x9000) y sus espejos
 C 0x6F60 -> El dibujo del titulo (0xBCFE) en los tres tercios
 C 0x6F63 La pantalla del titulo
-C 0x6F69 Textos (fila, columna, texto) hasta 0xFF
+C 0x6F69 Textos (columna, fila, texto) hasta 0xFF
 C 0x6F72 Bloque de HL (ancho, alto y bytes) en la pantalla
 C 0x6F77 0xC001: la cuenta del titulo hasta la demostracion
 C 0x6F7C Espera E x 256 vueltas
@@ -2946,7 +2946,7 @@ C 0x7072 0xC0E0: el parpadeo del 1UP
 C 0x7076 -> Texto de HL (longitud y bytes) en la pantalla (fila E, columna D)
 C 0x707C -> Texto de HL (longitud y bytes) en la pantalla (fila E, columna D)
 C 0x7083 0xC15E: la espera del READY
-C 0x7096 Textos (fila, columna, texto) hasta 0xFF
+C 0x7096 Textos (columna, fila, texto) hasta 0xFF
 C 0x709C 0xC003: la ronda (0-2)
 C 0x70A0 A en la pantalla (fila E, columna D); D + 1
 C 0x70AE -> Texto de HL (longitud y bytes) en la pantalla (fila E, columna D)
@@ -2982,7 +2982,7 @@ C 0x7237 -> En la demostracion: anda a la derecha pasado el cuadro 0x3C
 C 0x723D A = 1 derecha, 0xFF izquierda, 0 nada, del valor de GTSTCK
 C 0x7269 La pantalla de nombres a 0x40 (en blanco)
 C 0x726C Los dibujos de los sprites (0x9000) y sus espejos
-C 0x7277 Los patrones (0x9646), colores y el marcador de un tercio
+C 0x7277 Los patrones (0x9646) y los colores (0x9E46, 0x9FF6) de un tercio
 C 0x72BD LDIRVM: 1024 bytes de 0x9000 a 0x3800 (dibujos de sprites, el 0)
 C 0x72C6 B dibujos de 32 bytes copiados al reves (mirando al otro lado)
 C 0x72DB 16 bytes con los bits al reves
@@ -3015,7 +3015,7 @@ C 0x7390 0xC3DB: la columna dentro del tramo (0-7)
 C 0x7396 0xC3E6: el TIME (5 cifras)
 C 0x739F 0xC149: el reloj parado
 C 0x73AD Texto de HL (longitud y bytes) en la pantalla (fila E, columna D)
-C 0x73B0 -> Textos (fila, columna, texto) hasta 0xFF
+C 0x73B0 -> Textos (columna, fila, texto) hasta 0xFF
 C 0x73B5 0xC3ED: la lista de tramos del exterior
 C 0x73BB 0xC003: la ronda (0-2)
 C 0x73CD DE = 0x1800 + E x 32 + D

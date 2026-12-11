@@ -17,11 +17,11 @@ C 0x69FB 11 letras, una cada 0x20 esperas
 C 0x6A0A las primeras lineas se borran con espacios (0x40)
 C 0x6A26 la zona 6
 C 0x6A31 rondas 1 y 2: la siguiente
-C 0x6A3C la musica de ronda acabada
+C 0x6A3C el sonido 0x8ECD (el de los objetos)
 C 0x6A42 el mensaje 0x8323 (ronda 1) o 0x832D (ronda 2)
 C 0x6A57 el texto 0x85CA
 C 0x6A61 la zona 7: Wiz sale volando
-C 0x6A70 la musica del final
+C 0x6A70 el sonido que baja (0x8E1F): Wiz sale volando
 C 0x6A76 ronda 3: los mensajes 0x8319 y 0x8305
 C 0x6A91 el texto del final 0x84CF
 C 0x6A97 100 x 10: 1000 sumas de 100 puntos con sonido

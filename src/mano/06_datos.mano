@@ -78,7 +78,7 @@ D 0x8C49 0x8CF5 sonido_jefe  Efecto: el jefe lanza su bola, y sus pasos al morir
 D 0x8CF5 0x8D05 sonido_golpe  Efecto: golpe
 D 0x8D05 0x8D2B sonido_salto  Efecto: salto
 D 0x8D2B 0x8E1F musica_final  La musica del final de la partida
-D 0x8E1F 0x8E37 sonido_muerte  La musica de la muerte
+D 0x8E1F 0x8E37 sonido_baja  Efecto: 8 notas que bajan, los tres canales a la vez (9 cuadros); la muerte y Wiz que sale volando al final
 D 0x8E37 0x8E59 sonido_vida  Efecto: vida extra
 D 0x8E59 0x8EAF musica_game_over  La musica del GAME OVER
 D 0x8EAF 0x8ECD sonido_disparo  Efecto: disparo

@@ -333,7 +333,7 @@ L_4271:
 	inc hl			;4274
 	djnz L_4271		;4275
 	ld hl,084f5h		;4277   ; TIME OVER (texto 0x84F5)
-	call pinta_textos		;427a   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;427a   ; Textos (columna, fila, texto) hasta 0xFF
 	ld e,020h		;427d   ; la pausa antes de morir
 	call espera		;427f   ; Espera E x 256 vueltas
 	ld a,001h		;4282
@@ -874,9 +874,9 @@ pon_sprite:		; Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
 	call escribe_vram		;4698   ; WRTVRM de A en HL y HL + 1
 	ld a,c			;469b   ; C = el color
 	jp escribe_vram		;469c   ; -> WRTVRM de A en HL y HL + 1
-parpadea_agua:		; Las casillas 0xBF de la fila 8 parpadean (agua) al azar
-	ld hl,0c299h		;469f   ; la fila 8 (0xC299) o, con signo, la 9
-	jp m,L_46A9		;46a2   ; con signo, la fila de abajo
+casillas_bf:		; Al azar, la casilla 0xBF en dos casillas de la fila 9 del borde por el que entra la columna
+	ld hl,0c299h		;469f   ; 0xC299: la fila 9, columna 0 (hacia la derecha)
+	jp m,L_46A9		;46a2   ; hacia la izquierda, + 0x1E: la columna 30
 	ld de,0001eh		;46a5
 	add hl,de			;46a8
 L_46A9:
@@ -884,21 +884,21 @@ L_46A9:
 	and a			;46ac
 	jr z,L_46BB		;46ad
 	dec a			;46af   ; la cuenta del parpadeo
-	ld (0c0ddh),a		;46b0   ; 0xC0DD: el parpadeo de las casillas 0xBF
-	rrca			;46b3   ; uno si y otro no
+	ld (0c0ddh),a		;46b0   ; 0xC0DD: la cuenta de las casillas 0xBF al azar
+	rrca			;46b3   ; una columna si y otra no
 	ret c			;46b4
-	ld a,0bfh		;46b5   ; 0xBF: la casilla de agua
+	ld a,0bfh		;46b5   ; 0xBF en las dos casillas (en el borde: el desplazamiento la mete en pantalla)
 	ld (hl),a			;46b7   ; las dos casillas
 	inc hl			;46b8
 	ld (hl),a			;46b9
 	ret			;46ba
 L_46BB:
-	call aleatorio		;46bb   ; al azar, uno de cada 32 cuadros
+	call aleatorio		;46bb   ; al azar, una de cada 32 columnas
 	cp 008h		;46be   ; 8 de 256: empieza
 	ret nc			;46c0
 	and 002h		;46c1   ; 6 u 8 cuadros
 	add a,006h		;46c3
-	ld (0c0ddh),a		;46c5   ; 0xC0DD: el parpadeo de las casillas 0xBF
+	ld (0c0ddh),a		;46c5   ; 0xC0DD: la cuenta de las casillas 0xBF al azar
 	ret			;46c8
 mueve_premio:		; El premio en pantalla se mueve con el desplazamiento; fuera, se quita
 	sla a		;46c9   ; A x 8 pixeles de desplazamiento
@@ -926,7 +926,7 @@ desplaza_mapa:		; El desplazamiento de una columna (0xC162): mueve el mapa en RA
 	call mueve_premio		;46ee   ; El premio en pantalla se mueve con el desplazamiento; fuera, se quita
 	pop af			;46f1
 	push af			;46f2
-	call parpadea_agua		;46f3   ; Las casillas 0xBF de la fila 8 parpadean (agua) al azar
+	call casillas_bf		;46f3   ; Al azar, la casilla 0xBF en dos casillas de la fila 9 del borde por el que entra la...
 	pop af			;46f6
 	jp m,desplaza_derecha		;46f7   ; -> Una columna hacia la derecha: corre el mapa y mete la columna de la izquierda
 desplaza_izquierda:		; Una columna hacia la izquierda: corre el mapa y mete la columna de la derecha
@@ -3674,7 +3674,7 @@ mata_wiz:		; Wiz muere: estado 8 y la musica de la muerte
 	ld (0c0efh),a		;5b10   ; 0xC0EF: un enemigo atrapado va con Wiz
 	ld (0c113h),a		;5b13   ; 0xC113: el objeto 5 en marcha (invencible)
 	ld (0c105h),a		;5b16   ; 0xC105: el objeto 5: el estado
-	ld hl,08e1fh		;5b19   ; la musica de la muerte
+	ld hl,08e1fh		;5b19   ; el sonido que baja (0x8E1F, 9 cuadros)
 	jp suena		;5b1c   ; -> Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
 disparo_toca_enemigo:		; El disparo da a un enemigo: los golpes que aguanta (0x8292)
 	ld a,(ix+005h)		;5b1f   ; el disparo normal se gasta
@@ -5517,7 +5517,7 @@ L_6903:
 	cp 003h		;6936
 	ret nc			;6938
 	ld hl,0860dh		;6939
-	call pinta_textos		;693c   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;693c   ; Textos (columna, fila, texto) hasta 0xFF
 	ld a,001h		;693f
 	ld (0c05dh),a		;6941   ; 0xC05D: la partida acabada tras el final
 	ld (0c07fh),a		;6944   ; 0xC07F: la escena parada (no se mueve nada)
@@ -5649,7 +5649,7 @@ final_de_ronda:		; La zona 6: siguiente ronda o, tras la tercera, los puntos de 
 	jr nc,L_6A76		;6a36
 	inc a			;6a38
 	ld (0c003h),a		;6a39   ; 0xC003: la ronda (0-2)
-	ld hl,08ecdh		;6a3c   ; la musica de ronda acabada
+	ld hl,08ecdh		;6a3c   ; el sonido 0x8ECD (el de los objetos)
 	call suena		;6a3f   ; Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
 	ld a,(0c003h)		;6a42   ; el mensaje 0x8323 (ronda 1) o 0x832D (ronda 2)
 	dec a			;6a45
@@ -5661,7 +5661,7 @@ L_6A4E:
 	ld de,00300h		;6a51
 	call espera_larga		;6a54   ; Espera D x 256 vueltas de E
 	ld hl,085cah		;6a57   ; el texto 0x85CA
-	call pinta_textos		;6a5a   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;6a5a   ; Textos (columna, fila, texto) hasta 0xFF
 	xor a			;6a5d
 	ld (0c05dh),a		;6a5e   ; 0xC05D: la partida acabada tras el final
 a_zona7:		; Pasa a la zona 7 (Wiz se va volando)
@@ -5671,7 +5671,7 @@ a_zona7:		; Pasa a la zona 7 (Wiz se va volando)
 	ld (0c069h),a		;6a69   ; 0xC069: la zona (0 la de desplazamiento; 1-5 las de dentro; 6-8 el final)
 	xor a			;6a6c
 	ld (0c00dh),a		;6a6d   ; 0xC00D: la cuenta de la escena
-	ld hl,08e1fh		;6a70   ; la musica del final
+	ld hl,08e1fh		;6a70   ; el sonido que baja (0x8E1F): Wiz sale volando
 	jp suena		;6a73   ; -> Pone a sonar la musica o efecto de HL (numero de canales y una lista por canal)
 L_6A76:
 	ld de,00600h		;6a76   ; ronda 3: los mensajes 0x8319 y 0x8305
@@ -5684,7 +5684,7 @@ L_6A76:
 	call pinta_mensaje		;6a8b   ; Un bloque de mensaje de HL en la fila 0x10, columna 0x18
 	call pinta_mapa		;6a8e   ; Copia el mapa de RAM (19 filas x 28 columnas desde 0xC17B) a la pantalla 0x1842
 	ld hl,084cfh		;6a91   ; el texto del final 0x84CF
-	call pinta_textos		;6a94   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;6a94   ; Textos (columna, fila, texto) hasta 0xFF
 	ld c,064h		;6a97   ; 100 x 10: 1000 sumas de 100 puntos con sonido
 L_6A99:
 	push bc			;6a99
@@ -5895,7 +5895,7 @@ L_6CA3:
 	ret			;6cbf
 puntos_del_tiempo:		; El tiempo que queda se pasa a puntos
 	ld hl,08502h		;6cc0   ; el texto 0x8502
-	call pinta_textos		;6cc3   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;6cc3   ; Textos (columna, fila, texto) hasta 0xFF
 	ld e,050h		;6cc6
 	call espera		;6cc8   ; Espera E x 256 vueltas
 	ld c,032h		;6ccb   ; 50 x 10: 500 sumas de un punto con sonido
@@ -6266,7 +6266,7 @@ prepara_titulo:		; La pantalla del titulo
 titulo:		; El titulo: colores que cambian, los trucos y el boton; sin el, la demostracion
 	call prepara_titulo		;6f63   ; La pantalla del titulo
 	ld hl,0858ch		;6f66   ; los textos del titulo (0x858C)
-	call pinta_textos		;6f69   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;6f69   ; Textos (columna, fila, texto) hasta 0xFF
 	ld de,00605h		;6f6c
 	ld hl,0852dh		;6f6f   ; el dibujo 0x852D en la fila 5 columna 6
 	call pinta_bloque		;6f72   ; Bloque de HL (ancho, alto y bytes) en la pantalla
@@ -6425,7 +6425,7 @@ espera_ready:		; La cuenta del READY: el texto y la ronda
 	cp 00ch		;7090
 	ret nz			;7092
 	ld hl,08631h		;7093   ; los textos 0x8631 y la ronda en (0x13, 0x0A)
-	call pinta_textos		;7096   ; Textos (fila, columna, texto) hasta 0xFF
+	call pinta_textos		;7096   ; Textos (columna, fila, texto) hasta 0xFF
 	ld de,0130ah		;7099
 	ld a,(0c003h)		;709c   ; 0xC003: la ronda (0-2)
 	inc a			;709f
@@ -6731,9 +6731,9 @@ carga_graficos:		; Los patrones y colores de los tres tercios
 	ld de,00000h		;726f
 	call carga_tercio		;7272   ; los tres tercios
 	ld d,008h		;7275
-	call carga_tercio		;7277   ; Los patrones (0x9646), colores y el marcador de un tercio
+	call carga_tercio		;7277   ; Los patrones (0x9646) y los colores (0x9E46, 0x9FF6) de un tercio
 	ld d,010h		;727a
-carga_tercio:		; Los patrones (0x9646), colores y el marcador de un tercio
+carga_tercio:		; Los patrones (0x9646) y los colores (0x9E46, 0x9FF6) de un tercio
 	push de			;727c
 	ld hl,09646h		;727d   ; 0x9646: los 256 patrones
 	ld bc,00800h		;7280   ; los 256 patrones
@@ -6883,7 +6883,7 @@ pon_tiempo:		; El TIME de salida (0x8646)
 	ret			;73a2
 pinta_marcador:		; Los textos del marcador (0x849F)
 	ld hl,0849fh		;73a3
-pinta_textos:		; Textos (fila, columna, texto) hasta 0xFF
+pinta_textos:		; Textos (columna, fila, texto) hasta 0xFF
 	ld a,(hl)			;73a6   ; 0xFF: el final
 	ld d,a			;73a7
 	inc a			;73a8
@@ -6892,7 +6892,7 @@ pinta_textos:		; Textos (fila, columna, texto) hasta 0xFF
 	ld e,(hl)			;73ab
 	inc hl			;73ac
 	call pinta_texto		;73ad   ; Texto de HL (longitud y bytes) en la pantalla (fila E, columna D)
-	jr pinta_textos		;73b0   ; -> Textos (fila, columna, texto) hasta 0xFF
+	jr pinta_textos		;73b0   ; -> Textos (columna, fila, texto) hasta 0xFF
 copia_tramos:		; La lista de tramos de la ronda (0x7A46 + ronda x 0xC1) a 0xC3ED
 	ld hl,07a46h		;73b2   ; 0x7A46: 0xC1 bytes por ronda
 	ld de,0c3edh		;73b5   ; 0xC3ED: la lista de tramos del exterior
@@ -8590,9 +8590,10 @@ DATA_musica_final:
 	defb 020h,0ffh,0c8h,08dh	; 8e1b
 
 ; ----------------------------------------------------------------------
-; DATOS sonido_muerte: La musica de la muerte
+; DATOS sonido_baja: Efecto: 8 notas que bajan, los tres canales a la vez (9
+;   cuadros); la muerte y Wiz que sale volando al final
 ;   0x8e1f..0x8e37  (24 bytes)
-DATA_sonido_muerte:
+DATA_sonido_baja:
 	defb 000h,026h,08eh,026h,08eh,026h,08eh,03bh,001h,040h,001h,041h,001h,042h,001h,04bh	; 8e1f  .&.&.&.;.@.A.B.K
 	defb 001h,050h,001h,051h,001h,052h,001h,0ffh	; 8e2f  .P.Q.R..
 

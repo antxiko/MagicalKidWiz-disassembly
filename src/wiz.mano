@@ -31,7 +31,7 @@ L 0x45BE pide_objeto_que_cruza  En la zona 0, con el objeto 9 en el marcador y W
 L 0x4615 pinta_disparo  El sprite del disparo (0xC165) en 0x1B00 segun su tipo
 L 0x465E pinta_bala_enemiga  El sprite de la bala enemiga (0xC16B) en 0x1B04
 L 0x468A pon_sprite  Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
-L 0x469F parpadea_agua  Las casillas 0xBF de la fila 8 parpadean (agua) al azar
+L 0x469F casillas_bf  Al azar, la casilla 0xBF en dos casillas de la fila 9 del borde por el que entra la columna
 L 0x46C9 mueve_premio  El premio en pantalla se mueve con el desplazamiento; fuera, se quita
 L 0x46E5 desplaza_mapa  El desplazamiento de una columna (0xC162): mueve el mapa en RAM y mete la columna nueva
 L 0x46FA desplaza_izquierda  Una columna hacia la izquierda: corre el mapa y mete la columna de la derecha
@@ -247,7 +247,7 @@ L 0x7227 demo_anda  En la demostracion: anda a la derecha pasado el cuadro 0x3C
 L 0x7233 direccion  A = el sentido del mando: 1 derecha, 0xFF izquierda, 0 nada
 L 0x725A prepara_pantalla  SCREEN 2, 16x16 sprites y los graficos
 L 0x726F carga_graficos  Los patrones y colores de los tres tercios
-L 0x727C carga_tercio  Los patrones (0x9646), colores y el marcador de un tercio
+L 0x727C carga_tercio  Los patrones (0x9646) y los colores (0x9E46, 0x9FF6) de un tercio
 L 0x72B3 carga_sprites  Los dibujos de los sprites (0x9000) y sus espejos
 L 0x72D5 sprites_espejo  B dibujos de 32 bytes copiados al reves (mirando al otro lado)
 L 0x72E7 espejo_16  16 bytes con los bits al reves
@@ -256,7 +256,7 @@ L 0x7328 nueva_partida  Puntos a cero, 3 vidas (15 con el truco 1-5-0), los obje
 L 0x7354 empieza_ronda  La ronda: los tramos (0x7A46), las puertas (0x7E21), los cofres (0x811C) y el TIME
 L 0x7393 pon_tiempo  El TIME de salida (0x8646)
 L 0x73A3 pinta_marcador  Los textos del marcador (0x849F)
-L 0x73A6 pinta_textos  Textos (fila, columna, texto) hasta 0xFF
+L 0x73A6 pinta_textos  Textos (columna, fila, texto) hasta 0xFF
 L 0x73B2 copia_tramos  La lista de tramos de la ronda (0x7A46 + ronda x 0xC1) a 0xC3ED
 L 0x73C9 pinta_caracter  A en la pantalla (fila E, columna D); D + 1
 L 0x73DA direccion_pantalla  DE = 0x1800 + E x 32 + D
@@ -429,10 +429,10 @@ C 0x466C la bala gorda (ix+4 <> 0) o la normal
 C 0x467F el color de 0x829A segun el tipo
 C 0x468A B = el dibujo
 C 0x469B C = el color
-C 0x469F la fila 8 (0xC299) o, con signo, la 9
+C 0x469F 0xC299: la fila 9, columna 0 (hacia la derecha)
 C 0x46A9 parpadea unos cuadros
-C 0x46B5 0xBF: la casilla de agua
-C 0x46BB al azar, uno de cada 32 cuadros
+C 0x46B5 0xBF en las dos casillas (en el borde: el desplazamiento la mete en pantalla)
+C 0x46BB al azar, una de cada 32 columnas
 C 0x46C9 A x 8 pixeles de desplazamiento
 C 0x46D4 fuera de la pantalla se quita
 C 0x46E5 el cofre se mueve con el mapa
@@ -774,7 +774,7 @@ C 0x5AD0 invencible: el enemigo muere
 C 0x5AD6 el enemigo de tipo 4 se queda con Wiz
 C 0x5AF7 Wiz muere: estado 8 y 0x18 cuadros quieto
 C 0x5B0F se acaban los efectos
-C 0x5B19 la musica de la muerte
+C 0x5B19 el sonido que baja (0x8E1F, 9 cuadros)
 C 0x5B1F el disparo normal se gasta
 C 0x5B29 un golpe mas; los que aguanta cada tipo (0x8292)
 C 0x5B3B aun vivo: el sonido del golpe
@@ -997,11 +997,11 @@ C 0x69FB 11 letras, una cada 0x20 esperas
 C 0x6A0A las primeras lineas se borran con espacios (0x40)
 C 0x6A26 la zona 6
 C 0x6A31 rondas 1 y 2: la siguiente
-C 0x6A3C la musica de ronda acabada
+C 0x6A3C el sonido 0x8ECD (el de los objetos)
 C 0x6A42 el mensaje 0x8323 (ronda 1) o 0x832D (ronda 2)
 C 0x6A57 el texto 0x85CA
 C 0x6A61 la zona 7: Wiz sale volando
-C 0x6A70 la musica del final
+C 0x6A70 el sonido que baja (0x8E1F): Wiz sale volando
 C 0x6A76 ronda 3: los mensajes 0x8319 y 0x8305
 C 0x6A91 el texto del final 0x84CF
 C 0x6A97 100 x 10: 1000 sumas de 100 puntos con sonido
@@ -1353,7 +1353,7 @@ D 0x8C49 0x8CF5 sonido_jefe  Efecto: el jefe lanza su bola, y sus pasos al morir
 D 0x8CF5 0x8D05 sonido_golpe  Efecto: golpe
 D 0x8D05 0x8D2B sonido_salto  Efecto: salto
 D 0x8D2B 0x8E1F musica_final  La musica del final de la partida
-D 0x8E1F 0x8E37 sonido_muerte  La musica de la muerte
+D 0x8E1F 0x8E37 sonido_baja  Efecto: 8 notas que bajan, los tres canales a la vez (9 cuadros); la muerte y Wiz que sale volando al final
 D 0x8E37 0x8E59 sonido_vida  Efecto: vida extra
 D 0x8E59 0x8EAF musica_game_over  La musica del GAME OVER
 D 0x8EAF 0x8ECD sonido_disparo  Efecto: disparo
@@ -1597,9 +1597,9 @@ C 0x4641 el tipo 0: 0xF4
 C 0x4648 el tipo 1: 0xEC
 C 0x4678 D = el dibujo
 C 0x4683 el color de la bala
-C 0x46A2 con signo, la fila de abajo
+C 0x46A2 hacia la izquierda, + 0x1E: la columna 30
 C 0x46AF la cuenta del parpadeo
-C 0x46B3 uno si y otro no
+C 0x46B3 una columna si y otra no
 C 0x46B7 las dos casillas
 C 0x46BE 8 de 256: empieza
 C 0x46C1 6 u 8 cuadros

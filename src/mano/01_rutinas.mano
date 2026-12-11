@@ -30,7 +30,7 @@ L 0x45BE pide_objeto_que_cruza  En la zona 0, con el objeto 9 en el marcador y W
 L 0x4615 pinta_disparo  El sprite del disparo (0xC165) en 0x1B00 segun su tipo
 L 0x465E pinta_bala_enemiga  El sprite de la bala enemiga (0xC16B) en 0x1B04
 L 0x468A pon_sprite  Escribe un sprite en HL: Y (ix+1), X (ix+2), dibujo B, color C
-L 0x469F parpadea_agua  Las casillas 0xBF de la fila 8 parpadean (agua) al azar
+L 0x469F casillas_bf  Al azar, la casilla 0xBF en dos casillas de la fila 9 del borde por el que entra la columna
 L 0x46C9 mueve_premio  El premio en pantalla se mueve con el desplazamiento; fuera, se quita
 L 0x46E5 desplaza_mapa  El desplazamiento de una columna (0xC162): mueve el mapa en RAM y mete la columna nueva
 L 0x46FA desplaza_izquierda  Una columna hacia la izquierda: corre el mapa y mete la columna de la derecha
@@ -246,7 +246,7 @@ L 0x7227 demo_anda  En la demostracion: anda a la derecha pasado el cuadro 0x3C
 L 0x7233 direccion  A = el sentido del mando: 1 derecha, 0xFF izquierda, 0 nada
 L 0x725A prepara_pantalla  SCREEN 2, 16x16 sprites y los graficos
 L 0x726F carga_graficos  Los patrones y colores de los tres tercios
-L 0x727C carga_tercio  Los patrones (0x9646), colores y el marcador de un tercio
+L 0x727C carga_tercio  Los patrones (0x9646) y los colores (0x9E46, 0x9FF6) de un tercio
 L 0x72B3 carga_sprites  Los dibujos de los sprites (0x9000) y sus espejos
 L 0x72D5 sprites_espejo  B dibujos de 32 bytes copiados al reves (mirando al otro lado)
 L 0x72E7 espejo_16  16 bytes con los bits al reves
@@ -255,7 +255,7 @@ L 0x7328 nueva_partida  Puntos a cero, 3 vidas (15 con el truco 1-5-0), los obje
 L 0x7354 empieza_ronda  La ronda: los tramos (0x7A46), las puertas (0x7E21), los cofres (0x811C) y el TIME
 L 0x7393 pon_tiempo  El TIME de salida (0x8646)
 L 0x73A3 pinta_marcador  Los textos del marcador (0x849F)
-L 0x73A6 pinta_textos  Textos (fila, columna, texto) hasta 0xFF
+L 0x73A6 pinta_textos  Textos (columna, fila, texto) hasta 0xFF
 L 0x73B2 copia_tramos  La lista de tramos de la ronda (0x7A46 + ronda x 0xC1) a 0xC3ED
 L 0x73C9 pinta_caracter  A en la pantalla (fila E, columna D); D + 1
 L 0x73DA direccion_pantalla  DE = 0x1800 + E x 32 + D

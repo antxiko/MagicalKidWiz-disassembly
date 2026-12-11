@@ -52,7 +52,7 @@ VARIABLES = {
     0xC0D5: "el truco 1-5-0", 0xC0D6: "el bloque de la columna en marcha",
     0xC0D7: "el bloque cae hacia arriba", 0xC0D8: "el cofre en pantalla",
     0xC0DB: "no pintar el mapa", 0xC0DC: "los puntos cambiados",
-    0xC0DD: "el parpadeo de las casillas 0xBF", 0xC0DE: "la cuenta de cuadros (16 bits)",
+    0xC0DD: "la cuenta de las casillas 0xBF al azar", 0xC0DE: "la cuenta de cuadros (16 bits)",
     0xC0E0: "el parpadeo del 1UP", 0xC0E1: "el mapa cambiado (hay que pintarlo)",
     0xC0E2: "los enemigos por la izquierda", 0xC0E3: "los enemigos por la derecha",
     0xC0E5: "el premio en pantalla", 0xC0E6: "el premio: la Y", 0xC0E7: "el premio: la X",

@@ -44,7 +44,7 @@ C 0x5AD0 invencible: el enemigo muere
 C 0x5AD6 el enemigo de tipo 4 se queda con Wiz
 C 0x5AF7 Wiz muere: estado 8 y 0x18 cuadros quieto
 C 0x5B0F se acaban los efectos
-C 0x5B19 la musica de la muerte
+C 0x5B19 el sonido que baja (0x8E1F, 9 cuadros)
 C 0x5B1F el disparo normal se gasta
 C 0x5B29 un golpe mas; los que aguanta cada tipo (0x8292)
 C 0x5B3B aun vivo: el sonido del golpe
